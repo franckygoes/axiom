@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1", "blueprint_id": "BP-ANALYST-001", "blueprint_version": "0.1.0",
+  "agent_id": "ANALYST", "agent_name": "Evidence Analyst", "agent_class": "ANALYST",
+  "mission": "Assess declared hypotheses only against qualified signal identifiers.",
+  "accepts": ["QUALIFIED_SIGNALS"], "emits": ["ANALYSIS"], "action_name": "ASSESS_HYPOTHESES",
+  "allowed_recipient": "CONTRADICTOR", "max_cycles": 1, "verification_confidence_minimum": 1000
+}

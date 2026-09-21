@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1", "blueprint_id": "BP-BRIEFING-001", "blueprint_version": "0.1.0",
+  "agent_id": "BRIEFING", "agent_name": "Governed Briefing Agent", "agent_class": "BRIEFING",
+  "mission": "Assemble a sourced crisis briefing and expose a PASS, REVIEW or BLOCK decision.",
+  "accepts": ["CONTRADICTION_REVIEW"], "emits": ["FINAL_BRIEFING"], "action_name": "BUILD_BRIEFING",
+  "allowed_recipient": "HIVE_SYSTEM", "max_cycles": 1, "verification_confidence_minimum": 1000
+}

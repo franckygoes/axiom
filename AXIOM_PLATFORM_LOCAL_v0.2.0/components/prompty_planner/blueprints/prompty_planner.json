@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.1",
+  "blueprint_id": "BP-PROMPTY-PLANNER-001",
+  "agent_id": "PROMPTY_PLANNER",
+  "agent_name": "Prompty Mission Planner",
+  "agent_version": "0.1.0",
+  "mission_statement": "Transform a validated structured mission into one bounded and verifiable AXIOM Hive Plan.",
+  "operational_scope": [
+    "Structured local mission contracts",
+    "Approved Ruche profiles only",
+    "No network or external action",
+    "No implicit agent creation"
+  ],
+  "actions_whitelist": ["BUILD_HIVE_PLAN"],
+  "actions_blacklist": [
+    "CREATE_UNREGISTERED_AGENT",
+    "MODIFY_GOVERNANCE_POLICY",
+    "PUBLISH_EXTERNAL",
+    "CALL_EXTERNAL_TOOL"
+  ],
+  "execution_policy": {
+    "max_cycles": 1,
+    "max_retries_per_step": 0,
+    "verification_confidence_minimum": 1000
+  },
+  "audit_policy": {
+    "trace_level": "DETAILED",
+    "hash_chain_required": true
+  }
+}

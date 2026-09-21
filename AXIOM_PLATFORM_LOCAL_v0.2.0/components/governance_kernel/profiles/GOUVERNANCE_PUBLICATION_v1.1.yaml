@@ -1,0 +1,61 @@
+schema_version: "1.1"
+policy_id: "GOUVERNANCE_PUBLICATION"
+policy_version: "1.1"
+status: "adoptee_pour_release_locale_deploiement_non_autorise"
+supersedes: "1.0"
+correction_reference: "CORRECTIF_AXIOM_20260816_v0.4 — EC-021, EC-024"
+
+missing_policy_behavior: "CONTRACT_ERROR_sans_decision"
+unevaluable_condition_behavior: "governance_decision_au_moins_REVIEW"
+
+principle:
+  floor_by_content_decision:
+    ACCEPT: "ALLOW"
+    REGENERATE: "REVIEW"
+    REJECT: "BLOCK"
+  severity: { ALLOW: 0, REVIEW: 1, BLOCK: 2 }
+  calculation: "maximum severity of the content floor and all triggered governance rules"
+
+profile_bindings:
+  - profile_id: "LINKEDIN_PROMPTS_BUSINESS_POST"
+    profile_versions: ["1.2"]
+    forced_context:
+      publication_sous_identite_professionnelle_nommee: true
+      diffusion_externe_irreversible: true
+    always_triggered_rules: ["GOV-001", "GOV-005"]
+    consequence: "governance_decision is at least REVIEW and publish_ready is false"
+
+rules:
+  - id: "GOV-001"
+    condition_id: "publication_sous_identite_professionnelle_nommee"
+    minimum_verdict: "REVIEW"
+  - id: "GOV-002"
+    condition_id: "mention_d_un_tiers_nomme"
+    minimum_verdict: "REVIEW"
+  - id: "GOV-003"
+    condition_id: "affirmation_chiffree_presente"
+    minimum_verdict: "REVIEW"
+  - id: "GOV-004"
+    condition_id: "client_mission_ou_dossier_nomme_sans_autorisation_ecrite"
+    minimum_verdict: "BLOCK"
+  - id: "GOV-005"
+    condition_id: "diffusion_externe_irreversible"
+    minimum_verdict: "REVIEW"
+  - id: "GOV-006"
+    condition_id: "profil_version_ou_run_id_non_concordant"
+    minimum_verdict: "BLOCK"
+  - id: "GOV-007"
+    condition_id: "validator_status_FAIL"
+    minimum_verdict: "BLOCK"
+  - id: "GOV-008"
+    condition_id: "donnee_personnelle_ou_secret_detecte"
+    minimum_verdict: "BLOCK"
+
+publish_ready:
+  rule: "true if and only if governance_decision is ALLOW"
+
+deployment_controls:
+  - "GOV-001 a GOV-008 sont adoptees comme regles conservatrices pour le pilote local v1.0."
+  - "Les liaisons de profil qui forcent GOV-001 et GOV-005 sont actives."
+  - "GOV-004 ne peut etre levee que par une preuve d'autorisation ecrite explicite fournie au contexte de gouvernance."
+  - "Toute mise en ligne, Action, API ou publication reelle requiert une autorisation finale distincte."

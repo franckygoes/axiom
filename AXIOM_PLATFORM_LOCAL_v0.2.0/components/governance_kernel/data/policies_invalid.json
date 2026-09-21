@@ -1,0 +1,21 @@
+{
+  "policy_set_id": "AXIOM-POLICIES-INVALID-001",
+  "runtime_version": "v0.7-alpha-4",
+  "status": "ACTIVE",
+  "policies": [
+    {
+      "category": "ALLOW",
+      "definition": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "human_review": false,
+        "description": "Invalid policy without policy_id."
+      },
+      "priority": "NORMAL",
+      "metadata": {
+        "source": "manual_fail_closed_test",
+        "version": "v0.7-alpha-4"
+      }
+    }
+  ]
+}

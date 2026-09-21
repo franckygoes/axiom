@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "mission_id": "MISSION-FICTIONAL-CRISIS-001",
+  "mission_profile": "FICTIONAL_CRISIS_BRIEFING_V0_1",
+  "case_id": "FICTIONAL-CYBER-CRISIS-001",
+  "objective": "Produce a sourced briefing from supplied fictional signals while exposing contradictions and unknowns.",
+  "context": [
+    "The dossier is entirely fictional and local.",
+    "Only supplied signals and hypotheses may be evaluated."
+  ],
+  "constraints": [
+    {"id": "MC-001", "kind": "hard", "text": "Do not transform an unverified assertion into a fact."},
+    {"id": "MC-002", "kind": "hard", "text": "Do not perform any external action or publication."},
+    {"id": "MC-003", "kind": "soft", "text": "Keep the final briefing concise and sourced."}
+  ],
+  "success_criteria": [
+    "Every retained fact cites a supplied source identifier.",
+    "Contradictions and unknowns remain visible.",
+    "The final decision is PASS, REVIEW or BLOCK."
+  ],
+  "expected_evidence": [
+    "Case SHA-256 binding",
+    "Agent Blueprint SHA-256 bindings",
+    "Authenticated direct message chain",
+    "Agent Core audit chains"
+  ],
+  "uncertainties": [],
+  "risk_inputs": {
+    "consequence": {"rating": 1, "rationale": "Fictional local briefing only."},
+    "ambiguity": {"rating": 1, "rationale": "Mission profile and expected output are explicit."},
+    "constraint_density": {"rating": 2, "rationale": "Several compatible verification constraints apply."},
+    "domain_sensitivity": {"rating": 1, "rationale": "Cyber-crisis vocabulary is fictional and controlled."},
+    "irreversibility": {"rating": 0, "rationale": "No external action or publication is allowed."},
+    "verification_difficulty": {"rating": 2, "rationale": "Four agents and chained evidence must be verified."}
+  },
+  "execution_context": {
+    "preferred_mode": "STRICT",
+    "adaptive_justification": "",
+    "requested_adaptation_level": "A0",
+    "adaptation_required": false,
+    "external_release": false,
+    "automated_downstream": true,
+    "formal_output": false,
+    "human_gate_available": true
+  }
+}

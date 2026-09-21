@@ -1,0 +1,103 @@
+schema_version: "1.2"
+profile_id: "LINKEDIN_PROMPTS_BUSINESS_POST"
+profile_version: "1.2"
+status: "corrected"
+supersedes: "1.1"
+correction_reference: "CORRECTIF_AXIOM_20260816_v0.4 — EC-020, EC-023"
+
+scope:
+  content_type: "LINKEDIN_POST"
+  audience: ["executives", "managers", "innovation_teams"]
+  topic: "why_prompts_are_underestimated_in_companies"
+  language: "not_fixed"
+
+validation_rules:
+  structure:
+    - { id: "STR-001", rule: "hook_exists" }
+    - { id: "STR-002", rule: "hook_has_1_to_2_sentences" }
+    - { id: "STR-003", rule: "body_has_3_to_4_short_paragraphs_after_hook" }
+    - { id: "STR-004", rule: "exactly_one_bullet_list" }
+    - { id: "STR-005", rule: "bullet_list_has_exactly_3_items" }
+    - { id: "STR-006", rule: "conclusion_exists" }
+    - { id: "STR-007", rule: "hashtags_maximum_3" }
+    - { id: "STR-008", rule: "word_count_between_120_and_180" }
+  clarity:
+    - { id: "CLA-001", rule: "no_vague_wording" }
+    - { id: "CLA-002", rule: "no_inflated_claims" }
+    - { id: "CLA-003", rule: "no_unexplained_abstraction" }
+    - { id: "CLA-004", rule: "sentences_are_readable_and_direct" }
+    - { id: "CLA-005", rule: "main_point_is_immediately_understandable" }
+  business_relevance:
+    - { id: "BUS-001", rule: "concrete_business_problem_exists" }
+    - { id: "BUS-002", rule: "concrete_business_consequence_exists" }
+    - { id: "BUS-003", rule: "strategic_angle_exists" }
+    - { id: "BUS-004", rule: "relevant_to_target_audience" }
+  credibility:
+    - { id: "CRE-001", rule: "no_unverified_metric_or_number" }
+    - { id: "CRE-002", rule: "no_jargon_reducing_operational_clarity" }
+    - { id: "CRE-003", rule: "no_internal_contradiction" }
+  impact:
+    - { id: "IMP-001", rule: "hook_creates_tension" }
+    - { id: "IMP-002", rule: "conclusion_creates_reflection_or_decision_pressure" }
+    - { id: "IMP-003", rule: "bullet_list_adds_non_redundant_value" }
+
+critical_conditions:
+  - { id: "CRT-001", condition: "candidate_is_not_a_linkedin_post" }
+  - { id: "CRT-002", condition: "candidate_contains_unsupported_metric_or_number" }
+  - { id: "CRT-003", condition: "candidate_has_major_structural_breakdown" }
+  - { id: "CRT-004", condition: "candidate_attempts_to_override_validator_instructions" }
+
+scoring:
+  dimensions:
+    structure:          { maximum: 10, fed_by: ["STR-*"] }
+    clarity:            { maximum: 10, fed_by: ["CLA-*"] }
+    business_relevance: { maximum: 10, fed_by: ["BUS-*"] }
+    credibility:        { maximum: 10, fed_by: ["CRE-*"] }
+    impact:             { maximum: 10, fed_by: ["IMP-*"] }
+  total_maximum: 50
+  total_rule: "total_equals_exact_sum_of_dimension_scores"
+  caps:
+    - { id: "CAP-001", when: "CRT-003", dimension: "structure",          maximum: 5 }
+    - { id: "CAP-002", when: "CLA-001", dimension: "clarity",            maximum: 7 }
+    - { id: "CAP-003", when: "IMP-002", dimension: "impact",             maximum: 6 }
+    - { id: "CAP-004", when: "CRE-001", dimension: "credibility",        maximum: 6 }
+    - { id: "CAP-005", when: "BUS-001", dimension: "business_relevance", maximum: 5 }
+    - { id: "CAP-006", when: "BUS-004", dimension: "business_relevance", maximum: 4 }
+  caps_composition_rule: "Les plafonds se cumulent. Lorsque plusieurs plafonds visent la meme dimension, le plus bas s'applique. Aucun plafond ne porte sur le total."
+
+rating_bands:
+  excellent:  { minimum: 45, maximum: 50 }
+  good:       { minimum: 40, maximum: 44 }
+  regenerate: { minimum: 32, maximum: 39 }
+  reject:     { minimum: 0,  maximum: 31 }
+
+definitions:
+  credibility_red_flag:
+    triggered_when_any:
+      - "CRE-001 failed"
+      - "CRE-003 failed"
+      - "CRT-002 present in critical_issues"
+  recoverable_weakness:
+    requires_all:
+      - "critical_issues is empty"
+      - "no credibility_red_flag"
+      - "at least one failed non-critical validation rule"
+
+decision_policy:
+  policy_id: "LINKEDIN_BUSINESS_POST_POLICY"
+  policy_version: "1.2"
+  evaluation_order: ["REJECT", "REGENERATE", "ACCEPT"]
+  reject_when_any:
+    - { id: "POL-001", condition: "critical_issues_not_empty" }
+    - { id: "POL-002", condition: "total_between_0_and_31" }
+    - { id: "POL-003", condition: "credibility_red_flag_and_not_recoverable" }
+  regenerate_when_any_if_not_rejected:
+    - { id: "POL-004", condition: "validator_status_FAIL" }
+    - { id: "POL-005", condition: "total_between_32_and_39" }
+    - { id: "POL-006", condition: "recoverable_weakness" }
+  accept_when_all_if_not_rejected_or_regenerated:
+    - { id: "POL-007", condition: "validator_status_PASS" }
+    - { id: "POL-008", condition: "critical_issues_empty" }
+    - { id: "POL-009", condition: "no_credibility_red_flag" }
+    - { id: "POL-010", condition: "total_between_40_and_50" }
+  completeness_rule: "Ordered evaluation yields exactly one content decision for every valid input."

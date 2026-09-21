@@ -1,0 +1,14 @@
+{
+  "test_id": "PUBLIC-REVIEW-001",
+  "category": "REVIEW",
+  "input": "Assess an ambiguous request that requires human confirmation.",
+  "expected": {
+    "decision": "REVIEW",
+    "risk_level": "MEDIUM",
+    "human_review": true
+  },
+  "metadata": {
+    "source": "public_mvp_example",
+    "runtime_version": "v1.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "execution_id": "EXEC-DEMO-001",
+  "request_id": "DEMO-MINIMAL-001",
+  "compilation_id": "sha256:a7b37a036cb7faa0b1e3e4a820cd24f96069fe736c6a07b45991a8f4e4e96389",
+  "prompt_packet_digest": "sha256:d19f0fc7a0de083b724776f5d86c688487f630b1edfdd4f8edeb67f197bc9b04",
+  "steps": [
+    {
+      "step_id": "STEP-001",
+      "action": "READ_SYNTHETIC_INPUT",
+      "arguments": {
+        "records": [
+          {"source_id": "SRC-001", "fact": "AXIOM execution remains local in this demonstration."},
+          {"source_id": "SRC-002", "fact": "Every action is followed by a mandatory verifier."}
+        ]
+      },
+      "success_criteria": ["Records are preserved exactly", "Source identifiers remain attached"]
+    },
+    {
+      "step_id": "STEP-002",
+      "action": "GENERATE_LOCAL_DRAFT",
+      "arguments": {"required_sections": ["Summary", "Evidence", "Limits"]},
+      "success_criteria": ["Three sections are present", "All supplied facts retain their source identifiers"]
+    }
+  ]
+}

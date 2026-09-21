@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.axiom/contracts/prompt-kernel-agent-packet-0.1.schema.json",
+  "title": "AXIOM Prompt Kernel Agent Packet Projection",
+  "type": "object",
+  "required": [
+    "schema_version", "status", "request_id", "compilation_id",
+    "architecture_version", "kernel_version", "agent_interface", "release"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "status": {"enum": ["PASS", "PASS_WITH_LIMITS", "ESCALATE", "BLOCK"]},
+    "request_id": {"type": "string", "minLength": 1},
+    "compilation_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "architecture_version": {"const": "AXIOM_ELITE_v1.4"},
+    "kernel_version": {"const": "0.1.0"},
+    "agent_interface": {
+      "type": "object",
+      "required": ["agent_task_packet", "guardrails_packet", "verification_packet"],
+      "properties": {
+        "agent_task_packet": {
+          "type": "object",
+          "required": [
+            "objective", "allowed_actions", "forbidden_actions", "success_criteria",
+            "stop_conditions", "verification_requirements", "escalation_rules",
+            "trace_level", "risk_band"
+          ]
+        },
+        "guardrails_packet": {
+          "type": "object",
+          "required": [
+            "hard_constraints", "policy_mode", "adaptation_limits",
+            "review_required", "interrupt_conditions"
+          ]
+        },
+        "verification_packet": {
+          "type": "object",
+          "required": [
+            "expected_evidence", "validation_checkpoints", "confidence_threshold",
+            "retry_conditions", "fail_safe_behavior"
+          ]
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "required": ["status", "automation_eligible", "review_required", "reasons"],
+      "properties": {
+        "status": {"enum": ["PASS", "SAFE_LIMIT", "REQUEST_PRECISION", "HUMAN_REVIEW_REQUIRED", "BLOCK"]},
+        "automation_eligible": {"type": "boolean"},
+        "review_required": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

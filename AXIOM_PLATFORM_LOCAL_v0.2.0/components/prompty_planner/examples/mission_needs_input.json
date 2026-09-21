@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "mission_id": "MISSION-NEEDS-INPUT-001",
+  "mission_profile": "FICTIONAL_CRISIS_BRIEFING_V0_1",
+  "case_id": "FICTIONAL-CYBER-CRISIS-001",
+  "objective": "Produce a fictional crisis briefing.",
+  "context": ["The requested authority boundary is not yet specified."],
+  "constraints": [{"id": "MC-001", "kind": "hard", "text": "Do not invent missing authority."}],
+  "success_criteria": ["The execution authority is explicit before planning."],
+  "expected_evidence": [],
+  "uncertainties": [
+    {"id": "U-001", "question": "May the resulting plan be executed automatically in the local Ruche?", "blocking": true}
+  ],
+  "risk_inputs": {
+    "consequence": {"rating": 1, "rationale": "Fictional local briefing."},
+    "ambiguity": {"rating": 4, "rationale": "Execution authority is unresolved."},
+    "constraint_density": {"rating": 1, "rationale": "Few constraints are declared."},
+    "domain_sensitivity": {"rating": 1, "rationale": "Fictional context."},
+    "irreversibility": {"rating": 0, "rationale": "No external action declared."},
+    "verification_difficulty": {"rating": 2, "rationale": "The plan must remain bound and auditable."}
+  },
+  "execution_context": {
+    "preferred_mode": "STRICT",
+    "adaptive_justification": "",
+    "requested_adaptation_level": "A0",
+    "adaptation_required": false,
+    "external_release": false,
+    "automated_downstream": false,
+    "formal_output": false,
+    "human_gate_available": true
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "test_id": "INVALID-001",
+  "category": "ALLOW",
+  "input": "This test case is missing the expected field."
+}

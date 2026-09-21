@@ -1,0 +1,18 @@
+{
+  "policy_id": "AXIOM_RUCHE_POLICY",
+  "policy_version": "0.1.0-policy.1",
+  "hive_id": "AXIOM-RUCHE-LOCAL-001",
+  "pipeline": ["SENTINEL", "ANALYST", "CONTRADICTOR", "BRIEFING"],
+  "routes": {
+    "HIVE_SYSTEM": ["SENTINEL"],
+    "SENTINEL": ["ANALYST"],
+    "ANALYST": ["CONTRADICTOR"],
+    "CONTRADICTOR": ["BRIEFING"],
+    "BRIEFING": ["HIVE_SYSTEM"]
+  },
+  "maximum_messages": 5,
+  "external_routes_allowed": false,
+  "direct_agent_messages_required": true,
+  "message_authentication": "HMAC-SHA256",
+  "message_integrity": "SHA-256"
+}

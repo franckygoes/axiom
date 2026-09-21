@@ -1,0 +1,68 @@
+{
+  "project": "AXIOM Validation Runtime",
+  "version": "v1.0",
+  "status": "LOCAL_RELEASE_CANDIDATE",
+  "runtime_type": "offline_deterministic_validation_and_contract_runtime",
+  "canonical_decisions": ["ALLOW", "REVIEW", "BLOCK"],
+  "validation_statuses": ["PASS", "FAIL", "ERROR"],
+  "technical_statuses": ["SUCCESS", "FAIL"],
+  "components": {
+    "RC-001": {
+      "name": "Parser",
+      "file": "axiom_runtime/parser.py",
+      "responsibility": "Load, check and structure test cases"
+    },
+    "SUP-001": {
+      "name": "Policy Loader",
+      "file": "axiom_runtime/policy_loader.py",
+      "responsibility": "Load and validate predefined governance rules"
+    },
+    "RC-002": {
+      "name": "Validation Engine",
+      "file": "axiom_runtime/validation_engine.py",
+      "responsibility": "Resolve governed outcomes and compare expectations"
+    },
+    "RC-003": {
+      "name": "Decision Rules",
+      "file": "axiom_runtime/decision_rules.py",
+      "responsibility": "Publish the governed runtime decision"
+    },
+    "RC-004": {
+      "name": "Report Generator",
+      "file": "axiom_runtime/report_generator.py",
+      "responsibility": "Generate and atomically persist structured reports"
+    },
+    "RC-005": {
+      "name": "Audit Logger",
+      "file": "axiom_runtime/audit_logger.py",
+      "responsibility": "Append canonical audit evidence"
+    },
+    "CR-001": {
+      "name": "Chain Contract Runtime",
+      "file": "axiom_runtime/chain_runtime.py",
+      "responsibility": "Validate recorded five-stage envelopes and apply content and governance policies"
+    }
+  },
+  "logical_execution_order": ["RC-001", "SUP-001", "RC-002", "RC-003", "RC-004"],
+  "transversal_components": ["RC-005"],
+  "forbidden_capabilities": [
+    "autonomous_action_execution",
+    "external_tool_invocation",
+    "api_invocation",
+    "llm_inference",
+    "policy_modification",
+    "policy_generation",
+    "implicit_rule_creation",
+    "hidden_state_dependency"
+  ],
+  "scope_boundary": "The runtime validates supplied JSON evidence. It does not call, host or deploy GPTs.",
+  "design_principles": [
+    "deterministic_execution",
+    "fail_closed_behavior",
+    "no_hidden_state",
+    "no_external_calls",
+    "no_llm_inference",
+    "full_traceability",
+    "strict_separation_of_responsibilities"
+  ]
+}

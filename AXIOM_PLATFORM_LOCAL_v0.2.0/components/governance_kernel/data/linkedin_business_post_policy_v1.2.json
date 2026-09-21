@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.2",
+  "profile_id": "LINKEDIN_PROMPTS_BUSINESS_POST",
+  "profile_version": "1.2",
+  "policy_id": "LINKEDIN_BUSINESS_POST_POLICY",
+  "policy_version": "1.2",
+  "source_file": "profiles/LINKEDIN_PROMPTS_BUSINESS_POST_v1.2.yaml",
+  "source_sha256": "82673f4fb425e9d7ca88fdf0304503003de71677f6a461a881c6e989fca6e51c",
+  "dimensions": {
+    "structure": 10,
+    "clarity": 10,
+    "business_relevance": 10,
+    "credibility": 10,
+    "impact": 10
+  },
+  "rating_bands": {
+    "excellent": [45, 50],
+    "good": [40, 44],
+    "regenerate": [32, 39],
+    "reject": [0, 31]
+  },
+  "evaluation_order": ["REJECT", "REGENERATE", "ACCEPT"],
+  "reject_rules": ["POL-001", "POL-002", "POL-003"],
+  "regenerate_rules": ["POL-004", "POL-005", "POL-006"],
+  "accept_rules": ["POL-007", "POL-008", "POL-009", "POL-010"],
+  "total_rule": "total_equals_exact_sum_of_dimension_scores",
+  "cap_rule": "dimension_only_never_total"
+}

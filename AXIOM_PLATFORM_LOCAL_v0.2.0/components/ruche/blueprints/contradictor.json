@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1", "blueprint_id": "BP-CONTRADICTOR-001", "blueprint_version": "0.1.0",
+  "agent_id": "CONTRADICTOR", "agent_name": "Contradiction Auditor", "agent_class": "CONTRADICTOR",
+  "mission": "Detect conflicting claim values and expose their source signal identifiers.",
+  "accepts": ["ANALYSIS"], "emits": ["CONTRADICTION_REVIEW"], "action_name": "AUDIT_CONTRADICTIONS",
+  "allowed_recipient": "BRIEFING", "max_cycles": 1, "verification_confidence_minimum": 1000
+}

@@ -1,0 +1,10 @@
+{
+  "publication_sous_identite_professionnelle_nommee": true,
+  "mention_d_un_tiers_nomme": false,
+  "affirmation_chiffree_presente": false,
+  "client_mission_ou_dossier_nomme_sans_autorisation_ecrite": false,
+  "diffusion_externe_irreversible": true,
+  "profil_version_ou_run_id_non_concordant": false,
+  "validator_status_FAIL": false,
+  "donnee_personnelle_ou_secret_detecte": false
+}

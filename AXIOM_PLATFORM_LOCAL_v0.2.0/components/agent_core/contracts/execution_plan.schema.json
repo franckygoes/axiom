@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.axiom/contracts/execution-plan-0.1.schema.json",
+  "title": "AXIOM Governed Execution Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "execution_id", "request_id", "compilation_id",
+    "prompt_packet_digest", "steps"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "execution_id": {"type": "string", "minLength": 1},
+    "request_id": {"type": "string", "minLength": 1},
+    "compilation_id": {"$ref": "#/$defs/digest"},
+    "prompt_packet_digest": {"$ref": "#/$defs/digest"},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step_id", "action", "arguments", "success_criteria"],
+        "properties": {
+          "step_id": {"type": "string", "minLength": 1},
+          "action": {"type": "string", "minLength": 1},
+          "arguments": {"type": "object"},
+          "success_criteria": {
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

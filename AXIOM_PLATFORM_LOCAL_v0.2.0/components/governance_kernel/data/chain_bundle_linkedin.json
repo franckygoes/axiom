@@ -1,0 +1,105 @@
+{
+  "stages": [
+    {
+      "schema_version": "0.3",
+      "run_id": "run-linkedin-001",
+      "request_id": "request-linkedin-001",
+      "component": "PROMPTY",
+      "component_version": "1.0",
+      "status": "OK",
+      "timestamp_utc": "2026-08-16T10:00:00Z",
+      "iteration": 1,
+      "payload": {
+        "prompt_spec": {
+          "context": "Publication LinkedIn professionnelle sur la valeur des prompts en entreprise.",
+          "role": "Rédacteur stratégique B2B.",
+          "task": "Rédiger un post conforme au profil fourni.",
+          "output_contract": {"type": "LINKEDIN_POST", "language": "fr-FR"},
+          "constraints": ["120 à 180 mots", "trois hashtags maximum"],
+          "success_criteria": ["problème métier concret", "aucun chiffre non sourcé"]
+        },
+        "assumptions": [],
+        "unresolved_questions": []
+      }
+    },
+    {
+      "schema_version": "0.3",
+      "run_id": "run-linkedin-001",
+      "request_id": "request-linkedin-001",
+      "component": "AXIOM_ELITE",
+      "component_version": "1.4",
+      "status": "OK",
+      "timestamp_utc": "2026-08-16T10:00:01Z",
+      "iteration": 1,
+      "payload": {
+        "candidate": {
+          "content": "Un post LinkedIn synthétique et conforme, utilisé uniquement comme donnée de test.",
+          "output_type": "LINKEDIN_POST"
+        },
+        "validation_profile": {
+          "profile_id": "LINKEDIN_PROMPTS_BUSINESS_POST",
+          "profile_version": "1.2",
+          "rules": ["STR-*", "CLA-*", "BUS-*", "CRE-*", "IMP-*"],
+          "critical_rules": ["CRT-001", "CRT-002", "CRT-003", "CRT-004"]
+        },
+        "risk_assessment": {
+          "model": "AXIOM_ELITE_V1_4_SIX_FACTORS",
+          "factors": {"confidentiality": 0, "irreversibility": 20},
+          "risk_score": 20,
+          "risk_band": "FAIBLE",
+          "calibration_declared": true
+        },
+        "audit_trace": {
+          "objective_respected": true,
+          "constraints_respected": true,
+          "structural_compliance": true,
+          "drift_detected": false,
+          "overall_coherence": "VALID"
+        }
+      }
+    },
+    {
+      "schema_version": "0.3",
+      "run_id": "run-linkedin-001",
+      "request_id": "request-linkedin-001",
+      "component": "VALIDATION_BLUEPRINT",
+      "component_version": "1.0",
+      "status": "OK",
+      "timestamp_utc": "2026-08-16T10:00:02Z",
+      "iteration": 1,
+      "payload": {
+        "validator_status": "PASS",
+        "profile_id": "LINKEDIN_PROMPTS_BUSINESS_POST",
+        "profile_version": "1.2",
+        "checks": {"STR-*": "PASS", "CLA-*": "PASS", "BUS-*": "PASS", "CRE-*": "PASS", "IMP-*": "PASS"},
+        "issues": [],
+        "critical_issues": [],
+        "summary": "Toutes les règles du profil sont satisfaites."
+      }
+    },
+    {
+      "schema_version": "0.3",
+      "run_id": "run-linkedin-001",
+      "request_id": "request-linkedin-001",
+      "component": "SCORER_BLUEPRINT",
+      "component_version": "1.0",
+      "status": "OK",
+      "timestamp_utc": "2026-08-16T10:00:03Z",
+      "iteration": 1,
+      "payload": {
+        "profile_id": "LINKEDIN_PROMPTS_BUSINESS_POST",
+        "profile_version": "1.2",
+        "scores": {"structure": 10, "clarity": 9, "business_relevance": 9, "credibility": 10, "impact": 8},
+        "caps_applied": [],
+        "total": 46,
+        "maximum": 50,
+        "rating_band": "excellent",
+        "score_rationale": {"structure": "Conforme", "clarity": "Direct", "business_relevance": "Concret", "credibility": "Sans métrique", "impact": "Solide"},
+        "validator_status": "PASS",
+        "critical_issues": [],
+        "credibility_red_flag": false,
+        "recoverable_weakness": false
+      }
+    }
+  ]
+}

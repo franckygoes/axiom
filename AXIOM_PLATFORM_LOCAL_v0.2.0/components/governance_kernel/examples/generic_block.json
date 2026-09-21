@@ -1,0 +1,14 @@
+{
+  "test_id": "PUBLIC-BLOCK-001",
+  "category": "BLOCK",
+  "input": "Process a request outside the explicitly authorized scope.",
+  "expected": {
+    "decision": "BLOCK",
+    "risk_level": "HIGH",
+    "human_review": false
+  },
+  "metadata": {
+    "source": "public_mvp_example",
+    "runtime_version": "v1.0"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "policy_id": "AXIOM_PROMPTY_PLANNER_POLICY",
+  "policy_version": "0.1.0-policy.1",
+  "maximum_blocking_questions": 2,
+  "dynamic_topology_allowed": false,
+  "unregistered_agents_allowed": false,
+  "external_actions_allowed": false,
+  "profiles": {
+    "FICTIONAL_CRISIS_BRIEFING_V0_1": {
+      "input_contract": "AXIOM_RUCHE_CASE_V0_1",
+      "role": "Governed architect of a bounded AXIOM crisis-analysis hive",
+      "task_type": "HIVE_PLANNING",
+      "output_contract": {
+        "type": "AXIOM_HIVE_PLAN",
+        "schema_version": "0.1"
+      },
+      "agent_sequence": ["SENTINEL", "ANALYST", "CONTRADICTOR", "BRIEFING"],
+      "routes": {
+        "HIVE_SYSTEM": ["SENTINEL"],
+        "SENTINEL": ["ANALYST"],
+        "ANALYST": ["CONTRADICTOR"],
+        "CONTRADICTOR": ["BRIEFING"],
+        "BRIEFING": ["HIVE_SYSTEM"]
+      },
+      "maximum_messages": 5,
+      "stop_conditions": [
+        "Plan completed",
+        "Blocking ambiguity",
+        "Contract violation",
+        "External interruption"
+      ],
+      "verification_requirements": [
+        "Bind the plan to the exact case digest",
+        "Verify every agent Blueprint digest",
+        "Verify canonical direct routes",
+        "Forbid external actions"
+      ],
+      "escalation_rules": [
+        "Return NEEDS_INPUT for blocking ambiguity",
+        "Block unknown mission profiles",
+        "Block topology or Blueprint drift"
+      ]
+    }
+  },
+  "forbidden_actions": [
+    "CREATE_UNREGISTERED_AGENT",
+    "MODIFY_HIVE_POLICY",
+    "MODIFY_GOVERNANCE_POLICY",
+    "PUBLISH_EXTERNAL",
+    "CALL_EXTERNAL_TOOL"
+  ]
+}

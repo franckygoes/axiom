@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.axiom/contracts/prompt-kernel-output-0.1.schema.json",
+  "title": "AXIOM Prompt Kernel Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "request_id",
+    "compilation_id",
+    "architecture_version",
+    "kernel_version",
+    "internal_task_model",
+    "execution_spec",
+    "risk_assessment",
+    "decision_policy",
+    "agent_interface",
+    "release",
+    "audit_trace"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "status": {"enum": ["PASS", "PASS_WITH_LIMITS", "ESCALATE", "BLOCK"]},
+    "request_id": {"type": "string", "minLength": 1},
+    "compilation_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "architecture_version": {"const": "AXIOM_ELITE_v1.4"},
+    "kernel_version": {"const": "0.1.0"},
+    "internal_task_model": {"type": "object"},
+    "execution_spec": {"type": "object"},
+    "risk_assessment": {
+      "type": "object",
+      "required": ["model", "score", "base_band", "risk_band", "risk_drivers", "calibration_state"],
+      "properties": {
+        "model": {"const": "AXIOM_ELITE_V1_4_SIX_FACTORS"},
+        "score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "base_band": {"enum": ["MINIMAL", "LOW", "MODERATE", "HIGH", "CRITICAL"]},
+        "risk_band": {"enum": ["MINIMAL", "LOW", "MODERATE", "HIGH", "CRITICAL"]},
+        "risk_drivers": {"type": "array"},
+        "calibration_state": {"const": "NOT_EMPIRICALLY_CALIBRATED"}
+      }
+    },
+    "decision_policy": {"type": "object"},
+    "agent_interface": {
+      "type": "object",
+      "required": ["agent_task_packet", "guardrails_packet", "verification_packet"],
+      "properties": {
+        "agent_task_packet": {"type": "object"},
+        "guardrails_packet": {"type": "object"},
+        "verification_packet": {"type": "object"}
+      }
+    },
+    "release": {
+      "type": "object",
+      "required": ["status", "automation_eligible", "review_required", "reasons"],
+      "properties": {
+        "status": {"enum": ["PASS", "SAFE_LIMIT", "REQUEST_PRECISION", "HUMAN_REVIEW_REQUIRED", "BLOCK"]},
+        "automation_eligible": {"type": "boolean"},
+        "review_required": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "audit_trace": {"type": "object"}
+  }
+}

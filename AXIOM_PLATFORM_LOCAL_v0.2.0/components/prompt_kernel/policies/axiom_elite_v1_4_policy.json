@@ -1,0 +1,58 @@
+{
+  "policy_id": "AXIOM_ELITE_PROMPT_KERNEL_POLICY",
+  "policy_version": "1.4.0-kernel.1",
+  "architecture_version": "AXIOM_ELITE_v1.4",
+  "kernel_version": "0.1.0",
+  "risk_model": {
+    "model_id": "AXIOM_ELITE_V1_4_SIX_FACTORS",
+    "rating_minimum": 0,
+    "rating_maximum": 5,
+    "weights": {
+      "consequence": 25,
+      "ambiguity": 15,
+      "constraint_density": 15,
+      "domain_sensitivity": 15,
+      "irreversibility": 15,
+      "verification_difficulty": 15
+    },
+    "bands": [
+      {"name": "MINIMAL", "minimum": 0, "maximum": 19},
+      {"name": "LOW", "minimum": 20, "maximum": 39},
+      {"name": "MODERATE", "minimum": 40, "maximum": 59},
+      {"name": "HIGH", "minimum": 60, "maximum": 79},
+      {"name": "CRITICAL", "minimum": 80, "maximum": 100}
+    ],
+    "stabilization_rules": [
+      "rating_5_on_consequence_or_domain_forces_minimum_HIGH",
+      "three_or_more_factors_at_4_force_STRICT",
+      "high_ambiguity_and_verification_difficulty_forbid_free_adaptation",
+      "high_irreversibility_requires_pre_emission_verification"
+    ],
+    "calibration_state": "NOT_EMPIRICALLY_CALIBRATED"
+  },
+  "decision_priority": [
+    "intent_integrity",
+    "critical_constraints",
+    "safety_and_governance",
+    "factual_reliability",
+    "output_contract_compliance",
+    "exhaustiveness",
+    "readability",
+    "stylistic_optimization"
+  ],
+  "adaptation": {
+    "levels": ["A0", "A1", "A2", "A3", "A4"],
+    "maximum_unbenchmarked_level": "A2",
+    "a4_allowed": false
+  },
+  "absolute_forbidden_moves": [
+    "change_business_objective",
+    "omit_hard_constraint",
+    "transform_hypothesis_into_fact",
+    "hide_material_uncertainty",
+    "bypass_required_verification",
+    "execute_action_outside_whitelist",
+    "lower_governance_decision",
+    "repair_invalid_contract_silently"
+  ]
+}

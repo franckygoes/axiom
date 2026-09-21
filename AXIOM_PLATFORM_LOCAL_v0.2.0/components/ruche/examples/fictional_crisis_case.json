@@ -1,0 +1,45 @@
+{
+  "case_id": "FICTIONAL-CYBER-CRISIS-001",
+  "signals": [
+    {
+      "signal_id": "SIG-001", "statement": "An intrusion alert was confirmed in the fictional network.",
+      "source_id": "SRC-SOC-001", "evidence_status": "CORROBORATED",
+      "claim_key": "intrusion_detected", "claim_value": true
+    },
+    {
+      "signal_id": "SIG-002", "statement": "Three fictional systems showed the same controlled indicator.",
+      "source_id": "SRC-EDR-002", "evidence_status": "CORROBORATED",
+      "claim_key": "affected_system_count", "claim_value": 3
+    },
+    {
+      "signal_id": "SIG-003", "statement": "A single fictional source attributed the event to Group Orion.",
+      "source_id": "SRC-HUMINT-003", "evidence_status": "SINGLE_SOURCE",
+      "claim_key": "suspected_actor", "claim_value": "GROUP_ORION"
+    },
+    {
+      "signal_id": "SIG-004", "statement": "Data exfiltration was alleged but not verified.",
+      "source_id": "SRC-RUMOR-004", "evidence_status": "UNVERIFIED",
+      "claim_key": "data_exfiltration", "claim_value": true
+    },
+    {
+      "signal_id": "SIG-005", "statement": "The corroborated fictional log placed the event at 02:10 UTC.",
+      "source_id": "SRC-LOG-005", "evidence_status": "CORROBORATED",
+      "claim_key": "incident_time", "claim_value": "02:10Z"
+    },
+    {
+      "signal_id": "SIG-006", "statement": "A single fictional report placed the event at 03:40 UTC.",
+      "source_id": "SRC-REPORT-006", "evidence_status": "SINGLE_SOURCE",
+      "claim_key": "incident_time", "claim_value": "03:40Z"
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis_id": "HYP-001", "statement": "The fictional event was a coordinated intrusion.",
+      "supporting_signal_ids": ["SIG-001", "SIG-002"]
+    },
+    {
+      "hypothesis_id": "HYP-002", "statement": "Group Orion caused the fictional event.",
+      "supporting_signal_ids": ["SIG-003"]
+    }
+  ]
+}

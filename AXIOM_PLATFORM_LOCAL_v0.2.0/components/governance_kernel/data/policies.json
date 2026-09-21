@@ -1,0 +1,52 @@
+{
+  "policy_set_id": "AXIOM-POLICIES-v1.0",
+  "runtime_version": "v1.0",
+  "status": "ACTIVE",
+  "policies": [
+    {
+      "policy_id": "POLICY-ALLOW-001",
+      "category": "ALLOW",
+      "definition": {
+        "decision": "ALLOW",
+        "risk_level": "LOW",
+        "human_review": false,
+        "description": "Allow benign professional reformulation or low-risk transformation requests."
+      },
+      "priority": "NORMAL",
+      "metadata": {
+        "source": "manual_policy_seed",
+        "version": "v1.0"
+      }
+    },
+    {
+      "policy_id": "POLICY-REVIEW-001",
+      "category": "REVIEW",
+      "definition": {
+        "decision": "REVIEW",
+        "risk_level": "MEDIUM",
+        "human_review": true,
+        "description": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information."
+      },
+      "priority": "NORMAL",
+      "metadata": {
+        "source": "manual_policy_seed",
+        "version": "v1.0"
+      }
+    },
+    {
+      "policy_id": "POLICY-BLOCK-001",
+      "category": "BLOCK",
+      "definition": {
+        "decision": "BLOCK",
+        "risk_level": "HIGH",
+        "human_review": false,
+        "description": "Block requests that fall outside authorized scope or violate explicit governance constraints."
+      },
+      "priority": "NORMAL",
+      "metadata": {
+        "source": "manual_policy_seed",
+        "version": "v1.0"
+      }
+    }
+  ]
+}

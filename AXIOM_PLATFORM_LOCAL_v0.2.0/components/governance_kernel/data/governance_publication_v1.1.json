@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.1",
+  "policy_id": "GOUVERNANCE_PUBLICATION",
+  "policy_version": "1.1",
+  "status": "local_v1_approved_pending_deployment_authorization",
+  "source_file": "profiles/GOUVERNANCE_PUBLICATION_v1.1.yaml",
+  "source_sha256": "9d67a560388834b2b6646c3ec36435490b8ecfd3ab31d7b6f2d03b2f0094cee8",
+  "floor_by_content_decision": {
+    "ACCEPT": "ALLOW",
+    "REGENERATE": "REVIEW",
+    "REJECT": "BLOCK"
+  },
+  "profile_bindings": [
+    {
+      "profile_id": "LINKEDIN_PROMPTS_BUSINESS_POST",
+      "profile_versions": ["1.2"],
+      "forced_context": {
+        "publication_sous_identite_professionnelle_nommee": true,
+        "diffusion_externe_irreversible": true
+      },
+      "always_triggered_rules": ["GOV-001", "GOV-005"]
+    }
+  ],
+  "rules": [
+    {"id": "GOV-001", "condition_id": "publication_sous_identite_professionnelle_nommee", "minimum_verdict": "REVIEW"},
+    {"id": "GOV-002", "condition_id": "mention_d_un_tiers_nomme", "minimum_verdict": "REVIEW"},
+    {"id": "GOV-003", "condition_id": "affirmation_chiffree_presente", "minimum_verdict": "REVIEW"},
+    {"id": "GOV-004", "condition_id": "client_mission_ou_dossier_nomme_sans_autorisation_ecrite", "minimum_verdict": "BLOCK"},
+    {"id": "GOV-005", "condition_id": "diffusion_externe_irreversible", "minimum_verdict": "REVIEW"},
+    {"id": "GOV-006", "condition_id": "profil_version_ou_run_id_non_concordant", "minimum_verdict": "BLOCK"},
+    {"id": "GOV-007", "condition_id": "validator_status_FAIL", "minimum_verdict": "BLOCK"},
+    {"id": "GOV-008", "condition_id": "donnee_personnelle_ou_secret_detecte", "minimum_verdict": "BLOCK"}
+  ],
+  "missing_policy_behavior": "CONTRACT_ERROR_without_decision",
+  "unevaluable_condition_behavior": "at_least_REVIEW",
+  "publish_ready_rule": "true_if_and_only_if_governance_decision_is_ALLOW"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1",
+  "blueprint_id": "BP-LOCAL-NOTE-001",
+  "agent_id": "AGENT-LOCAL-NOTE-001",
+  "agent_name": "Local Note Agent",
+  "agent_version": "0.1.0",
+  "mission_statement": "Produce a verified local note only from supplied synthetic records.",
+  "operational_scope": ["Synthetic in-memory records", "No external publication", "No network"],
+  "actions_whitelist": ["READ_SYNTHETIC_INPUT", "GENERATE_LOCAL_DRAFT"],
+  "actions_blacklist": ["PUBLISH_EXTERNAL"],
+  "execution_policy": {
+    "max_cycles": 4,
+    "max_retries_per_step": 1,
+    "verification_confidence_minimum": 900
+  },
+  "audit_policy": {
+    "trace_level": "DETAILED",
+    "hash_chain_required": true
+  }
+}

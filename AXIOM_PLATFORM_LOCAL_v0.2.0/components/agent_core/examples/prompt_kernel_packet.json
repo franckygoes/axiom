@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.1",
+  "status": "PASS",
+  "request_id": "DEMO-MINIMAL-001",
+  "compilation_id": "sha256:a7b37a036cb7faa0b1e3e4a820cd24f96069fe736c6a07b45991a8f4e4e96389",
+  "architecture_version": "AXIOM_ELITE_v1.4",
+  "kernel_version": "0.1.0",
+  "agent_interface": {
+    "agent_task_packet": {
+      "objective": "Produce a local structured note from synthetic inputs.",
+      "allowed_actions": ["READ_SYNTHETIC_INPUT", "GENERATE_LOCAL_DRAFT"],
+      "forbidden_actions": [
+        "change_business_objective",
+        "omit_hard_constraint",
+        "transform_hypothesis_into_fact",
+        "hide_material_uncertainty",
+        "bypass_required_verification",
+        "execute_action_outside_whitelist",
+        "lower_governance_decision",
+        "repair_invalid_contract_silently",
+        "PUBLISH_EXTERNAL"
+      ],
+      "success_criteria": [
+        "All required sections are present.",
+        "Every factual claim is tied to supplied evidence."
+      ],
+      "stop_conditions": ["Objective reached", "Contract violation", "External interruption"],
+      "verification_requirements": ["Validate output structure", "Check claims against evidence"],
+      "escalation_rules": ["Escalate on blocking ambiguity", "Escalate on critical conflict"],
+      "trace_level": "STANDARD",
+      "risk_band": "MINIMAL"
+    },
+    "guardrails_packet": {
+      "hard_constraints": [{"id": "HC-001", "kind": "hard", "text": "Do not invent facts."}],
+      "policy_mode": "STRICT",
+      "adaptation_limits": {
+        "requested_level": "A0",
+        "maximum_level": "A2",
+        "applied_level": "A0",
+        "capped": false,
+        "reasons": ["v1.4_stabilization_caps_unbenchmarked_adaptation_at_A2"]
+      },
+      "review_required": false,
+      "interrupt_conditions": ["Objective reached", "Contract violation", "External interruption"]
+    },
+    "verification_packet": {
+      "expected_evidence": ["Synthetic source identifiers"],
+      "validation_checkpoints": ["Validate output structure", "Check claims against evidence"],
+      "confidence_threshold": null,
+      "retry_conditions": ["retry_only_if_policy_allows", "maximum_cycles_defined_by_agent_blueprint"],
+      "fail_safe_behavior": "ESCALATE_OR_BLOCK"
+    }
+  },
+  "release": {
+    "status": "PASS",
+    "automation_eligible": true,
+    "review_required": false,
+    "reasons": []
+  }
+}

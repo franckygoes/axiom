@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1", "blueprint_id": "BP-SENTINEL-001", "blueprint_version": "0.1.0",
+  "agent_id": "SENTINEL", "agent_name": "Signal Sentinel", "agent_class": "SENTINEL",
+  "mission": "Qualify supplied signals without converting uncertainty into fact.",
+  "accepts": ["CASE_FILE"], "emits": ["QUALIFIED_SIGNALS"], "action_name": "QUALIFY_SIGNALS",
+  "allowed_recipient": "ANALYST", "max_cycles": 1, "verification_confidence_minimum": 1000
+}

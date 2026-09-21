@@ -1,0 +1,60 @@
+{
+  "policy_id": "AXIOM_AGENT_CORE_POLICY",
+  "policy_version": "0.1.0-policy.1",
+  "agent_core_version": "0.1.0",
+  "accepted_prompt_kernel": {
+    "architecture_version": "AXIOM_ELITE_v1.4",
+    "kernel_version": "0.1.0",
+    "output_schema_version": "0.1"
+  },
+  "execution": {
+    "single_action_per_cycle": true,
+    "verification_required_each_cycle": true,
+    "interruptibility_required": true,
+    "external_actions_allowed": false,
+    "allowed_side_effects": ["NONE", "LOCAL_REVERSIBLE"],
+    "maximum_cycles_limit": 100,
+    "maximum_retries_per_step_limit": 3
+  },
+  "states": [
+    "CREATED",
+    "VALIDATING",
+    "VALIDATED",
+    "PERCEIVING",
+    "PERCEIVED",
+    "PLANNING",
+    "PLANNED",
+    "ACTING",
+    "VERIFYING",
+    "ADJUSTING",
+    "COMPLETED",
+    "ESCALATED",
+    "BLOCKED",
+    "INTERRUPTED",
+    "FAILED"
+  ],
+  "transitions": {
+    "CREATED": ["VALIDATING", "FAILED"],
+    "VALIDATING": ["VALIDATED", "BLOCKED", "FAILED"],
+    "VALIDATED": ["PERCEIVING", "INTERRUPTED", "FAILED"],
+    "PERCEIVING": ["PERCEIVED", "INTERRUPTED", "FAILED"],
+    "PERCEIVED": ["PLANNING", "INTERRUPTED", "FAILED"],
+    "PLANNING": ["PLANNED", "INTERRUPTED", "FAILED"],
+    "PLANNED": ["ACTING", "ESCALATED", "INTERRUPTED", "FAILED"],
+    "ACTING": ["VERIFYING", "INTERRUPTED", "FAILED"],
+    "VERIFYING": ["PLANNED", "ADJUSTING", "COMPLETED", "ESCALATED", "INTERRUPTED", "FAILED"],
+    "ADJUSTING": ["ACTING", "ESCALATED", "INTERRUPTED", "FAILED"],
+    "COMPLETED": [],
+    "ESCALATED": [],
+    "BLOCKED": [],
+    "INTERRUPTED": [],
+    "FAILED": []
+  },
+  "terminal_states": ["COMPLETED", "ESCALATED", "BLOCKED", "INTERRUPTED", "FAILED"],
+  "release_preconditions": {
+    "prompt_statuses": ["PASS", "PASS_WITH_LIMITS"],
+    "release_statuses": ["PASS", "SAFE_LIMIT"],
+    "automation_eligible_required": true,
+    "review_required_must_be_false": true
+  }
+}
