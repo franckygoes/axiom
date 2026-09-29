@@ -11,7 +11,10 @@ from typing import Any, Dict, Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]
-for component in ("ruche", "prompt_kernel", "agent_core", "governance_kernel", "prompty_planner"):
+for component in (
+    "ruche", "prompt_kernel", "agent_core", "governance_kernel", "prompty_planner",
+    "specialist_factory",
+):
     value = str(ROOT / "components" / component)
     if value not in sys.path:
         sys.path.insert(0, value)
@@ -19,6 +22,12 @@ for component in ("ruche", "prompt_kernel", "agent_core", "governance_kernel", "
 from axiom_hive import AxiomHive  # noqa: E402
 from axiom_prompty import PromptyPlanner  # noqa: E402
 from axiom_runtime import execute_chain, execute_runtime  # noqa: E402
+from axiom_specialist_factory import (  # noqa: E402
+    SpecialistFactory,
+    build_bounded_execution_proof,
+    build_execution_request,
+    execute_bounded_specialist,
+)
 
 
 def load_json(path: Path) -> Dict[str, Any]:
@@ -158,3 +167,32 @@ def run_planned_governed_hive(
             ),
         },
     }
+
+
+def run_specialist_factory(
+    mission: Dict[str, Any],
+    timestamp_utc: str = "2026-09-29T00:00:00Z",
+    artifact_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Design, validate, govern and freeze a specialist requiring per-request governance."""
+    return SpecialistFactory().run(
+        copy.deepcopy(mission), timestamp_utc=timestamp_utc, artifact_dir=artifact_dir
+    )
+
+
+def run_bounded_specialist_execution(
+    frozen_specialist: Dict[str, Any],
+    corpus: Dict[str, Any],
+    case_id: str,
+    request_id: str,
+) -> Dict[str, Any]:
+    """Govern and execute one exact local synthetic document-coherence request."""
+    request = build_execution_request(frozen_specialist, corpus, case_id, request_id)
+    return execute_bounded_specialist(frozen_specialist, corpus, request)
+
+
+def run_bounded_specialist_proof(
+    frozen_specialist: Dict[str, Any], corpus: Dict[str, Any]
+) -> Dict[str, Any]:
+    """Exercise the frozen specialist against the controlled PASS/REVIEW/BLOCK corpus."""
+    return build_bounded_execution_proof(frozen_specialist, corpus)

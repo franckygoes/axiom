@@ -53,7 +53,7 @@ class GovernedHiveAgent:
                 "consequence": {"rating": 1, "rationale": "Synthetic local analysis only."},
                 "ambiguity": {"rating": 1, "rationale": "Structured message contract."},
                 "constraint_density": {"rating": 2, "rationale": "Blueprint and Hive constraints apply."},
-                "domain_sensitivity": {"rating": 1, "rationale": "Fictional crisis exercise."},
+                "domain_sensitivity": {"rating": 1, "rationale": "Synthetic governed domain."},
                 "irreversibility": {"rating": 0, "rationale": "In-memory output can be discarded."},
                 "verification_difficulty": {"rating": 1, "rationale": "Deterministic synthetic verifier."},
             },

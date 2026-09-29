@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "generated_date": "2026-08-21",
-  "platform": "AXIOM_PLATFORM_LOCAL_v0.2.0",
+  "platform": "AXIOM_PLATFORM_v0.3.0-dev.1",
   "sources": [
     {
       "id": "HISTORICAL_RUNTIME_DOCUMENTS",
@@ -49,6 +49,11 @@
       "id": "PROMPTY_PLANNER",
       "version": "0.1.0",
       "relationship": "MISSION_TO_VERIFIED_HIVE_PLAN"
+    },
+    {
+      "id": "SPECIALIST_FACTORY",
+      "version": "0.1.0",
+      "relationship": "MISSION_TO_GOVERNED_NON_EXECUTABLE_SPECIALIST_PACKAGE"
     }
   ],
   "constraints": {

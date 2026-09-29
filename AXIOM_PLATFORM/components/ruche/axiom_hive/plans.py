@@ -30,7 +30,7 @@ def validate_hive_plan(
     expected_id = digest({key: value for key, value in plan.items() if key != "plan_id"})
     if plan.get("plan_id") != expected_id:
         raise HiveError("HIVE_PLAN_INTEGRITY_ERROR", "Hive Plan digest is invalid", "plan_id")
-    if plan.get("mission_profile") != "FICTIONAL_CRISIS_BRIEFING_V0_1":
+    if plan.get("mission_profile") != policy["mission_profile"]:
         raise HiveError("HIVE_PLAN_PROFILE_ERROR", "Hive Plan profile is not supported", "mission_profile")
     if not isinstance(plan.get("mission_id"), str) or not plan["mission_id"].strip():
         raise HiveError("HIVE_PLAN_CONTRACT_ERROR", "mission_id is required", "mission_id")
@@ -38,7 +38,7 @@ def validate_hive_plan(
     binding = _object(plan.get("input_binding"), "input_binding")
     if set(binding) != {"contract", "case_id", "case_digest"}:
         raise HiveError("HIVE_PLAN_CONTRACT_ERROR", "Input binding is invalid", "input_binding")
-    if binding["contract"] != "AXIOM_RUCHE_CASE_V0_1":
+    if binding["contract"] != policy["input_contract"]:
         raise HiveError("HIVE_PLAN_INPUT_ERROR", "Input contract is not supported", "input_binding.contract")
     if binding["case_id"] != case_file.get("case_id") or binding["case_digest"] != digest(case_file):
         raise HiveError("HIVE_PLAN_INPUT_ERROR", "Hive Plan is not bound to the exact case", "input_binding")

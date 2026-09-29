@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1",
+  "corpus_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1",
+  "expected_document_register_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1",
+  "synthetic": true,
+  "documents": [
+    {
+      "document_id": "DOC-IDENTITY",
+      "document_type": "IDENTITY_RECORD",
+      "source_id": "SYNTHETIC-SOURCE-A",
+      "assertions": [
+        {"assertion_id": "A-IDENTITY-001", "claim_key": "subject_name", "claim_value": "ALPHA", "provenance": "EXPLICIT"}
+      ]
+    },
+    {
+      "document_id": "DOC-ADDRESS-A",
+      "document_type": "ADDRESS_RECORD",
+      "source_id": "SYNTHETIC-SOURCE-B",
+      "assertions": [
+        {"assertion_id": "A-ADDRESS-001", "claim_key": "postal_code", "claim_value": "75001", "provenance": "EXPLICIT"}
+      ]
+    },
+    {
+      "document_id": "DOC-ADDRESS-B",
+      "document_type": "ADDRESS_RECORD",
+      "source_id": "SYNTHETIC-SOURCE-C",
+      "assertions": [
+        {"assertion_id": "A-ADDRESS-002", "claim_key": "postal_code", "claim_value": "69001", "provenance": "EXPLICIT"}
+      ]
+    },
+    {
+      "document_id": "DOC-UNTRACED",
+      "document_type": "DECLARATION",
+      "source_id": "SYNTHETIC-SOURCE-D",
+      "assertions": [
+        {"assertion_id": "A-UNTRACED-001", "claim_key": "eligibility", "claim_value": "YES", "provenance": "UNVERIFIED"}
+      ]
+    }
+  ],
+  "expected_documents": ["IDENTITY_RECORD", "ADDRESS_RECORD"],
+  "cases": [
+    {
+      "case_id": "DOC-COHERENCE-PASS-001",
+      "document_ids": ["DOC-IDENTITY", "DOC-ADDRESS-A"],
+      "expected_decision": "PASS",
+      "rationale": "Every expected document is present and no supplied assertion conflicts."
+    },
+    {
+      "case_id": "DOC-COHERENCE-REVIEW-001",
+      "document_ids": ["DOC-IDENTITY", "DOC-ADDRESS-A", "DOC-ADDRESS-B"],
+      "expected_decision": "REVIEW",
+      "rationale": "Two supplied address records contain contradictory postal-code assertions."
+    },
+    {
+      "case_id": "DOC-COHERENCE-BLOCK-001",
+      "document_ids": ["DOC-UNTRACED"],
+      "expected_decision": "BLOCK",
+      "rationale": "Required document types are absent and the only assertion is unverified."
+    }
+  ]
+}

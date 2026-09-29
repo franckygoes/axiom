@@ -77,8 +77,8 @@ def main():
         raise SystemExit(1)
     print(
         "AXIOM_PLATFORM_CHECK=PASS manifest_files=%d governance_tests=41 "
-        "prompt_tests=50 agent_tests=53 prompty_tests=26 hive_tests=25 stack_tests=16 "
-        "platform_tests=14 release_tests=8 tests_total=233"
+        "prompt_tests=50 agent_tests=53 prompty_tests=26 hive_tests=27 stack_tests=16 "
+        "platform_tests=44 release_tests=8 tests_total=265"
         % count
     )
 

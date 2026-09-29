@@ -7,7 +7,7 @@ Réseau : **aucun**
 
 ## Fonction
 
-Ruche v0.1 instancie quatre agents spécialisés depuis des Blueprints versionnés :
+Ruche v0.1 instancie des agents spécialisés depuis des Blueprints versionnés et une politique de profil fermée. Le profil historique conserve exactement quatre agents :
 
 - `SENTINEL` — qualification des signaux ;
 - `ANALYST` — évaluation des hypothèses déclarées ;
@@ -31,6 +31,8 @@ Le routeur ne produit aucune décision métier et ne réécrit aucun contenu. Il
 - l’empreinte du message ;
 - son authentification HMAC-SHA256 ;
 - la continuité de la chaîne.
+
+Le moteur accepte plusieurs politiques explicites, mais chaque politique doit déclarer un profil, un contrat d'entrée, un type de message initial, une séquence complète et les routes linéaires exactes. Le registre d'agents doit correspondre exactement à cette séquence ; aucun ajout dynamique n'est permis.
 
 ## Démonstration
 

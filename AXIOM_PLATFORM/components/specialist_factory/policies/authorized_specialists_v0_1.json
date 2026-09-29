@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1",
+  "registry_id": "AXIOM_AUTHORIZED_SPECIALISTS_V0_1",
+  "specialists": [
+    {
+      "frozen_specialist_id": "sha256:9c2b921e0398bc44fefe062a3c560b506c6fd14050f52f860b7f4456ab2290ea",
+      "frozen_specialist_digest": "sha256:2dc5f2e550d5c43644042b60efca60fe632be4935db356676c1b688529ee4e5e",
+      "mission_id": "MISSION-DOC-COHERENCE-001",
+      "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+      "allowed_operations": ["ANALYZE_SYNTHETIC_DOCUMENT_COHERENCE"]
+    }
+  ]
+}

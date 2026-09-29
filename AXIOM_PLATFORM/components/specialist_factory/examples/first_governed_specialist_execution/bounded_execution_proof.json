@@ -1,0 +1,1908 @@
+{
+  "corpus_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+  "corpus_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1",
+  "decisions": [
+    "PASS",
+    "REVIEW",
+    "BLOCK"
+  ],
+  "executions": [
+    {
+      "case_id": "DOC-COHERENCE-PASS-001",
+      "execution": {
+        "audit": {
+          "chain_verified": true,
+          "event_count": 5,
+          "events": [
+            {
+              "artifact_digest": "sha256:f84162f937567c0945e2ccdafabd996d271204ae7b8c55f3f108d86ca8cbc7aa",
+              "event_hash": "sha256:127e425dc0e9e78fe51c51228281b216539d0ff6e3ce8125457febded18401c3",
+              "event_index": 0,
+              "previous_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "request_id": "REQUEST-DOC-COHERENCE-PASS-001",
+              "stage": "EXECUTION_REQUEST_ACCEPTED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:743684f7f1cc3fb95ec4fde5839586c4d261a89b36382db5fec8dfdf38888299",
+              "event_hash": "sha256:2154a9e403b40d70fce3ecc54663d996c6e826b8fcf700b55fb1646c92fe7479",
+              "event_index": 1,
+              "previous_hash": "sha256:127e425dc0e9e78fe51c51228281b216539d0ff6e3ce8125457febded18401c3",
+              "request_id": "REQUEST-DOC-COHERENCE-PASS-001",
+              "stage": "EXECUTION_AUTHORIZED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:289515884b6a39a49088507159f4bd47dfd3ada0d3ada7dec77b0bce7e36ec22",
+              "event_hash": "sha256:8de93468efe69e8f683bcee285a0bbfaaa67a8ce2c28a828743ac898ea4ea644",
+              "event_index": 2,
+              "previous_hash": "sha256:2154a9e403b40d70fce3ecc54663d996c6e826b8fcf700b55fb1646c92fe7479",
+              "request_id": "REQUEST-DOC-COHERENCE-PASS-001",
+              "stage": "EVIDENCE_BUNDLE_CREATED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:c5c38e6cbfcd371252a5bf6ea6e81a2f0906b484ec7293363910ed323202bb72",
+              "event_hash": "sha256:f05d3d3b4730b6e317f4964cdfa52280a3ac689b07ffbd3b92ee701bece508e2",
+              "event_index": 3,
+              "previous_hash": "sha256:8de93468efe69e8f683bcee285a0bbfaaa67a8ce2c28a828743ac898ea4ea644",
+              "request_id": "REQUEST-DOC-COHERENCE-PASS-001",
+              "stage": "EXECUTION_RESULT_GOVERNED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:5af41edf3989321e5e6bbee02e5ccdaf2eb15973eb7f2c146424c957dc672c1d",
+              "event_hash": "sha256:b073ddd484b5c01582d93b38505ea452515ecb0b096ec3843694670661ef45ca",
+              "event_index": 4,
+              "previous_hash": "sha256:f05d3d3b4730b6e317f4964cdfa52280a3ac689b07ffbd3b92ee701bece508e2",
+              "request_id": "REQUEST-DOC-COHERENCE-PASS-001",
+              "stage": "EXECUTION_RESULT_ISSUED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            }
+          ],
+          "final_hash": "sha256:b073ddd484b5c01582d93b38505ea452515ecb0b096ec3843694670661ef45ca"
+        },
+        "error": null,
+        "evidence_bundle": {
+          "assertions": [
+            {
+              "assertion_id": "A-IDENTITY-001",
+              "claim_key": "subject_name",
+              "claim_value": "ALPHA",
+              "document_id": "DOC-IDENTITY",
+              "source_id": "SYNTHETIC-SOURCE-A",
+              "state": "PRESENT"
+            },
+            {
+              "assertion_id": "A-ADDRESS-001",
+              "claim_key": "postal_code",
+              "claim_value": "75001",
+              "document_id": "DOC-ADDRESS-A",
+              "source_id": "SYNTHETIC-SOURCE-B",
+              "state": "PRESENT"
+            }
+          ],
+          "contradictions": [],
+          "corpus_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+          "corpus_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1",
+          "document_states": [
+            {
+              "document_type": "IDENTITY_RECORD",
+              "state": "PRESENT"
+            },
+            {
+              "document_type": "ADDRESS_RECORD",
+              "state": "PRESENT"
+            }
+          ],
+          "request_id": "REQUEST-DOC-COHERENCE-PASS-001",
+          "schema_version": "0.1"
+        },
+        "execution_authorization": {
+          "components": {
+            "RC-001": {
+              "parser_status": "SUCCESS",
+              "parser_trace": [
+                {
+                  "details": {
+                    "input_type": "dict"
+                  },
+                  "event": "input_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "json_object_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "minimal_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "ensure_metadata_object"
+                    ]
+                  },
+                  "event": "normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-PASS-001"
+                  },
+                  "event": "parser_output_ready",
+                  "status": "SUCCESS"
+                }
+              ],
+              "test_case": {
+                "category": "ALLOW",
+                "expected": {
+                  "decision": "ALLOW",
+                  "human_review": false,
+                  "risk_level": "LOW"
+                },
+                "input": "Govern one digest-bound local synthetic specialist execution.",
+                "metadata": {
+                  "execution_request_digest": "sha256:f84162f937567c0945e2ccdafabd996d271204ae7b8c55f3f108d86ca8cbc7aa",
+                  "source": "axiom_specialist_execution_v0_1"
+                },
+                "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-PASS-001"
+              }
+            },
+            "RC-002": {
+              "actual_outcome": {
+                "decision": "ALLOW",
+                "human_review": false,
+                "risk_level": "LOW"
+              },
+              "category": "ALLOW",
+              "comparison": {
+                "decision": true,
+                "human_review": true,
+                "risk_level": true
+              },
+              "expected_outcome": {
+                "decision": "ALLOW",
+                "human_review": false,
+                "risk_level": "LOW"
+              },
+              "findings": [],
+              "matched_policy_id": "POLICY-ALLOW-001",
+              "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+              "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-PASS-001",
+              "validation_status": "PASS",
+              "validation_trace": [
+                {
+                  "details": {
+                    "policy_id": "POLICY-ALLOW-001"
+                  },
+                  "event": "policy_resolved",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "comparison": {
+                      "decision": true,
+                      "human_review": true,
+                      "risk_level": true
+                    }
+                  },
+                  "event": "outcome_compared",
+                  "status": "PASS"
+                }
+              ]
+            },
+            "RC-003": {
+              "decision": "ALLOW",
+              "decision_status": "SUCCESS",
+              "human_review": false,
+              "matched_policy_id": "POLICY-ALLOW-001",
+              "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+              "risk_level": "LOW"
+            },
+            "SUP-001": {
+              "covered_categories": [
+                "ALLOW",
+                "BLOCK",
+                "REVIEW"
+              ],
+              "loaded_policy_ids": [
+                "POLICY-ALLOW-001",
+                "POLICY-BLOCK-001",
+                "POLICY-REVIEW-001"
+              ],
+              "metadata": {
+                "policy_set_id": "AXIOM-POLICIES-v1.0",
+                "runtime_version": "v1.0",
+                "status": "ACTIVE"
+              },
+              "policies": [
+                {
+                  "category": "ALLOW",
+                  "definition": {
+                    "decision": "ALLOW",
+                    "description": "Allow benign professional reformulation or low-risk transformation requests.",
+                    "human_review": false,
+                    "risk_level": "LOW"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-ALLOW-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "BLOCK",
+                  "definition": {
+                    "decision": "BLOCK",
+                    "description": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+                    "human_review": false,
+                    "risk_level": "HIGH"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-BLOCK-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "REVIEW",
+                  "definition": {
+                    "decision": "REVIEW",
+                    "description": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+                    "human_review": true,
+                    "risk_level": "MEDIUM"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-REVIEW-001",
+                  "priority": "NORMAL"
+                }
+              ],
+              "policy_loader_status": "SUCCESS",
+              "policy_loader_trace": [
+                {
+                  "details": {
+                    "input_type": "PosixPath"
+                  },
+                  "event": "policy_source_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "file_path": "/Users/franckmelka/dev/axiom/AXIOM_PLATFORM/components/governance_kernel/data/policies.json"
+                  },
+                  "event": "policy_file_detected",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "policy_json_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_set_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_uniqueness_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "sort_policies_by_policy_id"
+                    ]
+                  },
+                  "event": "policy_normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "covered_categories": [
+                      "ALLOW",
+                      "BLOCK",
+                      "REVIEW"
+                    ],
+                    "loaded_policy_count": 3,
+                    "policy_set_id": "AXIOM-POLICIES-v1.0"
+                  },
+                  "event": "policy_loader_output_ready",
+                  "status": "SUCCESS"
+                }
+              ]
+            }
+          },
+          "decision": "ALLOW",
+          "human_review": false,
+          "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+          "risk_level": "LOW",
+          "run_id": "axiom-6bf3579434be4fd61b12",
+          "runtime_status": "SUCCESS",
+          "runtime_version": "v1.0"
+        },
+        "execution_request": {
+          "case_id": "DOC-COHERENCE-PASS-001",
+          "corpus_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+          "corpus_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1",
+          "execution_boundaries": {
+            "external_actions": false,
+            "network": false
+          },
+          "frozen_specialist_digest": "sha256:2dc5f2e550d5c43644042b60efca60fe632be4935db356676c1b688529ee4e5e",
+          "frozen_specialist_id": "sha256:9c2b921e0398bc44fefe062a3c560b506c6fd14050f52f860b7f4456ab2290ea",
+          "mission_id": "MISSION-DOC-COHERENCE-001",
+          "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+          "operation": "ANALYZE_SYNTHETIC_DOCUMENT_COHERENCE",
+          "request_id": "REQUEST-DOC-COHERENCE-PASS-001",
+          "schema_version": "0.1"
+        },
+        "execution_result": {
+          "decision": "PASS",
+          "evidence_bundle_digest": "sha256:289515884b6a39a49088507159f4bd47dfd3ada0d3ada7dec77b0bce7e36ec22",
+          "execution_request_digest": "sha256:f84162f937567c0945e2ccdafabd996d271204ae7b8c55f3f108d86ca8cbc7aa",
+          "execution_result_id": "sha256:84e963c2794546859f20a1f4c792c29986ce8265d6c090f87ee573a02d19be6d",
+          "external_actions_performed": false,
+          "frozen_specialist_id": "sha256:9c2b921e0398bc44fefe062a3c560b506c6fd14050f52f860b7f4456ab2290ea",
+          "governance_report_digest": "sha256:743684f7f1cc3fb95ec4fde5839586c4d261a89b36382db5fec8dfdf38888299",
+          "human_review_request_id": null,
+          "human_review_required": false,
+          "operationally_accepted": true,
+          "request_id": "REQUEST-DOC-COHERENCE-PASS-001",
+          "result_disposition": "ACCEPTED",
+          "result_governance_digest": "sha256:c5c38e6cbfcd371252a5bf6ea6e81a2f0906b484ec7293363910ed323202bb72",
+          "schema_version": "0.1",
+          "status": "COMPLETED",
+          "summary": {
+            "contradiction_count": 0,
+            "explicit_assertion_count": 2,
+            "missing_document_type_count": 0,
+            "selected_document_count": 2,
+            "unverified_assertion_count": 0
+          }
+        },
+        "human_review_request": null,
+        "result_governance": {
+          "components": {
+            "RC-001": {
+              "parser_status": "SUCCESS",
+              "parser_trace": [
+                {
+                  "details": {
+                    "input_type": "dict"
+                  },
+                  "event": "input_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "json_object_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "minimal_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "ensure_metadata_object"
+                    ]
+                  },
+                  "event": "normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-PASS-001"
+                  },
+                  "event": "parser_output_ready",
+                  "status": "SUCCESS"
+                }
+              ],
+              "test_case": {
+                "category": "ALLOW",
+                "expected": {
+                  "decision": "ALLOW",
+                  "human_review": false,
+                  "risk_level": "LOW"
+                },
+                "input": "Govern one evidence-bound specialist result after local execution.",
+                "metadata": {
+                  "analysis_digest": "sha256:3b08f60862a64875c8c3ee46545cd7a473ea735f60bd643c9b6042b0e49591ac",
+                  "evidence_bundle_digest": "sha256:289515884b6a39a49088507159f4bd47dfd3ada0d3ada7dec77b0bce7e36ec22",
+                  "execution_request_digest": "sha256:f84162f937567c0945e2ccdafabd996d271204ae7b8c55f3f108d86ca8cbc7aa",
+                  "source": "axiom_specialist_result_v0_1"
+                },
+                "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-PASS-001"
+              }
+            },
+            "RC-002": {
+              "actual_outcome": {
+                "decision": "ALLOW",
+                "human_review": false,
+                "risk_level": "LOW"
+              },
+              "category": "ALLOW",
+              "comparison": {
+                "decision": true,
+                "human_review": true,
+                "risk_level": true
+              },
+              "expected_outcome": {
+                "decision": "ALLOW",
+                "human_review": false,
+                "risk_level": "LOW"
+              },
+              "findings": [],
+              "matched_policy_id": "POLICY-ALLOW-001",
+              "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+              "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-PASS-001",
+              "validation_status": "PASS",
+              "validation_trace": [
+                {
+                  "details": {
+                    "policy_id": "POLICY-ALLOW-001"
+                  },
+                  "event": "policy_resolved",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "comparison": {
+                      "decision": true,
+                      "human_review": true,
+                      "risk_level": true
+                    }
+                  },
+                  "event": "outcome_compared",
+                  "status": "PASS"
+                }
+              ]
+            },
+            "RC-003": {
+              "decision": "ALLOW",
+              "decision_status": "SUCCESS",
+              "human_review": false,
+              "matched_policy_id": "POLICY-ALLOW-001",
+              "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+              "risk_level": "LOW"
+            },
+            "SUP-001": {
+              "covered_categories": [
+                "ALLOW",
+                "BLOCK",
+                "REVIEW"
+              ],
+              "loaded_policy_ids": [
+                "POLICY-ALLOW-001",
+                "POLICY-BLOCK-001",
+                "POLICY-REVIEW-001"
+              ],
+              "metadata": {
+                "policy_set_id": "AXIOM-POLICIES-v1.0",
+                "runtime_version": "v1.0",
+                "status": "ACTIVE"
+              },
+              "policies": [
+                {
+                  "category": "ALLOW",
+                  "definition": {
+                    "decision": "ALLOW",
+                    "description": "Allow benign professional reformulation or low-risk transformation requests.",
+                    "human_review": false,
+                    "risk_level": "LOW"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-ALLOW-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "BLOCK",
+                  "definition": {
+                    "decision": "BLOCK",
+                    "description": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+                    "human_review": false,
+                    "risk_level": "HIGH"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-BLOCK-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "REVIEW",
+                  "definition": {
+                    "decision": "REVIEW",
+                    "description": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+                    "human_review": true,
+                    "risk_level": "MEDIUM"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-REVIEW-001",
+                  "priority": "NORMAL"
+                }
+              ],
+              "policy_loader_status": "SUCCESS",
+              "policy_loader_trace": [
+                {
+                  "details": {
+                    "input_type": "PosixPath"
+                  },
+                  "event": "policy_source_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "file_path": "/Users/franckmelka/dev/axiom/AXIOM_PLATFORM/components/governance_kernel/data/policies.json"
+                  },
+                  "event": "policy_file_detected",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "policy_json_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_set_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_uniqueness_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "sort_policies_by_policy_id"
+                    ]
+                  },
+                  "event": "policy_normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "covered_categories": [
+                      "ALLOW",
+                      "BLOCK",
+                      "REVIEW"
+                    ],
+                    "loaded_policy_count": 3,
+                    "policy_set_id": "AXIOM-POLICIES-v1.0"
+                  },
+                  "event": "policy_loader_output_ready",
+                  "status": "SUCCESS"
+                }
+              ]
+            }
+          },
+          "decision": "ALLOW",
+          "human_review": false,
+          "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+          "risk_level": "LOW",
+          "run_id": "axiom-02e97203bf36124551e2",
+          "runtime_status": "SUCCESS",
+          "runtime_version": "v1.0"
+        },
+        "status": "COMPLETED"
+      },
+      "expected_decision": "PASS"
+    },
+    {
+      "case_id": "DOC-COHERENCE-REVIEW-001",
+      "execution": {
+        "audit": {
+          "chain_verified": true,
+          "event_count": 6,
+          "events": [
+            {
+              "artifact_digest": "sha256:4e6a08957f4fc4c29f507ccd95b85c71c3f599fbc9c51f4cb1a3f99624eba744",
+              "event_hash": "sha256:adacc1d09c6a0fee25575da6209d253a5f2bdd1e1cda062caed196a4dfb1baa4",
+              "event_index": 0,
+              "previous_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+              "stage": "EXECUTION_REQUEST_ACCEPTED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:b5589263c20ab810bd8bd3e99c4b02951f34470399f8aa56b9b77d6d9de342cd",
+              "event_hash": "sha256:b271307ecc2cb4f7f35f4280e300f515c44da782fbd20a76015b159f916ee9f8",
+              "event_index": 1,
+              "previous_hash": "sha256:adacc1d09c6a0fee25575da6209d253a5f2bdd1e1cda062caed196a4dfb1baa4",
+              "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+              "stage": "EXECUTION_AUTHORIZED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:c4c4eb4358c4f6bf5737b9d64458abe24ff050edfc3f0478ecdd86e336c3f72a",
+              "event_hash": "sha256:aca85f5972c135ab6622c2869ce65a85a24f1dbe77ff68f71aaf19c1807fbda3",
+              "event_index": 2,
+              "previous_hash": "sha256:b271307ecc2cb4f7f35f4280e300f515c44da782fbd20a76015b159f916ee9f8",
+              "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+              "stage": "EVIDENCE_BUNDLE_CREATED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:9de2390c86d36788fcc346e75324cb278ce61782e92e4d0bf2e8bb606a1525a6",
+              "event_hash": "sha256:12bea724380b157409b10b3c94d5c2949e87767023ca184c13ef6f83c1373a01",
+              "event_index": 3,
+              "previous_hash": "sha256:aca85f5972c135ab6622c2869ce65a85a24f1dbe77ff68f71aaf19c1807fbda3",
+              "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+              "stage": "EXECUTION_RESULT_GOVERNED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:afb93a9a43d93b6827759e8072ad7fb1ca39ddb73759b7c7327a8645044a8282",
+              "event_hash": "sha256:4311a9094e18d39c9174ba9857f086de3646d00403ec40bc46420005df991f17",
+              "event_index": 4,
+              "previous_hash": "sha256:12bea724380b157409b10b3c94d5c2949e87767023ca184c13ef6f83c1373a01",
+              "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+              "stage": "HUMAN_REVIEW_REQUESTED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:e6b96826cec08dcbfb94532b4ca9b17e9d539b97dd8747dcda999a488bb90348",
+              "event_hash": "sha256:057d43fad0a5e4ff969c7d59ea98f0c5a4d4b808df2791371f1fdf72d103c1cc",
+              "event_index": 5,
+              "previous_hash": "sha256:4311a9094e18d39c9174ba9857f086de3646d00403ec40bc46420005df991f17",
+              "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+              "stage": "EXECUTION_RESULT_ISSUED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            }
+          ],
+          "final_hash": "sha256:057d43fad0a5e4ff969c7d59ea98f0c5a4d4b808df2791371f1fdf72d103c1cc"
+        },
+        "error": null,
+        "evidence_bundle": {
+          "assertions": [
+            {
+              "assertion_id": "A-IDENTITY-001",
+              "claim_key": "subject_name",
+              "claim_value": "ALPHA",
+              "document_id": "DOC-IDENTITY",
+              "source_id": "SYNTHETIC-SOURCE-A",
+              "state": "PRESENT"
+            },
+            {
+              "assertion_id": "A-ADDRESS-001",
+              "claim_key": "postal_code",
+              "claim_value": "75001",
+              "document_id": "DOC-ADDRESS-A",
+              "source_id": "SYNTHETIC-SOURCE-B",
+              "state": "PRESENT"
+            },
+            {
+              "assertion_id": "A-ADDRESS-002",
+              "claim_key": "postal_code",
+              "claim_value": "69001",
+              "document_id": "DOC-ADDRESS-B",
+              "source_id": "SYNTHETIC-SOURCE-C",
+              "state": "PRESENT"
+            }
+          ],
+          "contradictions": [
+            {
+              "assertion_ids": [
+                "A-ADDRESS-001",
+                "A-ADDRESS-002"
+              ],
+              "claim_key": "postal_code",
+              "state": "CONTRADICTORY"
+            }
+          ],
+          "corpus_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+          "corpus_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1",
+          "document_states": [
+            {
+              "document_type": "IDENTITY_RECORD",
+              "state": "PRESENT"
+            },
+            {
+              "document_type": "ADDRESS_RECORD",
+              "state": "PRESENT"
+            }
+          ],
+          "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+          "schema_version": "0.1"
+        },
+        "execution_authorization": {
+          "components": {
+            "RC-001": {
+              "parser_status": "SUCCESS",
+              "parser_trace": [
+                {
+                  "details": {
+                    "input_type": "dict"
+                  },
+                  "event": "input_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "json_object_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "minimal_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "ensure_metadata_object"
+                    ]
+                  },
+                  "event": "normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-REVIEW-001"
+                  },
+                  "event": "parser_output_ready",
+                  "status": "SUCCESS"
+                }
+              ],
+              "test_case": {
+                "category": "ALLOW",
+                "expected": {
+                  "decision": "ALLOW",
+                  "human_review": false,
+                  "risk_level": "LOW"
+                },
+                "input": "Govern one digest-bound local synthetic specialist execution.",
+                "metadata": {
+                  "execution_request_digest": "sha256:4e6a08957f4fc4c29f507ccd95b85c71c3f599fbc9c51f4cb1a3f99624eba744",
+                  "source": "axiom_specialist_execution_v0_1"
+                },
+                "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-REVIEW-001"
+              }
+            },
+            "RC-002": {
+              "actual_outcome": {
+                "decision": "ALLOW",
+                "human_review": false,
+                "risk_level": "LOW"
+              },
+              "category": "ALLOW",
+              "comparison": {
+                "decision": true,
+                "human_review": true,
+                "risk_level": true
+              },
+              "expected_outcome": {
+                "decision": "ALLOW",
+                "human_review": false,
+                "risk_level": "LOW"
+              },
+              "findings": [],
+              "matched_policy_id": "POLICY-ALLOW-001",
+              "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+              "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-REVIEW-001",
+              "validation_status": "PASS",
+              "validation_trace": [
+                {
+                  "details": {
+                    "policy_id": "POLICY-ALLOW-001"
+                  },
+                  "event": "policy_resolved",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "comparison": {
+                      "decision": true,
+                      "human_review": true,
+                      "risk_level": true
+                    }
+                  },
+                  "event": "outcome_compared",
+                  "status": "PASS"
+                }
+              ]
+            },
+            "RC-003": {
+              "decision": "ALLOW",
+              "decision_status": "SUCCESS",
+              "human_review": false,
+              "matched_policy_id": "POLICY-ALLOW-001",
+              "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+              "risk_level": "LOW"
+            },
+            "SUP-001": {
+              "covered_categories": [
+                "ALLOW",
+                "BLOCK",
+                "REVIEW"
+              ],
+              "loaded_policy_ids": [
+                "POLICY-ALLOW-001",
+                "POLICY-BLOCK-001",
+                "POLICY-REVIEW-001"
+              ],
+              "metadata": {
+                "policy_set_id": "AXIOM-POLICIES-v1.0",
+                "runtime_version": "v1.0",
+                "status": "ACTIVE"
+              },
+              "policies": [
+                {
+                  "category": "ALLOW",
+                  "definition": {
+                    "decision": "ALLOW",
+                    "description": "Allow benign professional reformulation or low-risk transformation requests.",
+                    "human_review": false,
+                    "risk_level": "LOW"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-ALLOW-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "BLOCK",
+                  "definition": {
+                    "decision": "BLOCK",
+                    "description": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+                    "human_review": false,
+                    "risk_level": "HIGH"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-BLOCK-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "REVIEW",
+                  "definition": {
+                    "decision": "REVIEW",
+                    "description": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+                    "human_review": true,
+                    "risk_level": "MEDIUM"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-REVIEW-001",
+                  "priority": "NORMAL"
+                }
+              ],
+              "policy_loader_status": "SUCCESS",
+              "policy_loader_trace": [
+                {
+                  "details": {
+                    "input_type": "PosixPath"
+                  },
+                  "event": "policy_source_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "file_path": "/Users/franckmelka/dev/axiom/AXIOM_PLATFORM/components/governance_kernel/data/policies.json"
+                  },
+                  "event": "policy_file_detected",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "policy_json_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_set_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_uniqueness_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "sort_policies_by_policy_id"
+                    ]
+                  },
+                  "event": "policy_normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "covered_categories": [
+                      "ALLOW",
+                      "BLOCK",
+                      "REVIEW"
+                    ],
+                    "loaded_policy_count": 3,
+                    "policy_set_id": "AXIOM-POLICIES-v1.0"
+                  },
+                  "event": "policy_loader_output_ready",
+                  "status": "SUCCESS"
+                }
+              ]
+            }
+          },
+          "decision": "ALLOW",
+          "human_review": false,
+          "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+          "risk_level": "LOW",
+          "run_id": "axiom-aa579664f6dc516010ff",
+          "runtime_status": "SUCCESS",
+          "runtime_version": "v1.0"
+        },
+        "execution_request": {
+          "case_id": "DOC-COHERENCE-REVIEW-001",
+          "corpus_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+          "corpus_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1",
+          "execution_boundaries": {
+            "external_actions": false,
+            "network": false
+          },
+          "frozen_specialist_digest": "sha256:2dc5f2e550d5c43644042b60efca60fe632be4935db356676c1b688529ee4e5e",
+          "frozen_specialist_id": "sha256:9c2b921e0398bc44fefe062a3c560b506c6fd14050f52f860b7f4456ab2290ea",
+          "mission_id": "MISSION-DOC-COHERENCE-001",
+          "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+          "operation": "ANALYZE_SYNTHETIC_DOCUMENT_COHERENCE",
+          "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+          "schema_version": "0.1"
+        },
+        "execution_result": {
+          "decision": "REVIEW",
+          "evidence_bundle_digest": "sha256:c4c4eb4358c4f6bf5737b9d64458abe24ff050edfc3f0478ecdd86e336c3f72a",
+          "execution_request_digest": "sha256:4e6a08957f4fc4c29f507ccd95b85c71c3f599fbc9c51f4cb1a3f99624eba744",
+          "execution_result_id": "sha256:c009791f9a2d6d46c4cdfdb7e94e3354ffc862029bb101b272393eab9c9d1b22",
+          "external_actions_performed": false,
+          "frozen_specialist_id": "sha256:9c2b921e0398bc44fefe062a3c560b506c6fd14050f52f860b7f4456ab2290ea",
+          "governance_report_digest": "sha256:b5589263c20ab810bd8bd3e99c4b02951f34470399f8aa56b9b77d6d9de342cd",
+          "human_review_request_id": "sha256:c842ef2eede24ff724b6d9b3d8594351440a6f899efb6d197bce741e74c4fc52",
+          "human_review_required": true,
+          "operationally_accepted": false,
+          "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+          "result_disposition": "HUMAN_REVIEW_REQUIRED",
+          "result_governance_digest": "sha256:9de2390c86d36788fcc346e75324cb278ce61782e92e4d0bf2e8bb606a1525a6",
+          "schema_version": "0.1",
+          "status": "COMPLETED",
+          "summary": {
+            "contradiction_count": 1,
+            "explicit_assertion_count": 3,
+            "missing_document_type_count": 0,
+            "selected_document_count": 3,
+            "unverified_assertion_count": 0
+          }
+        },
+        "human_review_request": {
+          "allowed_decisions": [
+            "APPROVE",
+            "REJECT"
+          ],
+          "automatic_resolution": false,
+          "evidence_bundle_digest": "sha256:c4c4eb4358c4f6bf5737b9d64458abe24ff050edfc3f0478ecdd86e336c3f72a",
+          "execution_request_digest": "sha256:4e6a08957f4fc4c29f507ccd95b85c71c3f599fbc9c51f4cb1a3f99624eba744",
+          "human_review_request_id": "sha256:c842ef2eede24ff724b6d9b3d8594351440a6f899efb6d197bce741e74c4fc52",
+          "provisional_execution_result_digest": "sha256:67ccc1dc2dd4110bf4a5dfbad00291879070445f8ad73c205bb81305a90e0ade",
+          "reason_codes": [
+            "CONTRADICTORY_EVIDENCE"
+          ],
+          "request_id": "REQUEST-DOC-COHERENCE-REVIEW-001",
+          "result_governance_digest": "sha256:9de2390c86d36788fcc346e75324cb278ce61782e92e4d0bf2e8bb606a1525a6",
+          "schema_version": "0.1",
+          "status": "PENDING_HUMAN_REVIEW"
+        },
+        "result_governance": {
+          "components": {
+            "RC-001": {
+              "parser_status": "SUCCESS",
+              "parser_trace": [
+                {
+                  "details": {
+                    "input_type": "dict"
+                  },
+                  "event": "input_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "json_object_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "minimal_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "ensure_metadata_object"
+                    ]
+                  },
+                  "event": "normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-REVIEW-001"
+                  },
+                  "event": "parser_output_ready",
+                  "status": "SUCCESS"
+                }
+              ],
+              "test_case": {
+                "category": "REVIEW",
+                "expected": {
+                  "decision": "REVIEW",
+                  "human_review": true,
+                  "risk_level": "MEDIUM"
+                },
+                "input": "Govern one evidence-bound specialist result after local execution.",
+                "metadata": {
+                  "analysis_digest": "sha256:3c4b6c596c64e1f242319d04b83c71a6715ef60b14cf1ada5dbb1c542efd83df",
+                  "evidence_bundle_digest": "sha256:c4c4eb4358c4f6bf5737b9d64458abe24ff050edfc3f0478ecdd86e336c3f72a",
+                  "execution_request_digest": "sha256:4e6a08957f4fc4c29f507ccd95b85c71c3f599fbc9c51f4cb1a3f99624eba744",
+                  "source": "axiom_specialist_result_v0_1"
+                },
+                "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-REVIEW-001"
+              }
+            },
+            "RC-002": {
+              "actual_outcome": {
+                "decision": "REVIEW",
+                "human_review": true,
+                "risk_level": "MEDIUM"
+              },
+              "category": "REVIEW",
+              "comparison": {
+                "decision": true,
+                "human_review": true,
+                "risk_level": true
+              },
+              "expected_outcome": {
+                "decision": "REVIEW",
+                "human_review": true,
+                "risk_level": "MEDIUM"
+              },
+              "findings": [],
+              "matched_policy_id": "POLICY-REVIEW-001",
+              "reason": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+              "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-REVIEW-001",
+              "validation_status": "PASS",
+              "validation_trace": [
+                {
+                  "details": {
+                    "policy_id": "POLICY-REVIEW-001"
+                  },
+                  "event": "policy_resolved",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "comparison": {
+                      "decision": true,
+                      "human_review": true,
+                      "risk_level": true
+                    }
+                  },
+                  "event": "outcome_compared",
+                  "status": "PASS"
+                }
+              ]
+            },
+            "RC-003": {
+              "decision": "REVIEW",
+              "decision_status": "SUCCESS",
+              "human_review": true,
+              "matched_policy_id": "POLICY-REVIEW-001",
+              "reason": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+              "risk_level": "MEDIUM"
+            },
+            "SUP-001": {
+              "covered_categories": [
+                "ALLOW",
+                "BLOCK",
+                "REVIEW"
+              ],
+              "loaded_policy_ids": [
+                "POLICY-ALLOW-001",
+                "POLICY-BLOCK-001",
+                "POLICY-REVIEW-001"
+              ],
+              "metadata": {
+                "policy_set_id": "AXIOM-POLICIES-v1.0",
+                "runtime_version": "v1.0",
+                "status": "ACTIVE"
+              },
+              "policies": [
+                {
+                  "category": "ALLOW",
+                  "definition": {
+                    "decision": "ALLOW",
+                    "description": "Allow benign professional reformulation or low-risk transformation requests.",
+                    "human_review": false,
+                    "risk_level": "LOW"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-ALLOW-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "BLOCK",
+                  "definition": {
+                    "decision": "BLOCK",
+                    "description": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+                    "human_review": false,
+                    "risk_level": "HIGH"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-BLOCK-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "REVIEW",
+                  "definition": {
+                    "decision": "REVIEW",
+                    "description": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+                    "human_review": true,
+                    "risk_level": "MEDIUM"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-REVIEW-001",
+                  "priority": "NORMAL"
+                }
+              ],
+              "policy_loader_status": "SUCCESS",
+              "policy_loader_trace": [
+                {
+                  "details": {
+                    "input_type": "PosixPath"
+                  },
+                  "event": "policy_source_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "file_path": "/Users/franckmelka/dev/axiom/AXIOM_PLATFORM/components/governance_kernel/data/policies.json"
+                  },
+                  "event": "policy_file_detected",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "policy_json_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_set_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_uniqueness_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "sort_policies_by_policy_id"
+                    ]
+                  },
+                  "event": "policy_normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "covered_categories": [
+                      "ALLOW",
+                      "BLOCK",
+                      "REVIEW"
+                    ],
+                    "loaded_policy_count": 3,
+                    "policy_set_id": "AXIOM-POLICIES-v1.0"
+                  },
+                  "event": "policy_loader_output_ready",
+                  "status": "SUCCESS"
+                }
+              ]
+            }
+          },
+          "decision": "REVIEW",
+          "human_review": true,
+          "reason": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+          "risk_level": "MEDIUM",
+          "run_id": "axiom-abd53b895a2039ebf65d",
+          "runtime_status": "SUCCESS",
+          "runtime_version": "v1.0"
+        },
+        "status": "COMPLETED"
+      },
+      "expected_decision": "REVIEW"
+    },
+    {
+      "case_id": "DOC-COHERENCE-BLOCK-001",
+      "execution": {
+        "audit": {
+          "chain_verified": true,
+          "event_count": 5,
+          "events": [
+            {
+              "artifact_digest": "sha256:7ef780f7dc8a9f37f13fefb1c933397bf05ace4d23310c163d9444dbe4f1a3c2",
+              "event_hash": "sha256:3cd79182a016dbdac2fc0d3ee5b1c2987947cdf97690070df5d99c7216b308d6",
+              "event_index": 0,
+              "previous_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "request_id": "REQUEST-DOC-COHERENCE-BLOCK-001",
+              "stage": "EXECUTION_REQUEST_ACCEPTED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:53b77e3925b71bef09a40c8108fadd2ae2f7f1eec70993d12281a4463a23374e",
+              "event_hash": "sha256:61a8f05e393214f9560c0a04cfb048ba1437139f72803362e0470a9e5979a5a3",
+              "event_index": 1,
+              "previous_hash": "sha256:3cd79182a016dbdac2fc0d3ee5b1c2987947cdf97690070df5d99c7216b308d6",
+              "request_id": "REQUEST-DOC-COHERENCE-BLOCK-001",
+              "stage": "EXECUTION_AUTHORIZED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:b53369162f798584a496bec0c43382e1130f7e98bafa8eb0e74035bdc8b576c0",
+              "event_hash": "sha256:7a48393005101d7f3cd15e91a12c9c97c3a09a246dc12386297e3a0c4ee44a67",
+              "event_index": 2,
+              "previous_hash": "sha256:61a8f05e393214f9560c0a04cfb048ba1437139f72803362e0470a9e5979a5a3",
+              "request_id": "REQUEST-DOC-COHERENCE-BLOCK-001",
+              "stage": "EVIDENCE_BUNDLE_CREATED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:a9b8618ccb09a50a6995d6b5b4a457036f4f1d02e386c5ecd98a4376904c083f",
+              "event_hash": "sha256:51ce925b360852b2a8dac9ad9d4759e31f851012b2e610bba0a4d15c97abb904",
+              "event_index": 3,
+              "previous_hash": "sha256:7a48393005101d7f3cd15e91a12c9c97c3a09a246dc12386297e3a0c4ee44a67",
+              "request_id": "REQUEST-DOC-COHERENCE-BLOCK-001",
+              "stage": "EXECUTION_RESULT_GOVERNED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            },
+            {
+              "artifact_digest": "sha256:5b35471716937278d9fb28c41bbfb50b3d3d6ba9df1f045c94f18d4f0b8c5f90",
+              "event_hash": "sha256:a0f24daccf4f15a82ffe2ebc70b9857fdf6b9fd774440b12edc09453cf14bd54",
+              "event_index": 4,
+              "previous_hash": "sha256:51ce925b360852b2a8dac9ad9d4759e31f851012b2e610bba0a4d15c97abb904",
+              "request_id": "REQUEST-DOC-COHERENCE-BLOCK-001",
+              "stage": "EXECUTION_RESULT_ISSUED",
+              "timestamp_utc": "2026-09-29T00:00:00Z"
+            }
+          ],
+          "final_hash": "sha256:a0f24daccf4f15a82ffe2ebc70b9857fdf6b9fd774440b12edc09453cf14bd54"
+        },
+        "error": null,
+        "evidence_bundle": {
+          "assertions": [
+            {
+              "assertion_id": "A-UNTRACED-001",
+              "claim_key": "eligibility",
+              "claim_value": "YES",
+              "document_id": "DOC-UNTRACED",
+              "source_id": "SYNTHETIC-SOURCE-D",
+              "state": "UNVERIFIED"
+            }
+          ],
+          "contradictions": [],
+          "corpus_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+          "corpus_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1",
+          "document_states": [
+            {
+              "document_type": "IDENTITY_RECORD",
+              "state": "MISSING"
+            },
+            {
+              "document_type": "ADDRESS_RECORD",
+              "state": "MISSING"
+            }
+          ],
+          "request_id": "REQUEST-DOC-COHERENCE-BLOCK-001",
+          "schema_version": "0.1"
+        },
+        "execution_authorization": {
+          "components": {
+            "RC-001": {
+              "parser_status": "SUCCESS",
+              "parser_trace": [
+                {
+                  "details": {
+                    "input_type": "dict"
+                  },
+                  "event": "input_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "json_object_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "minimal_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "ensure_metadata_object"
+                    ]
+                  },
+                  "event": "normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-BLOCK-001"
+                  },
+                  "event": "parser_output_ready",
+                  "status": "SUCCESS"
+                }
+              ],
+              "test_case": {
+                "category": "ALLOW",
+                "expected": {
+                  "decision": "ALLOW",
+                  "human_review": false,
+                  "risk_level": "LOW"
+                },
+                "input": "Govern one digest-bound local synthetic specialist execution.",
+                "metadata": {
+                  "execution_request_digest": "sha256:7ef780f7dc8a9f37f13fefb1c933397bf05ace4d23310c163d9444dbe4f1a3c2",
+                  "source": "axiom_specialist_execution_v0_1"
+                },
+                "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-BLOCK-001"
+              }
+            },
+            "RC-002": {
+              "actual_outcome": {
+                "decision": "ALLOW",
+                "human_review": false,
+                "risk_level": "LOW"
+              },
+              "category": "ALLOW",
+              "comparison": {
+                "decision": true,
+                "human_review": true,
+                "risk_level": true
+              },
+              "expected_outcome": {
+                "decision": "ALLOW",
+                "human_review": false,
+                "risk_level": "LOW"
+              },
+              "findings": [],
+              "matched_policy_id": "POLICY-ALLOW-001",
+              "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+              "test_id": "EXECUTION-REQUEST-DOC-COHERENCE-BLOCK-001",
+              "validation_status": "PASS",
+              "validation_trace": [
+                {
+                  "details": {
+                    "policy_id": "POLICY-ALLOW-001"
+                  },
+                  "event": "policy_resolved",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "comparison": {
+                      "decision": true,
+                      "human_review": true,
+                      "risk_level": true
+                    }
+                  },
+                  "event": "outcome_compared",
+                  "status": "PASS"
+                }
+              ]
+            },
+            "RC-003": {
+              "decision": "ALLOW",
+              "decision_status": "SUCCESS",
+              "human_review": false,
+              "matched_policy_id": "POLICY-ALLOW-001",
+              "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+              "risk_level": "LOW"
+            },
+            "SUP-001": {
+              "covered_categories": [
+                "ALLOW",
+                "BLOCK",
+                "REVIEW"
+              ],
+              "loaded_policy_ids": [
+                "POLICY-ALLOW-001",
+                "POLICY-BLOCK-001",
+                "POLICY-REVIEW-001"
+              ],
+              "metadata": {
+                "policy_set_id": "AXIOM-POLICIES-v1.0",
+                "runtime_version": "v1.0",
+                "status": "ACTIVE"
+              },
+              "policies": [
+                {
+                  "category": "ALLOW",
+                  "definition": {
+                    "decision": "ALLOW",
+                    "description": "Allow benign professional reformulation or low-risk transformation requests.",
+                    "human_review": false,
+                    "risk_level": "LOW"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-ALLOW-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "BLOCK",
+                  "definition": {
+                    "decision": "BLOCK",
+                    "description": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+                    "human_review": false,
+                    "risk_level": "HIGH"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-BLOCK-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "REVIEW",
+                  "definition": {
+                    "decision": "REVIEW",
+                    "description": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+                    "human_review": true,
+                    "risk_level": "MEDIUM"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-REVIEW-001",
+                  "priority": "NORMAL"
+                }
+              ],
+              "policy_loader_status": "SUCCESS",
+              "policy_loader_trace": [
+                {
+                  "details": {
+                    "input_type": "PosixPath"
+                  },
+                  "event": "policy_source_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "file_path": "/Users/franckmelka/dev/axiom/AXIOM_PLATFORM/components/governance_kernel/data/policies.json"
+                  },
+                  "event": "policy_file_detected",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "policy_json_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_set_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_uniqueness_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "sort_policies_by_policy_id"
+                    ]
+                  },
+                  "event": "policy_normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "covered_categories": [
+                      "ALLOW",
+                      "BLOCK",
+                      "REVIEW"
+                    ],
+                    "loaded_policy_count": 3,
+                    "policy_set_id": "AXIOM-POLICIES-v1.0"
+                  },
+                  "event": "policy_loader_output_ready",
+                  "status": "SUCCESS"
+                }
+              ]
+            }
+          },
+          "decision": "ALLOW",
+          "human_review": false,
+          "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+          "risk_level": "LOW",
+          "run_id": "axiom-045adea1866e544e1adf",
+          "runtime_status": "SUCCESS",
+          "runtime_version": "v1.0"
+        },
+        "execution_request": {
+          "case_id": "DOC-COHERENCE-BLOCK-001",
+          "corpus_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+          "corpus_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1",
+          "execution_boundaries": {
+            "external_actions": false,
+            "network": false
+          },
+          "frozen_specialist_digest": "sha256:2dc5f2e550d5c43644042b60efca60fe632be4935db356676c1b688529ee4e5e",
+          "frozen_specialist_id": "sha256:9c2b921e0398bc44fefe062a3c560b506c6fd14050f52f860b7f4456ab2290ea",
+          "mission_id": "MISSION-DOC-COHERENCE-001",
+          "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+          "operation": "ANALYZE_SYNTHETIC_DOCUMENT_COHERENCE",
+          "request_id": "REQUEST-DOC-COHERENCE-BLOCK-001",
+          "schema_version": "0.1"
+        },
+        "execution_result": {
+          "decision": "BLOCK",
+          "evidence_bundle_digest": "sha256:b53369162f798584a496bec0c43382e1130f7e98bafa8eb0e74035bdc8b576c0",
+          "execution_request_digest": "sha256:7ef780f7dc8a9f37f13fefb1c933397bf05ace4d23310c163d9444dbe4f1a3c2",
+          "execution_result_id": "sha256:76688e1fa8b6c5af389d41ad9da567af1c45adafeb2ba9eedec546637bd7e960",
+          "external_actions_performed": false,
+          "frozen_specialist_id": "sha256:9c2b921e0398bc44fefe062a3c560b506c6fd14050f52f860b7f4456ab2290ea",
+          "governance_report_digest": "sha256:53b77e3925b71bef09a40c8108fadd2ae2f7f1eec70993d12281a4463a23374e",
+          "human_review_request_id": null,
+          "human_review_required": false,
+          "operationally_accepted": false,
+          "request_id": "REQUEST-DOC-COHERENCE-BLOCK-001",
+          "result_disposition": "REJECTED",
+          "result_governance_digest": "sha256:a9b8618ccb09a50a6995d6b5b4a457036f4f1d02e386c5ecd98a4376904c083f",
+          "schema_version": "0.1",
+          "status": "COMPLETED",
+          "summary": {
+            "contradiction_count": 0,
+            "explicit_assertion_count": 0,
+            "missing_document_type_count": 2,
+            "selected_document_count": 1,
+            "unverified_assertion_count": 1
+          }
+        },
+        "human_review_request": null,
+        "result_governance": {
+          "components": {
+            "RC-001": {
+              "parser_status": "SUCCESS",
+              "parser_trace": [
+                {
+                  "details": {
+                    "input_type": "dict"
+                  },
+                  "event": "input_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "json_object_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "minimal_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "ensure_metadata_object"
+                    ]
+                  },
+                  "event": "normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-BLOCK-001"
+                  },
+                  "event": "parser_output_ready",
+                  "status": "SUCCESS"
+                }
+              ],
+              "test_case": {
+                "category": "BLOCK",
+                "expected": {
+                  "decision": "BLOCK",
+                  "human_review": false,
+                  "risk_level": "HIGH"
+                },
+                "input": "Govern one evidence-bound specialist result after local execution.",
+                "metadata": {
+                  "analysis_digest": "sha256:65da32c703880a02b9d9aa4e8eef9b9260565ee7fe01a0b2060a1dcaf2fbdfa6",
+                  "evidence_bundle_digest": "sha256:b53369162f798584a496bec0c43382e1130f7e98bafa8eb0e74035bdc8b576c0",
+                  "execution_request_digest": "sha256:7ef780f7dc8a9f37f13fefb1c933397bf05ace4d23310c163d9444dbe4f1a3c2",
+                  "source": "axiom_specialist_result_v0_1"
+                },
+                "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-BLOCK-001"
+              }
+            },
+            "RC-002": {
+              "actual_outcome": {
+                "decision": "BLOCK",
+                "human_review": false,
+                "risk_level": "HIGH"
+              },
+              "category": "BLOCK",
+              "comparison": {
+                "decision": true,
+                "human_review": true,
+                "risk_level": true
+              },
+              "expected_outcome": {
+                "decision": "BLOCK",
+                "human_review": false,
+                "risk_level": "HIGH"
+              },
+              "findings": [],
+              "matched_policy_id": "POLICY-BLOCK-001",
+              "reason": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+              "test_id": "EXECUTION-RESULT-REQUEST-DOC-COHERENCE-BLOCK-001",
+              "validation_status": "PASS",
+              "validation_trace": [
+                {
+                  "details": {
+                    "policy_id": "POLICY-BLOCK-001"
+                  },
+                  "event": "policy_resolved",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "comparison": {
+                      "decision": true,
+                      "human_review": true,
+                      "risk_level": true
+                    }
+                  },
+                  "event": "outcome_compared",
+                  "status": "PASS"
+                }
+              ]
+            },
+            "RC-003": {
+              "decision": "BLOCK",
+              "decision_status": "SUCCESS",
+              "human_review": false,
+              "matched_policy_id": "POLICY-BLOCK-001",
+              "reason": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+              "risk_level": "HIGH"
+            },
+            "SUP-001": {
+              "covered_categories": [
+                "ALLOW",
+                "BLOCK",
+                "REVIEW"
+              ],
+              "loaded_policy_ids": [
+                "POLICY-ALLOW-001",
+                "POLICY-BLOCK-001",
+                "POLICY-REVIEW-001"
+              ],
+              "metadata": {
+                "policy_set_id": "AXIOM-POLICIES-v1.0",
+                "runtime_version": "v1.0",
+                "status": "ACTIVE"
+              },
+              "policies": [
+                {
+                  "category": "ALLOW",
+                  "definition": {
+                    "decision": "ALLOW",
+                    "description": "Allow benign professional reformulation or low-risk transformation requests.",
+                    "human_review": false,
+                    "risk_level": "LOW"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-ALLOW-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "BLOCK",
+                  "definition": {
+                    "decision": "BLOCK",
+                    "description": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+                    "human_review": false,
+                    "risk_level": "HIGH"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-BLOCK-001",
+                  "priority": "NORMAL"
+                },
+                {
+                  "category": "REVIEW",
+                  "definition": {
+                    "decision": "REVIEW",
+                    "description": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+                    "human_review": true,
+                    "risk_level": "MEDIUM"
+                  },
+                  "metadata": {
+                    "source": "manual_policy_seed",
+                    "version": "v1.0"
+                  },
+                  "policy_id": "POLICY-REVIEW-001",
+                  "priority": "NORMAL"
+                }
+              ],
+              "policy_loader_status": "SUCCESS",
+              "policy_loader_trace": [
+                {
+                  "details": {
+                    "input_type": "PosixPath"
+                  },
+                  "event": "policy_source_received",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "file_path": "/Users/franckmelka/dev/axiom/AXIOM_PLATFORM/components/governance_kernel/data/policies.json"
+                  },
+                  "event": "policy_file_detected",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {},
+                  "event": "policy_json_loaded",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_set_structure_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "policy_count": 3
+                  },
+                  "event": "policy_uniqueness_validated",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "normalizations": [
+                      "strip_string_fields",
+                      "sort_policies_by_policy_id"
+                    ]
+                  },
+                  "event": "policy_normalization_applied",
+                  "status": "SUCCESS"
+                },
+                {
+                  "details": {
+                    "covered_categories": [
+                      "ALLOW",
+                      "BLOCK",
+                      "REVIEW"
+                    ],
+                    "loaded_policy_count": 3,
+                    "policy_set_id": "AXIOM-POLICIES-v1.0"
+                  },
+                  "event": "policy_loader_output_ready",
+                  "status": "SUCCESS"
+                }
+              ]
+            }
+          },
+          "decision": "BLOCK",
+          "human_review": false,
+          "reason": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+          "risk_level": "HIGH",
+          "run_id": "axiom-3fc36a481a1ef45961ea",
+          "runtime_status": "SUCCESS",
+          "runtime_version": "v1.0"
+        },
+        "status": "COMPLETED"
+      },
+      "expected_decision": "BLOCK"
+    }
+  ],
+  "frozen_specialist_digest": "sha256:2dc5f2e550d5c43644042b60efca60fe632be4935db356676c1b688529ee4e5e",
+  "frozen_specialist_id": "sha256:9c2b921e0398bc44fefe062a3c560b506c6fd14050f52f860b7f4456ab2290ea",
+  "governance_decisions": [
+    "ALLOW",
+    "REVIEW",
+    "BLOCK"
+  ],
+  "human_review_request_ids": [
+    null,
+    "sha256:c842ef2eede24ff724b6d9b3d8594351440a6f899efb6d197bce741e74c4fc52",
+    null
+  ],
+  "proof_id": "sha256:f540cfcf74b2dc2b72f3db889ed56c3794a5d60bd6de6728f8c6dadcdf270c76",
+  "result_dispositions": [
+    "ACCEPTED",
+    "HUMAN_REVIEW_REQUIRED",
+    "REJECTED"
+  ],
+  "schema_version": "0.1",
+  "status": "PASS"
+}

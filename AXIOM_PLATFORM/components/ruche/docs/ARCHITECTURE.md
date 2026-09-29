@@ -12,6 +12,9 @@
 8. Chaque message est chaîné par SHA-256 et authentifié par HMAC-SHA256.
 9. L’interruption globale est transmise à tous les Agent Core.
 10. Toute violation arrête la Ruche sans publication.
+11. Une politique lie explicitement le profil de mission, le contrat d'entrée et le type du premier message.
+12. Le pipeline déclaré doit correspondre exactement au registre d'agents actif.
+13. Un plan lié à un profil ne peut pas être réutilisé sous une autre politique de profil.
 
 ## Séparation des responsabilités
 

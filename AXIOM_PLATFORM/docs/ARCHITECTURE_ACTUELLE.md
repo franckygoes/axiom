@@ -1,14 +1,14 @@
 # AXIOM — Architecture actuelle
 
-Date : 21 août 2026  
-Plateforme : `AXIOM_PLATFORM_LOCAL_v0.2.0`  
+Date : 29 septembre 2026
+Plateforme : `AXIOM_PLATFORM_v0.3.0-dev.1`
 Périmètre : local, sans publication, réseau, achat ou licence décidée
 
 ## Le repère le plus simple
 
 Il existe désormais **un seul arbre de code courant** :
 
-`~/dev/axiom/AXIOM_PLATFORM_LOCAL_v0.2.0/`
+`~/dev/axiom/AXIOM_PLATFORM/`
 
 Le dossier `Documents` reste l’autorité pour la doctrine, les recherches historiques et les configurations privées des GPT. Le dossier `outputs` contient les preuves datées, jamais le code de travail.
 
@@ -54,19 +54,22 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Ruche | 0.1.0 | Quatre agents spécialisés et messagerie directe gouvernée | Exécutable, profil fictif |
 | Prompty Planificateur | 0.1.0 | Mission structurée vers Hive Plan vérifié | Exécutable, un profil approuvé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
+| Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
+| Plateforme active | 0.3.0-dev.1 | Socle v0.2.0 + premier spécialiste documentaire gouverné | Incrément de développement |
 
 ## Où se trouve quoi
 
 ```text
 ~/dev/axiom/
-|-- AXIOM_PLATFORM_LOCAL_v0.2.0/       CODE CANONIQUE COURANT
+|-- AXIOM_PLATFORM/                    CODE CANONIQUE COURANT
 |   |-- axiom_platform/                API de bout en bout
 |   |-- components/
 |   |   |-- prompty_planner/           mission -> plan
 |   |   |-- ruche/                     plan -> agents -> briefing
 |   |   |-- prompt_kernel/             AXIOM ELITE déterministe
 |   |   |-- agent_core/                action -> vérification -> audit
-|   |   `-- governance_kernel/         décision et Runtime historique
+|   |   |-- governance_kernel/         décision et Runtime historique
+|   |   `-- specialist_factory/        conception, gel et exécution locale bornée
 |   |-- integrations/local_stack/      banc d’intégration
 |   |-- docs/                           architecture et autorité
 |   |-- lineage/                        filiation des sources
@@ -101,3 +104,17 @@ Le parcours de compatibilité rejoue les enveloppes historiques : `PROMPTY → A
 ## Ce qui n’est pas encore revendiqué
 
 La v0.2.0 n’est ni une Ruche générale, ni un système autonome de production. Elle ne possède pas encore de catalogue étendu de missions, mémoire experte persistante, reprise durable, identité cryptographique de production, connecteurs externes ou console Mission Control. Ces éléments restent des chantiers futurs et ne sont pas simulés dans la démonstration actuelle.
+
+## Premier incrément v0.3.0
+
+`DOCUMENT_COHERENCE_AUDIT_V0_1` est le premier profil de spécialiste enregistré. Une Ruche de conception spécialisée à quatre agents transforme le Mission Contract en candidat, avec routes fixes, messages authentifiés et audits Agent Core. La fabrique valide ensuite le candidat, soumet le rapport au Governance Kernel 1.0, puis fige le paquet uniquement sur `PASS`.
+
+L'exécution bornée est limitée à `ANALYZE_SYNTHETIC_DOCUMENT_COHERENCE`. Chaque requête lie le spécialiste figé, le corpus, le cas et leurs digests ; les digests du corpus et du registre attendu doivent aussi correspondre aux entrées autorisées gelées depuis le Mission Contract. Governance Kernel doit répondre `ALLOW` avant l'analyse. Le runtime produit ensuite un `ExecutionResult`, un `EvidenceBundle` et une chaîne d'audit. Les cas contrôlés démontrent `PASS`, `REVIEW` et `BLOCK` sans réseau ni action externe.
+
+Un second contrôle Governance Kernel détermine la disposition du résultat. `PASS`
+est accepté, `REVIEW` reste suspendu à une revue humaine et `BLOCK` est rejeté.
+Le statut technique `COMPLETED` ne vaut donc jamais, à lui seul, acceptation opérationnelle.
+Pour `REVIEW`, un `HumanReviewRequest` à schéma fermé conserve les liaisons vers
+la requête, le résultat provisoire, les preuves et la décision de gouvernance.
+Son état demeure `PENDING_HUMAN_REVIEW` jusqu'à une future décision humaine
+explicitement fournie ; aucune résolution automatique n'existe dans ce jalon.

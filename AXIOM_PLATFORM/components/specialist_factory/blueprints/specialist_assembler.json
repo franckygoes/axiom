@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1", "blueprint_id": "BP-SPECIALIST-ASSEMBLER-001", "blueprint_version": "0.1.0",
+  "agent_id": "SPECIALIST_ASSEMBLER", "agent_name": "Governed Specialist Assembler", "agent_class": "SPECIALIST_ASSEMBLER",
+  "mission": "Assemble the exact Specialist Candidate specification after a successful authority challenge.",
+  "accepts": ["AUTHORITY_REVIEW"], "emits": ["SPECIALIST_DESIGN"], "action_name": "ASSEMBLE_SPECIALIST",
+  "allowed_recipient": "HIVE_SYSTEM", "max_cycles": 1, "verification_confidence_minimum": 1000
+}

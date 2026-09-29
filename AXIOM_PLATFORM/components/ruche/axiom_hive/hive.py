@@ -48,22 +48,35 @@ class AxiomHive:
         self._validate_policy()
 
     def _validate_policy(self):
+        required = {
+            "policy_id", "policy_version", "hive_id", "mission_profile",
+            "input_contract", "input_message_type", "pipeline", "routes",
+            "maximum_messages", "external_routes_allowed",
+            "direct_agent_messages_required", "message_authentication", "message_integrity",
+        }
+        if not isinstance(self.policy, dict) or set(self.policy) != required:
+            raise HiveError("HIVE_POLICY_ERROR", "Hive policy fields are invalid")
         if self.policy.get("external_routes_allowed") is not False:
             raise HiveError("HIVE_POLICY_ERROR", "External routes must be disabled")
         if self.policy.get("direct_agent_messages_required") is not True:
             raise HiveError("HIVE_POLICY_ERROR", "Direct governed messaging is mandatory")
         pipeline = self.policy.get("pipeline")
-        if pipeline != ["SENTINEL", "ANALYST", "CONTRADICTOR", "BRIEFING"]:
-            raise HiveError("HIVE_POLICY_ERROR", "Pipeline is not canonical")
+        if not isinstance(pipeline, list) or not pipeline or len(pipeline) != len(set(pipeline)):
+            raise HiveError("HIVE_POLICY_ERROR", "Pipeline must be non-empty and unique")
         if set(pipeline) != set(self.registry.agent_ids()):
             raise HiveError("HIVE_POLICY_ERROR", "Registered agents and pipeline differ")
-        expected_routes = {
-            "HIVE_SYSTEM": ["SENTINEL"], "SENTINEL": ["ANALYST"],
-            "ANALYST": ["CONTRADICTOR"], "CONTRADICTOR": ["BRIEFING"],
-            "BRIEFING": ["HIVE_SYSTEM"],
-        }
-        if self.policy.get("routes") != expected_routes or self.policy.get("maximum_messages") != 5:
+        expected_routes = {"HIVE_SYSTEM": [pipeline[0]]}
+        for index, agent_id in enumerate(pipeline):
+            expected_routes[agent_id] = [pipeline[index + 1]] if index + 1 < len(pipeline) else ["HIVE_SYSTEM"]
+        if self.policy.get("routes") != expected_routes:
             raise HiveError("HIVE_POLICY_ERROR", "Route topology or message budget is invalid")
+        if self.policy.get("maximum_messages") != len(pipeline) + 1:
+            raise HiveError("HIVE_POLICY_ERROR", "Message budget must match the fixed pipeline")
+        for field in ("hive_id", "mission_profile", "input_contract", "input_message_type"):
+            if not isinstance(self.policy.get(field), str) or not self.policy[field].strip():
+                raise HiveError("HIVE_POLICY_ERROR", "%s is required" % field)
+        if self.policy.get("message_authentication") != "HMAC-SHA256" or self.policy.get("message_integrity") != "SHA-256":
+            raise HiveError("HIVE_POLICY_ERROR", "Message security policy is invalid")
 
     def run(self, case_file: Dict[str, Any], run_id: str = "RUN-DEMO-001", control=None, hive_plan=None) -> Dict[str, Any]:
         control = control or ExecutionControl()
@@ -75,7 +88,10 @@ class AxiomHive:
         try:
             if hive_plan is not None:
                 active_plan_id = validate_hive_plan(hive_plan, case_file, self.policy, self.registry)["plan_id"]
-            current = ledger.issue("HIVE_SYSTEM", "SENTINEL", "CASE_FILE", copy.deepcopy(case_file))
+            current = ledger.issue(
+                "HIVE_SYSTEM", self.policy["pipeline"][0], self.policy["input_message_type"],
+                copy.deepcopy(case_file),
+            )
             for agent_id in self.policy["pipeline"]:
                 control.checkpoint()
                 if current["recipient"] != agent_id:
@@ -115,6 +131,7 @@ class AxiomHive:
             "schema_version": "0.1",
             "hive_version": "0.1.0",
             "hive_id": self.policy["hive_id"],
+            "mission_profile": self.policy["mission_profile"],
             "run_id": run_id,
             "hive_plan_id": hive_plan_id,
             "status": status,

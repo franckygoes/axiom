@@ -211,6 +211,20 @@ class RegistryAndPolicyTests(unittest.TestCase):
         with self.assertRaises(HiveError):
             AxiomHive(policy=policy)
 
+    def test_plan_cannot_be_reused_under_another_profile_policy(self):
+        policy = json.loads((ROOT / "policies" / "hive_policy_v0_1.json").read_text(encoding="utf-8"))
+        policy["mission_profile"] = "DOCUMENT_COHERENCE_AUDIT_V0_1"
+        result = AxiomHive(policy=policy).run(case_file(), hive_plan=valid_plan())
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(result["error"]["code"], "HIVE_PLAN_PROFILE_ERROR")
+
+    def test_design_profile_topology_cannot_use_crisis_registry(self):
+        policy_path = ROOT.parent / "specialist_factory" / "policies" / "design_hive_policy_v0_1.json"
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        with self.assertRaises(HiveError) as caught:
+            AxiomHive(policy=policy)
+        self.assertEqual(caught.exception.code, "HIVE_POLICY_ERROR")
+
 
 if __name__ == "__main__":
     unittest.main()

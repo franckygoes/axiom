@@ -1,13 +1,26 @@
-# AXIOM Platform Local v0.2.0
+# AXIOM Platform v0.3.0-dev.1
 
-Statut : **candidat local vérifiable**  
+Statut : **incrément de développement local vérifiable**
 Publication : **non autorisée**  
 Licence : **non décidée**  
 Réseau, achat, API et action externe : **aucun**
 
 ## Objet
 
-Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. La v0.2.0 ajoute **Prompty Planificateur v0.1** à la plateforme réconciliée v0.1.0.
+Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. La branche v0.3.0 préserve le socle v0.2.0 et ajoute un premier **Specialist Factory v0.1** borné.
+
+Le nouvel incrément exécute :
+
+```text
+MissionContract -> SpecialistCandidate -> ValidationReport
+                -> GovernanceDecision -> FrozenSpecialist
+```
+
+Le `FrozenSpecialist` est gouverné et auditable. Il n'obtient aucune autorité générale : chaque exécution doit être liée à une requête et aux empreintes d'entrées autorisées par le Mission Contract, rester locale et recevoir une décision `ALLOW` du Governance Kernel.
+Le résultat repasse ensuite par Governance Kernel : une exécution terminée ne signifie donc pas automatiquement que son résultat est accepté.
+Quand cette seconde décision vaut `REVIEW`, la plateforme émet un
+`HumanReviewRequest` vérifiable et le laisse en attente ; elle ne fabrique ni
+identité de réviseur ni approbation humaine.
 
 ```text
 Mission Contract + Case File
@@ -45,7 +58,7 @@ python3 demo.py --check
 Résultat attendu :
 
 ```text
-AXIOM_PLATFORM_DEMO=PASS legacy=SUCCESS legacy_content=ACCEPT legacy_governance=REVIEW planner=READY prompt=PASS planner_agent=COMPLETED hive=COMPLETED hive_plan_bound=true hive_decision=REVIEW governance=REVIEW
+AXIOM_PLATFORM_DEMO=PASS legacy=SUCCESS legacy_content=ACCEPT legacy_governance=REVIEW planner=READY prompt=PASS planner_agent=COMPLETED hive=COMPLETED hive_plan_bound=true hive_decision=REVIEW governance=REVIEW specialist=FROZEN specialist_validation=PASS specialist_governance=PASS specialist_execution=PER_REQUEST_GOVERNANCE_REQUIRED audit_chain=true bounded_execution=PASS,REVIEW,BLOCK
 ```
 
 ## Vérification complète
@@ -60,6 +73,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 
 - `axiom_platform/` : API d’orchestration canonique.
 - `components/prompty_planner/` : mission vers Hive Plan.
+- `components/specialist_factory/` : mission vers spécialiste gouverné figé, puis exécution locale bornée par requête.
 - `components/ruche/` : exécution directe par agents gouvernés.
 - `components/prompt_kernel/` : compilation déterministe AXIOM ELITE.
 - `components/agent_core/` : cycle d’action et vérification.
@@ -70,8 +84,10 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 
 ## Limites assumées
 
-- Un seul profil de mission est approuvé en v0.1 : briefing de crise fictive.
+- Prompty Planificateur conserve un seul profil de mission approuvé : briefing de crise fictive.
+- Specialist Factory possède un seul profil de conception : audit de cohérence documentaire synthétique.
 - La planification est contractuelle et déterministe, pas générale ni libre.
 - L’évaluation sémantique autonome complète d’AXIOM ELITE reste à construire.
 - Aucune mémoire experte persistante, identité de production ou action externe.
+- L'exécution reste limitée au corpus synthétique, à une opération locale enregistrée et à une autorisation de gouvernance par requête.
 - Les sources historiques sont conservées et ne sont pas supprimées.

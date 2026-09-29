@@ -2,6 +2,9 @@
   "policy_id": "AXIOM_RUCHE_POLICY",
   "policy_version": "0.1.0-policy.1",
   "hive_id": "AXIOM-RUCHE-LOCAL-001",
+  "mission_profile": "FICTIONAL_CRISIS_BRIEFING_V0_1",
+  "input_contract": "AXIOM_RUCHE_CASE_V0_1",
+  "input_message_type": "CASE_FILE",
   "pipeline": ["SENTINEL", "ANALYST", "CONTRADICTOR", "BRIEFING"],
   "routes": {
     "HIVE_SYSTEM": ["SENTINEL"],

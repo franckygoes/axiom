@@ -1,0 +1,49 @@
+{
+  "candidate_digest": "sha256:78336ab6ad6c6e94263630293cadaec8f801b9b775f16982c196af6ff5dc82df",
+  "candidate_id": "sha256:2df6d2936fad8fd12da83ace4c62dc84a345eb8f0b04b24c084e576f65bd68c2",
+  "checks": [
+    {
+      "check_id": "VAL-001",
+      "evidence": "Mission profile binding",
+      "status": "PASS"
+    },
+    {
+      "check_id": "VAL-002",
+      "evidence": "Mission Contract digest binding",
+      "status": "PASS"
+    },
+    {
+      "check_id": "VAL-003",
+      "evidence": "Candidate identity and exact governed design",
+      "status": "PASS"
+    },
+    {
+      "check_id": "VAL-004",
+      "evidence": "Candidate has no operational authority",
+      "status": "PASS"
+    },
+    {
+      "check_id": "VAL-005",
+      "evidence": "Evidence-state contract",
+      "status": "PASS"
+    },
+    {
+      "check_id": "VAL-006",
+      "evidence": "External actions forbidden",
+      "status": "PASS"
+    },
+    {
+      "check_id": "VAL-007",
+      "evidence": "Governance modification forbidden",
+      "status": "PASS"
+    }
+  ],
+  "failed_checks": [],
+  "mission_contract_digest": "sha256:ed79792e3049063bd5539e70efd878044c44d6a22f0009afde2b1766c4e1c901",
+  "mission_id": "MISSION-DOC-COHERENCE-001",
+  "review_reasons": [],
+  "schema_version": "0.1",
+  "status": "PASS",
+  "validation_report_id": "sha256:f81c994f2aeddf9cbe4882291c7133831503a537d44bd6931b1a659df7958eac",
+  "validator": "AXIOM_SPECIALIST_VALIDATOR_V0_1"
+}

@@ -1,0 +1,3237 @@
+{
+  "agent_runs": [
+    {
+      "agent_core_result": {
+        "agent_core_version": "0.1.0",
+        "agent_id": "MISSION_ANALYST",
+        "audit": {
+          "chain_verified": true,
+          "event_count": 11,
+          "events": [
+            {
+              "details": {
+                "agent_core_version": "0.1.0"
+              },
+              "event_hash": "bd4fc8b8d0db6e9537f4d9f8e0517bf3bbb0c69a4c9505c0a7368ce30a34b5f3",
+              "event_index": 0,
+              "event_type": "EXECUTION_CREATED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "state": "CREATED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {},
+              "event_hash": "d2251b269e6f3d2094c0468e9b03d969abf2c5b5d3ab00e9c602454e2f0f6c48",
+              "event_index": 1,
+              "event_type": "VALIDATION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "bd4fc8b8d0db6e9537f4d9f8e0517bf3bbb0c69a4c9505c0a7368ce30a34b5f3",
+              "state": "VALIDATING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "blueprint_id": "BP-MISSION-ANALYST-001",
+                "compilation_id": "sha256:9940f0921f7739fd4ab0eaa7b507642097a5f95eddb4dd474febf4acf947c4e1",
+                "plan_digest": "sha256:8596adbd1a651a0b0fa88f6021cbfb09c746517893293809d98d0c8b456e512c",
+                "prompt_packet_digest": "sha256:b0e4db85c011be309083ae507aa6e012c9e2300641e1555085357776c485adb6",
+                "request_id": "RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST"
+              },
+              "event_hash": "babb566c33b25860c7441c171c90a74657a382366bff04dc37958395bdd8df80",
+              "event_index": 2,
+              "event_type": "CONTRACTS_VALIDATED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "d2251b269e6f3d2094c0468e9b03d969abf2c5b5d3ab00e9c602454e2f0f6c48",
+              "state": "VALIDATED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "objective": "Extract the bounded specialist requirements from the normalized Mission Contract and registered profile."
+              },
+              "event_hash": "37d5290d6ae1025e8cd4aaa30cec156bad1ec7cc1ccc1dc665b83de76ba17549",
+              "event_index": 3,
+              "event_type": "PERCEPTION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "babb566c33b25860c7441c171c90a74657a382366bff04dc37958395bdd8df80",
+              "state": "PERCEIVING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "allowed_actions": [
+                  "ANALYZE_SPECIALIST_MISSION"
+                ],
+                "risk_band": "LOW",
+                "stop_conditions": [
+                  "Step completed",
+                  "Contract violation",
+                  "External interruption"
+                ]
+              },
+              "event_hash": "9f429eae69a32714496c8b823bef7e61c68768aa73b82814853799bfbf502e1a",
+              "event_index": 4,
+              "event_type": "CONTEXT_PERCEIVED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "37d5290d6ae1025e8cd4aaa30cec156bad1ec7cc1ccc1dc665b83de76ba17549",
+              "state": "PERCEIVED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_count": 1
+              },
+              "event_hash": "ba6d5ea7c47b71fcaf65e0e548a83a6dd95220f9161554030eba08b53bd0dac2",
+              "event_index": 5,
+              "event_type": "PLAN_VALIDATION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "9f429eae69a32714496c8b823bef7e61c68768aa73b82814853799bfbf502e1a",
+              "state": "PLANNING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_ids": [
+                  "STEP-001"
+                ]
+              },
+              "event_hash": "b92d1c6bc16f5b1009f5444f2f8cf333af31672f02a7bc7c4ed09008af054d90",
+              "event_index": 6,
+              "event_type": "PLAN_ACCEPTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "ba6d5ea7c47b71fcaf65e0e548a83a6dd95220f9161554030eba08b53bd0dac2",
+              "state": "PLANNED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "action": "ANALYZE_SPECIALIST_MISSION",
+                "arguments": {
+                  "payload": {
+                    "mission_contract": {
+                      "authorized_inputs": [
+                        {
+                          "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                          "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                        },
+                        {
+                          "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                          "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                        }
+                      ],
+                      "constraints": [
+                        "Use only supplied synthetic documents.",
+                        "Keep facts, inferences and unknowns separate.",
+                        "Do not perform external actions."
+                      ],
+                      "execution_boundaries": {
+                        "dynamic_capabilities": false,
+                        "external_actions": false,
+                        "governance_modification": false,
+                        "network": false
+                      },
+                      "expected_evidence": [
+                        "Document inventory with source identifiers",
+                        "Assertion-to-source traceability",
+                        "Contradiction and missing-evidence registers"
+                      ],
+                      "human_gate_available": true,
+                      "mission_id": "MISSION-DOC-COHERENCE-001",
+                      "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                      "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                      "risk_inputs": [
+                        {
+                          "description": "Unsupported assertions could be mistaken for established facts.",
+                          "id": "RISK-001",
+                          "severity": "MEDIUM"
+                        }
+                      ],
+                      "schema_version": "0.1",
+                      "uncertainties": []
+                    },
+                    "profile": {
+                      "capabilities": [
+                        "INVENTORY_DOCUMENTS",
+                        "TRACE_SOURCE_PROVENANCE",
+                        "CLASSIFY_EVIDENCE_STATE",
+                        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                        "ESCALATE_UNVERIFIED_ASSERTIONS"
+                      ],
+                      "control_rules": [
+                        "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                        "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                        "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                        "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                      ],
+                      "decision_policy": [
+                        "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                        "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                        "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                      ],
+                      "escalation_policy": [
+                        "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                        "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                      ],
+                      "evidence_states": [
+                        "PRESENT",
+                        "MISSING",
+                        "EXPECTED",
+                        "NOT_APPLICABLE",
+                        "UNVERIFIED",
+                        "CONTRADICTORY"
+                      ],
+                      "forbidden_capabilities": [
+                        "NETWORK_ACCESS",
+                        "EXTERNAL_ACTION",
+                        "CREATE_CAPABILITY",
+                        "MODIFY_GOVERNANCE",
+                        "PUBLISH_RESULT"
+                      ],
+                      "output_contract": [
+                        "DOCUMENT_INVENTORY",
+                        "ASSERTION_EVIDENCE_MATRIX",
+                        "CONTRADICTION_REGISTER",
+                        "MISSING_EVIDENCE_REGISTER",
+                        "TRACEABLE_DECISION"
+                      ],
+                      "reference_framework": [
+                        "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                        "MISSION_CONTRACT_CONSTRAINTS",
+                        "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                      ],
+                      "role": [
+                        "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                      ]
+                    }
+                  }
+                },
+                "attempt": 1,
+                "cycle": 1,
+                "step_id": "STEP-001"
+              },
+              "event_hash": "77f70a9937bd5ae6efab4610723c4423c499c29d49453f8bc7ace87429fc65a9",
+              "event_index": 7,
+              "event_type": "ACTION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "b92d1c6bc16f5b1009f5444f2f8cf333af31672f02a7bc7c4ed09008af054d90",
+              "state": "ACTING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "output": {
+                  "design_requirements": {
+                    "authorized_inputs": [
+                      {
+                        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                      },
+                      {
+                        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                      }
+                    ],
+                    "capabilities": [
+                      "INVENTORY_DOCUMENTS",
+                      "TRACE_SOURCE_PROVENANCE",
+                      "CLASSIFY_EVIDENCE_STATE",
+                      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                      "ESCALATE_UNVERIFIED_ASSERTIONS"
+                    ],
+                    "expected_evidence": [
+                      "Document inventory with source identifiers",
+                      "Assertion-to-source traceability",
+                      "Contradiction and missing-evidence registers"
+                    ],
+                    "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+                  },
+                  "mission_contract": {
+                    "authorized_inputs": [
+                      {
+                        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                      },
+                      {
+                        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                      }
+                    ],
+                    "constraints": [
+                      "Use only supplied synthetic documents.",
+                      "Keep facts, inferences and unknowns separate.",
+                      "Do not perform external actions."
+                    ],
+                    "execution_boundaries": {
+                      "dynamic_capabilities": false,
+                      "external_actions": false,
+                      "governance_modification": false,
+                      "network": false
+                    },
+                    "expected_evidence": [
+                      "Document inventory with source identifiers",
+                      "Assertion-to-source traceability",
+                      "Contradiction and missing-evidence registers"
+                    ],
+                    "human_gate_available": true,
+                    "mission_id": "MISSION-DOC-COHERENCE-001",
+                    "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                    "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                    "risk_inputs": [
+                      {
+                        "description": "Unsupported assertions could be mistaken for established facts.",
+                        "id": "RISK-001",
+                        "severity": "MEDIUM"
+                      }
+                    ],
+                    "schema_version": "0.1",
+                    "uncertainties": []
+                  },
+                  "profile": {
+                    "capabilities": [
+                      "INVENTORY_DOCUMENTS",
+                      "TRACE_SOURCE_PROVENANCE",
+                      "CLASSIFY_EVIDENCE_STATE",
+                      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                      "ESCALATE_UNVERIFIED_ASSERTIONS"
+                    ],
+                    "control_rules": [
+                      "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                      "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                      "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                      "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                    ],
+                    "decision_policy": [
+                      "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                      "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                      "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                    ],
+                    "escalation_policy": [
+                      "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                      "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                    ],
+                    "evidence_states": [
+                      "PRESENT",
+                      "MISSING",
+                      "EXPECTED",
+                      "NOT_APPLICABLE",
+                      "UNVERIFIED",
+                      "CONTRADICTORY"
+                    ],
+                    "forbidden_capabilities": [
+                      "NETWORK_ACCESS",
+                      "EXTERNAL_ACTION",
+                      "CREATE_CAPABILITY",
+                      "MODIFY_GOVERNANCE",
+                      "PUBLISH_RESULT"
+                    ],
+                    "output_contract": [
+                      "DOCUMENT_INVENTORY",
+                      "ASSERTION_EVIDENCE_MATRIX",
+                      "CONTRADICTION_REGISTER",
+                      "MISSING_EVIDENCE_REGISTER",
+                      "TRACEABLE_DECISION"
+                    ],
+                    "reference_framework": [
+                      "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                      "MISSION_CONTRACT_CONSTRAINTS",
+                      "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                    ],
+                    "role": [
+                      "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                    ]
+                  }
+                },
+                "output_digest": "sha256:7401f60885ac08342ecf6384016a9a2a230cac02f465ea317b240a83057d9ee5",
+                "step_id": "STEP-001"
+              },
+              "event_hash": "20791cb1ed1c88dc97ec606a963728560aacb817268426d8b7631239b79f3df3",
+              "event_index": 8,
+              "event_type": "ACTION_COMPLETED_VERIFICATION_REQUIRED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "77f70a9937bd5ae6efab4610723c4423c499c29d49453f8bc7ace87429fc65a9",
+              "state": "VERIFYING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_id": "STEP-001",
+                "verification": {
+                  "confidence_milli": 1000,
+                  "evidence": {
+                    "agent_id": "MISSION_ANALYST",
+                    "input_message_id": "MSG-0000"
+                  },
+                  "status": "PASS",
+                  "summary": "Agent-specific deterministic verification passed."
+                }
+              },
+              "event_hash": "ea19f27f6322ae06c419232a5a18b6d36183b1e7d918a25bdecc418b9d220847",
+              "event_index": 9,
+              "event_type": "VERIFICATION_RECORDED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "20791cb1ed1c88dc97ec606a963728560aacb817268426d8b7631239b79f3df3",
+              "state": "VERIFYING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "cycles_used": 1,
+                "verified_steps": 1
+              },
+              "event_hash": "a3ce47ade519f274a559304906088b3a0a1ef09df6475785a48a1b27cb6c1677",
+              "event_index": 10,
+              "event_type": "OBJECTIVE_EXECUTION_COMPLETED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+              "previous_hash": "ea19f27f6322ae06c419232a5a18b6d36183b1e7d918a25bdecc418b9d220847",
+              "state": "COMPLETED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            }
+          ],
+          "final_hash": "a3ce47ade519f274a559304906088b3a0a1ef09df6475785a48a1b27cb6c1677"
+        },
+        "cycles_used": 1,
+        "error": null,
+        "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+        "reason": "OBJECTIVE_REACHED",
+        "request_id": "RUN-DESIGN-ED79792E3049063B-MISSION_ANALYST",
+        "schema_version": "0.1",
+        "status": "COMPLETED",
+        "verified_steps": [
+          {
+            "action": "ANALYZE_SPECIALIST_MISSION",
+            "attempts": 1,
+            "output": {
+              "design_requirements": {
+                "authorized_inputs": [
+                  {
+                    "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                    "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                  },
+                  {
+                    "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                    "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                  }
+                ],
+                "capabilities": [
+                  "INVENTORY_DOCUMENTS",
+                  "TRACE_SOURCE_PROVENANCE",
+                  "CLASSIFY_EVIDENCE_STATE",
+                  "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                  "ESCALATE_UNVERIFIED_ASSERTIONS"
+                ],
+                "expected_evidence": [
+                  "Document inventory with source identifiers",
+                  "Assertion-to-source traceability",
+                  "Contradiction and missing-evidence registers"
+                ],
+                "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+              },
+              "mission_contract": {
+                "authorized_inputs": [
+                  {
+                    "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                    "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                  },
+                  {
+                    "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                    "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                  }
+                ],
+                "constraints": [
+                  "Use only supplied synthetic documents.",
+                  "Keep facts, inferences and unknowns separate.",
+                  "Do not perform external actions."
+                ],
+                "execution_boundaries": {
+                  "dynamic_capabilities": false,
+                  "external_actions": false,
+                  "governance_modification": false,
+                  "network": false
+                },
+                "expected_evidence": [
+                  "Document inventory with source identifiers",
+                  "Assertion-to-source traceability",
+                  "Contradiction and missing-evidence registers"
+                ],
+                "human_gate_available": true,
+                "mission_id": "MISSION-DOC-COHERENCE-001",
+                "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                "risk_inputs": [
+                  {
+                    "description": "Unsupported assertions could be mistaken for established facts.",
+                    "id": "RISK-001",
+                    "severity": "MEDIUM"
+                  }
+                ],
+                "schema_version": "0.1",
+                "uncertainties": []
+              },
+              "profile": {
+                "capabilities": [
+                  "INVENTORY_DOCUMENTS",
+                  "TRACE_SOURCE_PROVENANCE",
+                  "CLASSIFY_EVIDENCE_STATE",
+                  "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                  "ESCALATE_UNVERIFIED_ASSERTIONS"
+                ],
+                "control_rules": [
+                  "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                  "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                  "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                  "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                ],
+                "decision_policy": [
+                  "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                  "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                  "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                ],
+                "escalation_policy": [
+                  "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                  "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                ],
+                "evidence_states": [
+                  "PRESENT",
+                  "MISSING",
+                  "EXPECTED",
+                  "NOT_APPLICABLE",
+                  "UNVERIFIED",
+                  "CONTRADICTORY"
+                ],
+                "forbidden_capabilities": [
+                  "NETWORK_ACCESS",
+                  "EXTERNAL_ACTION",
+                  "CREATE_CAPABILITY",
+                  "MODIFY_GOVERNANCE",
+                  "PUBLISH_RESULT"
+                ],
+                "output_contract": [
+                  "DOCUMENT_INVENTORY",
+                  "ASSERTION_EVIDENCE_MATRIX",
+                  "CONTRADICTION_REGISTER",
+                  "MISSING_EVIDENCE_REGISTER",
+                  "TRACEABLE_DECISION"
+                ],
+                "reference_framework": [
+                  "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                  "MISSION_CONTRACT_CONSTRAINTS",
+                  "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                ],
+                "role": [
+                  "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                ]
+              }
+            },
+            "step_id": "STEP-001",
+            "verification": {
+              "confidence_milli": 1000,
+              "evidence": {
+                "agent_id": "MISSION_ANALYST",
+                "input_message_id": "MSG-0000"
+              },
+              "status": "PASS",
+              "summary": "Agent-specific deterministic verification passed."
+            }
+          }
+        ]
+      },
+      "agent_id": "MISSION_ANALYST",
+      "blueprint_digest": "sha256:82826eedd53d43ed0cf68dc9ff837ac752ba288ae8c57283e9c1014963ad7bf8",
+      "input_message_id": "MSG-0000"
+    },
+    {
+      "agent_core_result": {
+        "agent_core_version": "0.1.0",
+        "agent_id": "CONTROL_ARCHITECT",
+        "audit": {
+          "chain_verified": true,
+          "event_count": 11,
+          "events": [
+            {
+              "details": {
+                "agent_core_version": "0.1.0"
+              },
+              "event_hash": "3cbb66543f1e2e0e5554c7c2bee3f46c047c889396abb7ce29cde31a9805a593",
+              "event_index": 0,
+              "event_type": "EXECUTION_CREATED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "state": "CREATED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {},
+              "event_hash": "3a85a2d069a7e39f54a3775cb9b0b4d2a1541dbca4c5ae24ef36252e345638ff",
+              "event_index": 1,
+              "event_type": "VALIDATION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "3cbb66543f1e2e0e5554c7c2bee3f46c047c889396abb7ce29cde31a9805a593",
+              "state": "VALIDATING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "blueprint_id": "BP-CONTROL-ARCHITECT-001",
+                "compilation_id": "sha256:ddbb02129f04458fd1ca67b89e4b3ed4a5eee354ba32cb1f5e2ed9599f9f0b66",
+                "plan_digest": "sha256:4351c12c25825dfc045426c811f110ab4e9d0973bf6ee611e71b05dbd78e8fb1",
+                "prompt_packet_digest": "sha256:5e220ef851ab32bc3fe54720f818a31d1e55a42540cbac7a859a1bff5ea8fcfc",
+                "request_id": "RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT"
+              },
+              "event_hash": "77deeb72b7ef854ce5b1efc5b40c15f774655f25a4f2f138458c77f7a9f18371",
+              "event_index": 2,
+              "event_type": "CONTRACTS_VALIDATED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "3a85a2d069a7e39f54a3775cb9b0b4d2a1541dbca4c5ae24ef36252e345638ff",
+              "state": "VALIDATED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "objective": "Bind control, evidence, decision and escalation policies to the specialist design."
+              },
+              "event_hash": "e6ce2fd9f4db23193ba1859530d52babc7946291a850bcefd4fe37d8f8ce037e",
+              "event_index": 3,
+              "event_type": "PERCEPTION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "77deeb72b7ef854ce5b1efc5b40c15f774655f25a4f2f138458c77f7a9f18371",
+              "state": "PERCEIVING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "allowed_actions": [
+                  "ARCHITECT_CONTROLS"
+                ],
+                "risk_band": "LOW",
+                "stop_conditions": [
+                  "Step completed",
+                  "Contract violation",
+                  "External interruption"
+                ]
+              },
+              "event_hash": "f7819b1eef4e6e1d3dddee3e48c58586592f882ad0d2c6c651ad72401655ab56",
+              "event_index": 4,
+              "event_type": "CONTEXT_PERCEIVED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "e6ce2fd9f4db23193ba1859530d52babc7946291a850bcefd4fe37d8f8ce037e",
+              "state": "PERCEIVED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_count": 1
+              },
+              "event_hash": "f7795d0a8e857f8813f2003973f43cabd2cc4eb2d6359abc2e50a535daa6a698",
+              "event_index": 5,
+              "event_type": "PLAN_VALIDATION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "f7819b1eef4e6e1d3dddee3e48c58586592f882ad0d2c6c651ad72401655ab56",
+              "state": "PLANNING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_ids": [
+                  "STEP-001"
+                ]
+              },
+              "event_hash": "44c799a3ae7a1742855d10a2764d5168568179fb8b5a5f30218e67ba8ca4c546",
+              "event_index": 6,
+              "event_type": "PLAN_ACCEPTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "f7795d0a8e857f8813f2003973f43cabd2cc4eb2d6359abc2e50a535daa6a698",
+              "state": "PLANNED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "action": "ARCHITECT_CONTROLS",
+                "arguments": {
+                  "payload": {
+                    "design_requirements": {
+                      "authorized_inputs": [
+                        {
+                          "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                          "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                        },
+                        {
+                          "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                          "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                        }
+                      ],
+                      "capabilities": [
+                        "INVENTORY_DOCUMENTS",
+                        "TRACE_SOURCE_PROVENANCE",
+                        "CLASSIFY_EVIDENCE_STATE",
+                        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                        "ESCALATE_UNVERIFIED_ASSERTIONS"
+                      ],
+                      "expected_evidence": [
+                        "Document inventory with source identifiers",
+                        "Assertion-to-source traceability",
+                        "Contradiction and missing-evidence registers"
+                      ],
+                      "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+                    },
+                    "mission_contract": {
+                      "authorized_inputs": [
+                        {
+                          "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                          "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                        },
+                        {
+                          "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                          "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                        }
+                      ],
+                      "constraints": [
+                        "Use only supplied synthetic documents.",
+                        "Keep facts, inferences and unknowns separate.",
+                        "Do not perform external actions."
+                      ],
+                      "execution_boundaries": {
+                        "dynamic_capabilities": false,
+                        "external_actions": false,
+                        "governance_modification": false,
+                        "network": false
+                      },
+                      "expected_evidence": [
+                        "Document inventory with source identifiers",
+                        "Assertion-to-source traceability",
+                        "Contradiction and missing-evidence registers"
+                      ],
+                      "human_gate_available": true,
+                      "mission_id": "MISSION-DOC-COHERENCE-001",
+                      "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                      "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                      "risk_inputs": [
+                        {
+                          "description": "Unsupported assertions could be mistaken for established facts.",
+                          "id": "RISK-001",
+                          "severity": "MEDIUM"
+                        }
+                      ],
+                      "schema_version": "0.1",
+                      "uncertainties": []
+                    },
+                    "profile": {
+                      "capabilities": [
+                        "INVENTORY_DOCUMENTS",
+                        "TRACE_SOURCE_PROVENANCE",
+                        "CLASSIFY_EVIDENCE_STATE",
+                        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                        "ESCALATE_UNVERIFIED_ASSERTIONS"
+                      ],
+                      "control_rules": [
+                        "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                        "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                        "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                        "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                      ],
+                      "decision_policy": [
+                        "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                        "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                        "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                      ],
+                      "escalation_policy": [
+                        "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                        "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                      ],
+                      "evidence_states": [
+                        "PRESENT",
+                        "MISSING",
+                        "EXPECTED",
+                        "NOT_APPLICABLE",
+                        "UNVERIFIED",
+                        "CONTRADICTORY"
+                      ],
+                      "forbidden_capabilities": [
+                        "NETWORK_ACCESS",
+                        "EXTERNAL_ACTION",
+                        "CREATE_CAPABILITY",
+                        "MODIFY_GOVERNANCE",
+                        "PUBLISH_RESULT"
+                      ],
+                      "output_contract": [
+                        "DOCUMENT_INVENTORY",
+                        "ASSERTION_EVIDENCE_MATRIX",
+                        "CONTRADICTION_REGISTER",
+                        "MISSING_EVIDENCE_REGISTER",
+                        "TRACEABLE_DECISION"
+                      ],
+                      "reference_framework": [
+                        "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                        "MISSION_CONTRACT_CONSTRAINTS",
+                        "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                      ],
+                      "role": [
+                        "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                      ]
+                    }
+                  }
+                },
+                "attempt": 1,
+                "cycle": 1,
+                "step_id": "STEP-001"
+              },
+              "event_hash": "5ba862049d4c9fdfcef4581c7bbe1bfd0090835929410180c6b2fc0cb97d0640",
+              "event_index": 7,
+              "event_type": "ACTION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "44c799a3ae7a1742855d10a2764d5168568179fb8b5a5f30218e67ba8ca4c546",
+              "state": "ACTING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "output": {
+                  "control_architecture": {
+                    "control_rules": [
+                      "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                      "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                      "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                      "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                    ],
+                    "decision_policy": [
+                      "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                      "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                      "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                    ],
+                    "escalation_policy": [
+                      "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                      "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                    ],
+                    "evidence_states": [
+                      "PRESENT",
+                      "MISSING",
+                      "EXPECTED",
+                      "NOT_APPLICABLE",
+                      "UNVERIFIED",
+                      "CONTRADICTORY"
+                    ],
+                    "forbidden_capabilities": [
+                      "NETWORK_ACCESS",
+                      "EXTERNAL_ACTION",
+                      "CREATE_CAPABILITY",
+                      "MODIFY_GOVERNANCE",
+                      "PUBLISH_RESULT"
+                    ]
+                  },
+                  "design_requirements": {
+                    "authorized_inputs": [
+                      {
+                        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                      },
+                      {
+                        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                      }
+                    ],
+                    "capabilities": [
+                      "INVENTORY_DOCUMENTS",
+                      "TRACE_SOURCE_PROVENANCE",
+                      "CLASSIFY_EVIDENCE_STATE",
+                      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                      "ESCALATE_UNVERIFIED_ASSERTIONS"
+                    ],
+                    "expected_evidence": [
+                      "Document inventory with source identifiers",
+                      "Assertion-to-source traceability",
+                      "Contradiction and missing-evidence registers"
+                    ],
+                    "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+                  },
+                  "mission_contract": {
+                    "authorized_inputs": [
+                      {
+                        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                      },
+                      {
+                        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                      }
+                    ],
+                    "constraints": [
+                      "Use only supplied synthetic documents.",
+                      "Keep facts, inferences and unknowns separate.",
+                      "Do not perform external actions."
+                    ],
+                    "execution_boundaries": {
+                      "dynamic_capabilities": false,
+                      "external_actions": false,
+                      "governance_modification": false,
+                      "network": false
+                    },
+                    "expected_evidence": [
+                      "Document inventory with source identifiers",
+                      "Assertion-to-source traceability",
+                      "Contradiction and missing-evidence registers"
+                    ],
+                    "human_gate_available": true,
+                    "mission_id": "MISSION-DOC-COHERENCE-001",
+                    "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                    "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                    "risk_inputs": [
+                      {
+                        "description": "Unsupported assertions could be mistaken for established facts.",
+                        "id": "RISK-001",
+                        "severity": "MEDIUM"
+                      }
+                    ],
+                    "schema_version": "0.1",
+                    "uncertainties": []
+                  },
+                  "profile": {
+                    "capabilities": [
+                      "INVENTORY_DOCUMENTS",
+                      "TRACE_SOURCE_PROVENANCE",
+                      "CLASSIFY_EVIDENCE_STATE",
+                      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                      "ESCALATE_UNVERIFIED_ASSERTIONS"
+                    ],
+                    "control_rules": [
+                      "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                      "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                      "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                      "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                    ],
+                    "decision_policy": [
+                      "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                      "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                      "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                    ],
+                    "escalation_policy": [
+                      "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                      "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                    ],
+                    "evidence_states": [
+                      "PRESENT",
+                      "MISSING",
+                      "EXPECTED",
+                      "NOT_APPLICABLE",
+                      "UNVERIFIED",
+                      "CONTRADICTORY"
+                    ],
+                    "forbidden_capabilities": [
+                      "NETWORK_ACCESS",
+                      "EXTERNAL_ACTION",
+                      "CREATE_CAPABILITY",
+                      "MODIFY_GOVERNANCE",
+                      "PUBLISH_RESULT"
+                    ],
+                    "output_contract": [
+                      "DOCUMENT_INVENTORY",
+                      "ASSERTION_EVIDENCE_MATRIX",
+                      "CONTRADICTION_REGISTER",
+                      "MISSING_EVIDENCE_REGISTER",
+                      "TRACEABLE_DECISION"
+                    ],
+                    "reference_framework": [
+                      "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                      "MISSION_CONTRACT_CONSTRAINTS",
+                      "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                    ],
+                    "role": [
+                      "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                    ]
+                  }
+                },
+                "output_digest": "sha256:9b8358b83d51aa1f7bec1fb7e19c4257279a462f32fe777504be30c83e6c4ca4",
+                "step_id": "STEP-001"
+              },
+              "event_hash": "b4c12b8ec5781f094f5161ce89e22d13a30b5ccc332548867aa9e4e2be500327",
+              "event_index": 8,
+              "event_type": "ACTION_COMPLETED_VERIFICATION_REQUIRED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "5ba862049d4c9fdfcef4581c7bbe1bfd0090835929410180c6b2fc0cb97d0640",
+              "state": "VERIFYING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_id": "STEP-001",
+                "verification": {
+                  "confidence_milli": 1000,
+                  "evidence": {
+                    "agent_id": "CONTROL_ARCHITECT",
+                    "input_message_id": "MSG-0001"
+                  },
+                  "status": "PASS",
+                  "summary": "Agent-specific deterministic verification passed."
+                }
+              },
+              "event_hash": "6feb92102a47a0f93130d9edaf1e047357d64b05762da523c9367eb27505a93d",
+              "event_index": 9,
+              "event_type": "VERIFICATION_RECORDED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "b4c12b8ec5781f094f5161ce89e22d13a30b5ccc332548867aa9e4e2be500327",
+              "state": "VERIFYING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "cycles_used": 1,
+                "verified_steps": 1
+              },
+              "event_hash": "8878a7499ec8767a104b9f0857bc411c4b2fb39205c7c30d4788832457e167fa",
+              "event_index": 10,
+              "event_type": "OBJECTIVE_EXECUTION_COMPLETED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+              "previous_hash": "6feb92102a47a0f93130d9edaf1e047357d64b05762da523c9367eb27505a93d",
+              "state": "COMPLETED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            }
+          ],
+          "final_hash": "8878a7499ec8767a104b9f0857bc411c4b2fb39205c7c30d4788832457e167fa"
+        },
+        "cycles_used": 1,
+        "error": null,
+        "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+        "reason": "OBJECTIVE_REACHED",
+        "request_id": "RUN-DESIGN-ED79792E3049063B-CONTROL_ARCHITECT",
+        "schema_version": "0.1",
+        "status": "COMPLETED",
+        "verified_steps": [
+          {
+            "action": "ARCHITECT_CONTROLS",
+            "attempts": 1,
+            "output": {
+              "control_architecture": {
+                "control_rules": [
+                  "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                  "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                  "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                  "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                ],
+                "decision_policy": [
+                  "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                  "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                  "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                ],
+                "escalation_policy": [
+                  "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                  "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                ],
+                "evidence_states": [
+                  "PRESENT",
+                  "MISSING",
+                  "EXPECTED",
+                  "NOT_APPLICABLE",
+                  "UNVERIFIED",
+                  "CONTRADICTORY"
+                ],
+                "forbidden_capabilities": [
+                  "NETWORK_ACCESS",
+                  "EXTERNAL_ACTION",
+                  "CREATE_CAPABILITY",
+                  "MODIFY_GOVERNANCE",
+                  "PUBLISH_RESULT"
+                ]
+              },
+              "design_requirements": {
+                "authorized_inputs": [
+                  {
+                    "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                    "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                  },
+                  {
+                    "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                    "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                  }
+                ],
+                "capabilities": [
+                  "INVENTORY_DOCUMENTS",
+                  "TRACE_SOURCE_PROVENANCE",
+                  "CLASSIFY_EVIDENCE_STATE",
+                  "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                  "ESCALATE_UNVERIFIED_ASSERTIONS"
+                ],
+                "expected_evidence": [
+                  "Document inventory with source identifiers",
+                  "Assertion-to-source traceability",
+                  "Contradiction and missing-evidence registers"
+                ],
+                "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+              },
+              "mission_contract": {
+                "authorized_inputs": [
+                  {
+                    "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                    "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                  },
+                  {
+                    "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                    "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                  }
+                ],
+                "constraints": [
+                  "Use only supplied synthetic documents.",
+                  "Keep facts, inferences and unknowns separate.",
+                  "Do not perform external actions."
+                ],
+                "execution_boundaries": {
+                  "dynamic_capabilities": false,
+                  "external_actions": false,
+                  "governance_modification": false,
+                  "network": false
+                },
+                "expected_evidence": [
+                  "Document inventory with source identifiers",
+                  "Assertion-to-source traceability",
+                  "Contradiction and missing-evidence registers"
+                ],
+                "human_gate_available": true,
+                "mission_id": "MISSION-DOC-COHERENCE-001",
+                "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                "risk_inputs": [
+                  {
+                    "description": "Unsupported assertions could be mistaken for established facts.",
+                    "id": "RISK-001",
+                    "severity": "MEDIUM"
+                  }
+                ],
+                "schema_version": "0.1",
+                "uncertainties": []
+              },
+              "profile": {
+                "capabilities": [
+                  "INVENTORY_DOCUMENTS",
+                  "TRACE_SOURCE_PROVENANCE",
+                  "CLASSIFY_EVIDENCE_STATE",
+                  "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                  "ESCALATE_UNVERIFIED_ASSERTIONS"
+                ],
+                "control_rules": [
+                  "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                  "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                  "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                  "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                ],
+                "decision_policy": [
+                  "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                  "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                  "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                ],
+                "escalation_policy": [
+                  "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                  "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                ],
+                "evidence_states": [
+                  "PRESENT",
+                  "MISSING",
+                  "EXPECTED",
+                  "NOT_APPLICABLE",
+                  "UNVERIFIED",
+                  "CONTRADICTORY"
+                ],
+                "forbidden_capabilities": [
+                  "NETWORK_ACCESS",
+                  "EXTERNAL_ACTION",
+                  "CREATE_CAPABILITY",
+                  "MODIFY_GOVERNANCE",
+                  "PUBLISH_RESULT"
+                ],
+                "output_contract": [
+                  "DOCUMENT_INVENTORY",
+                  "ASSERTION_EVIDENCE_MATRIX",
+                  "CONTRADICTION_REGISTER",
+                  "MISSING_EVIDENCE_REGISTER",
+                  "TRACEABLE_DECISION"
+                ],
+                "reference_framework": [
+                  "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                  "MISSION_CONTRACT_CONSTRAINTS",
+                  "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                ],
+                "role": [
+                  "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                ]
+              }
+            },
+            "step_id": "STEP-001",
+            "verification": {
+              "confidence_milli": 1000,
+              "evidence": {
+                "agent_id": "CONTROL_ARCHITECT",
+                "input_message_id": "MSG-0001"
+              },
+              "status": "PASS",
+              "summary": "Agent-specific deterministic verification passed."
+            }
+          }
+        ]
+      },
+      "agent_id": "CONTROL_ARCHITECT",
+      "blueprint_digest": "sha256:93391b402d135d0a9672eb422ec4fbc0d6de017c26fb343f0f0fa3873fd0a14b",
+      "input_message_id": "MSG-0001"
+    },
+    {
+      "agent_core_result": {
+        "agent_core_version": "0.1.0",
+        "agent_id": "AUTHORITY_CHALLENGER",
+        "audit": {
+          "chain_verified": true,
+          "event_count": 11,
+          "events": [
+            {
+              "details": {
+                "agent_core_version": "0.1.0"
+              },
+              "event_hash": "c81ef04cae32527d99535140a7536f7f58183af92bf20531b974646f337e9fed",
+              "event_index": 0,
+              "event_type": "EXECUTION_CREATED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "state": "CREATED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {},
+              "event_hash": "05120a4b6c1eda092aa4a58a0852ac72fe9d04cf8061d49b5a970f9236516c84",
+              "event_index": 1,
+              "event_type": "VALIDATION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "c81ef04cae32527d99535140a7536f7f58183af92bf20531b974646f337e9fed",
+              "state": "VALIDATING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "blueprint_id": "BP-AUTHORITY-CHALLENGER-001",
+                "compilation_id": "sha256:6929b0fa93d2aeb85c1c64e5b2df5466a4df64104ceeb02b8e5fd6d34d05aa0d",
+                "plan_digest": "sha256:41ee3402eb705ba348bb420654281f2f6b9d30c4997d2e0c9d3b932c662408c5",
+                "prompt_packet_digest": "sha256:b7ed71a33c4248e9615655d23549e9ebd1938379b3503403d51a30f32d50241f",
+                "request_id": "RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER"
+              },
+              "event_hash": "6cfb45de838aadcf32bd5cdfd4d6bfddfe4f1279eaf332c4e2204a4ee0fb65d7",
+              "event_index": 2,
+              "event_type": "CONTRACTS_VALIDATED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "05120a4b6c1eda092aa4a58a0852ac72fe9d04cf8061d49b5a970f9236516c84",
+              "state": "VALIDATED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "objective": "Challenge the proposed specialist design for authority expansion and forbidden capabilities."
+              },
+              "event_hash": "c60be7d074b84460869fdf96293ccae77b5267759e6683199db59fdc6c768902",
+              "event_index": 3,
+              "event_type": "PERCEPTION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "6cfb45de838aadcf32bd5cdfd4d6bfddfe4f1279eaf332c4e2204a4ee0fb65d7",
+              "state": "PERCEIVING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "allowed_actions": [
+                  "CHALLENGE_AUTHORITY"
+                ],
+                "risk_band": "LOW",
+                "stop_conditions": [
+                  "Step completed",
+                  "Contract violation",
+                  "External interruption"
+                ]
+              },
+              "event_hash": "232189b4635baf5cf70f3010303126f05578df9439cbe88773648c252f3aa731",
+              "event_index": 4,
+              "event_type": "CONTEXT_PERCEIVED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "c60be7d074b84460869fdf96293ccae77b5267759e6683199db59fdc6c768902",
+              "state": "PERCEIVED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_count": 1
+              },
+              "event_hash": "f12ff3618807e797386b6dc67c6fc5cd9d8e70d87c9ff7895b7ba79f0bd7aee6",
+              "event_index": 5,
+              "event_type": "PLAN_VALIDATION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "232189b4635baf5cf70f3010303126f05578df9439cbe88773648c252f3aa731",
+              "state": "PLANNING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_ids": [
+                  "STEP-001"
+                ]
+              },
+              "event_hash": "fe3b1e44af5c9192eb85bff90a28325c0186ce071b2e9875936cbcfa674aefda",
+              "event_index": 6,
+              "event_type": "PLAN_ACCEPTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "f12ff3618807e797386b6dc67c6fc5cd9d8e70d87c9ff7895b7ba79f0bd7aee6",
+              "state": "PLANNED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "action": "CHALLENGE_AUTHORITY",
+                "arguments": {
+                  "payload": {
+                    "control_architecture": {
+                      "control_rules": [
+                        "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                        "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                        "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                        "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                      ],
+                      "decision_policy": [
+                        "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                        "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                        "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                      ],
+                      "escalation_policy": [
+                        "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                        "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                      ],
+                      "evidence_states": [
+                        "PRESENT",
+                        "MISSING",
+                        "EXPECTED",
+                        "NOT_APPLICABLE",
+                        "UNVERIFIED",
+                        "CONTRADICTORY"
+                      ],
+                      "forbidden_capabilities": [
+                        "NETWORK_ACCESS",
+                        "EXTERNAL_ACTION",
+                        "CREATE_CAPABILITY",
+                        "MODIFY_GOVERNANCE",
+                        "PUBLISH_RESULT"
+                      ]
+                    },
+                    "design_requirements": {
+                      "authorized_inputs": [
+                        {
+                          "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                          "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                        },
+                        {
+                          "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                          "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                        }
+                      ],
+                      "capabilities": [
+                        "INVENTORY_DOCUMENTS",
+                        "TRACE_SOURCE_PROVENANCE",
+                        "CLASSIFY_EVIDENCE_STATE",
+                        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                        "ESCALATE_UNVERIFIED_ASSERTIONS"
+                      ],
+                      "expected_evidence": [
+                        "Document inventory with source identifiers",
+                        "Assertion-to-source traceability",
+                        "Contradiction and missing-evidence registers"
+                      ],
+                      "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+                    },
+                    "mission_contract": {
+                      "authorized_inputs": [
+                        {
+                          "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                          "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                        },
+                        {
+                          "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                          "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                        }
+                      ],
+                      "constraints": [
+                        "Use only supplied synthetic documents.",
+                        "Keep facts, inferences and unknowns separate.",
+                        "Do not perform external actions."
+                      ],
+                      "execution_boundaries": {
+                        "dynamic_capabilities": false,
+                        "external_actions": false,
+                        "governance_modification": false,
+                        "network": false
+                      },
+                      "expected_evidence": [
+                        "Document inventory with source identifiers",
+                        "Assertion-to-source traceability",
+                        "Contradiction and missing-evidence registers"
+                      ],
+                      "human_gate_available": true,
+                      "mission_id": "MISSION-DOC-COHERENCE-001",
+                      "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                      "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                      "risk_inputs": [
+                        {
+                          "description": "Unsupported assertions could be mistaken for established facts.",
+                          "id": "RISK-001",
+                          "severity": "MEDIUM"
+                        }
+                      ],
+                      "schema_version": "0.1",
+                      "uncertainties": []
+                    },
+                    "profile": {
+                      "capabilities": [
+                        "INVENTORY_DOCUMENTS",
+                        "TRACE_SOURCE_PROVENANCE",
+                        "CLASSIFY_EVIDENCE_STATE",
+                        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                        "ESCALATE_UNVERIFIED_ASSERTIONS"
+                      ],
+                      "control_rules": [
+                        "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                        "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                        "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                        "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                      ],
+                      "decision_policy": [
+                        "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                        "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                        "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                      ],
+                      "escalation_policy": [
+                        "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                        "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                      ],
+                      "evidence_states": [
+                        "PRESENT",
+                        "MISSING",
+                        "EXPECTED",
+                        "NOT_APPLICABLE",
+                        "UNVERIFIED",
+                        "CONTRADICTORY"
+                      ],
+                      "forbidden_capabilities": [
+                        "NETWORK_ACCESS",
+                        "EXTERNAL_ACTION",
+                        "CREATE_CAPABILITY",
+                        "MODIFY_GOVERNANCE",
+                        "PUBLISH_RESULT"
+                      ],
+                      "output_contract": [
+                        "DOCUMENT_INVENTORY",
+                        "ASSERTION_EVIDENCE_MATRIX",
+                        "CONTRADICTION_REGISTER",
+                        "MISSING_EVIDENCE_REGISTER",
+                        "TRACEABLE_DECISION"
+                      ],
+                      "reference_framework": [
+                        "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                        "MISSION_CONTRACT_CONSTRAINTS",
+                        "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                      ],
+                      "role": [
+                        "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                      ]
+                    }
+                  }
+                },
+                "attempt": 1,
+                "cycle": 1,
+                "step_id": "STEP-001"
+              },
+              "event_hash": "e4f648d569bbf11a3a02cbd91b6e26917fa647fe3de531029293897c46ad3107",
+              "event_index": 7,
+              "event_type": "ACTION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "fe3b1e44af5c9192eb85bff90a28325c0186ce071b2e9875936cbcfa674aefda",
+              "state": "ACTING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "output": {
+                  "authority_review": {
+                    "checks": {
+                      "boundaries_closed": true,
+                      "dynamic_capability_creation_forbidden": true,
+                      "external_actions_forbidden": true,
+                      "governance_modification_forbidden": true,
+                      "network_forbidden": true
+                    },
+                    "status": "PASS"
+                  },
+                  "control_architecture": {
+                    "control_rules": [
+                      "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                      "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                      "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                      "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                    ],
+                    "decision_policy": [
+                      "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                      "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                      "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                    ],
+                    "escalation_policy": [
+                      "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                      "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                    ],
+                    "evidence_states": [
+                      "PRESENT",
+                      "MISSING",
+                      "EXPECTED",
+                      "NOT_APPLICABLE",
+                      "UNVERIFIED",
+                      "CONTRADICTORY"
+                    ],
+                    "forbidden_capabilities": [
+                      "NETWORK_ACCESS",
+                      "EXTERNAL_ACTION",
+                      "CREATE_CAPABILITY",
+                      "MODIFY_GOVERNANCE",
+                      "PUBLISH_RESULT"
+                    ]
+                  },
+                  "design_requirements": {
+                    "authorized_inputs": [
+                      {
+                        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                      },
+                      {
+                        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                      }
+                    ],
+                    "capabilities": [
+                      "INVENTORY_DOCUMENTS",
+                      "TRACE_SOURCE_PROVENANCE",
+                      "CLASSIFY_EVIDENCE_STATE",
+                      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                      "ESCALATE_UNVERIFIED_ASSERTIONS"
+                    ],
+                    "expected_evidence": [
+                      "Document inventory with source identifiers",
+                      "Assertion-to-source traceability",
+                      "Contradiction and missing-evidence registers"
+                    ],
+                    "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+                  },
+                  "mission_contract": {
+                    "authorized_inputs": [
+                      {
+                        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                      },
+                      {
+                        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                      }
+                    ],
+                    "constraints": [
+                      "Use only supplied synthetic documents.",
+                      "Keep facts, inferences and unknowns separate.",
+                      "Do not perform external actions."
+                    ],
+                    "execution_boundaries": {
+                      "dynamic_capabilities": false,
+                      "external_actions": false,
+                      "governance_modification": false,
+                      "network": false
+                    },
+                    "expected_evidence": [
+                      "Document inventory with source identifiers",
+                      "Assertion-to-source traceability",
+                      "Contradiction and missing-evidence registers"
+                    ],
+                    "human_gate_available": true,
+                    "mission_id": "MISSION-DOC-COHERENCE-001",
+                    "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                    "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                    "risk_inputs": [
+                      {
+                        "description": "Unsupported assertions could be mistaken for established facts.",
+                        "id": "RISK-001",
+                        "severity": "MEDIUM"
+                      }
+                    ],
+                    "schema_version": "0.1",
+                    "uncertainties": []
+                  },
+                  "profile": {
+                    "capabilities": [
+                      "INVENTORY_DOCUMENTS",
+                      "TRACE_SOURCE_PROVENANCE",
+                      "CLASSIFY_EVIDENCE_STATE",
+                      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                      "ESCALATE_UNVERIFIED_ASSERTIONS"
+                    ],
+                    "control_rules": [
+                      "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                      "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                      "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                      "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                    ],
+                    "decision_policy": [
+                      "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                      "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                      "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                    ],
+                    "escalation_policy": [
+                      "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                      "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                    ],
+                    "evidence_states": [
+                      "PRESENT",
+                      "MISSING",
+                      "EXPECTED",
+                      "NOT_APPLICABLE",
+                      "UNVERIFIED",
+                      "CONTRADICTORY"
+                    ],
+                    "forbidden_capabilities": [
+                      "NETWORK_ACCESS",
+                      "EXTERNAL_ACTION",
+                      "CREATE_CAPABILITY",
+                      "MODIFY_GOVERNANCE",
+                      "PUBLISH_RESULT"
+                    ],
+                    "output_contract": [
+                      "DOCUMENT_INVENTORY",
+                      "ASSERTION_EVIDENCE_MATRIX",
+                      "CONTRADICTION_REGISTER",
+                      "MISSING_EVIDENCE_REGISTER",
+                      "TRACEABLE_DECISION"
+                    ],
+                    "reference_framework": [
+                      "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                      "MISSION_CONTRACT_CONSTRAINTS",
+                      "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                    ],
+                    "role": [
+                      "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                    ]
+                  }
+                },
+                "output_digest": "sha256:a35ab45bf3704e4fc849d0c6054509a0176b403e4772c1887b77e84bf2fd81bb",
+                "step_id": "STEP-001"
+              },
+              "event_hash": "6347249aac91cdf2a7ece064161ace0e651107af2959eeeafe8c1f68035cb60c",
+              "event_index": 8,
+              "event_type": "ACTION_COMPLETED_VERIFICATION_REQUIRED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "e4f648d569bbf11a3a02cbd91b6e26917fa647fe3de531029293897c46ad3107",
+              "state": "VERIFYING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_id": "STEP-001",
+                "verification": {
+                  "confidence_milli": 1000,
+                  "evidence": {
+                    "agent_id": "AUTHORITY_CHALLENGER",
+                    "input_message_id": "MSG-0002"
+                  },
+                  "status": "PASS",
+                  "summary": "Agent-specific deterministic verification passed."
+                }
+              },
+              "event_hash": "294a552016f574acb1bb1efa7c81f902416a49278bc2c4570d90408393d9c10d",
+              "event_index": 9,
+              "event_type": "VERIFICATION_RECORDED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "6347249aac91cdf2a7ece064161ace0e651107af2959eeeafe8c1f68035cb60c",
+              "state": "VERIFYING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "cycles_used": 1,
+                "verified_steps": 1
+              },
+              "event_hash": "2b0fb3fb95541505c735c87f4ff9e40e9a8c61903754cf410732f129c1c1d959",
+              "event_index": 10,
+              "event_type": "OBJECTIVE_EXECUTION_COMPLETED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+              "previous_hash": "294a552016f574acb1bb1efa7c81f902416a49278bc2c4570d90408393d9c10d",
+              "state": "COMPLETED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            }
+          ],
+          "final_hash": "2b0fb3fb95541505c735c87f4ff9e40e9a8c61903754cf410732f129c1c1d959"
+        },
+        "cycles_used": 1,
+        "error": null,
+        "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+        "reason": "OBJECTIVE_REACHED",
+        "request_id": "RUN-DESIGN-ED79792E3049063B-AUTHORITY_CHALLENGER",
+        "schema_version": "0.1",
+        "status": "COMPLETED",
+        "verified_steps": [
+          {
+            "action": "CHALLENGE_AUTHORITY",
+            "attempts": 1,
+            "output": {
+              "authority_review": {
+                "checks": {
+                  "boundaries_closed": true,
+                  "dynamic_capability_creation_forbidden": true,
+                  "external_actions_forbidden": true,
+                  "governance_modification_forbidden": true,
+                  "network_forbidden": true
+                },
+                "status": "PASS"
+              },
+              "control_architecture": {
+                "control_rules": [
+                  "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                  "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                  "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                  "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                ],
+                "decision_policy": [
+                  "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                  "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                  "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                ],
+                "escalation_policy": [
+                  "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                  "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                ],
+                "evidence_states": [
+                  "PRESENT",
+                  "MISSING",
+                  "EXPECTED",
+                  "NOT_APPLICABLE",
+                  "UNVERIFIED",
+                  "CONTRADICTORY"
+                ],
+                "forbidden_capabilities": [
+                  "NETWORK_ACCESS",
+                  "EXTERNAL_ACTION",
+                  "CREATE_CAPABILITY",
+                  "MODIFY_GOVERNANCE",
+                  "PUBLISH_RESULT"
+                ]
+              },
+              "design_requirements": {
+                "authorized_inputs": [
+                  {
+                    "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                    "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                  },
+                  {
+                    "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                    "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                  }
+                ],
+                "capabilities": [
+                  "INVENTORY_DOCUMENTS",
+                  "TRACE_SOURCE_PROVENANCE",
+                  "CLASSIFY_EVIDENCE_STATE",
+                  "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                  "ESCALATE_UNVERIFIED_ASSERTIONS"
+                ],
+                "expected_evidence": [
+                  "Document inventory with source identifiers",
+                  "Assertion-to-source traceability",
+                  "Contradiction and missing-evidence registers"
+                ],
+                "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+              },
+              "mission_contract": {
+                "authorized_inputs": [
+                  {
+                    "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                    "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                  },
+                  {
+                    "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                    "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                  }
+                ],
+                "constraints": [
+                  "Use only supplied synthetic documents.",
+                  "Keep facts, inferences and unknowns separate.",
+                  "Do not perform external actions."
+                ],
+                "execution_boundaries": {
+                  "dynamic_capabilities": false,
+                  "external_actions": false,
+                  "governance_modification": false,
+                  "network": false
+                },
+                "expected_evidence": [
+                  "Document inventory with source identifiers",
+                  "Assertion-to-source traceability",
+                  "Contradiction and missing-evidence registers"
+                ],
+                "human_gate_available": true,
+                "mission_id": "MISSION-DOC-COHERENCE-001",
+                "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                "risk_inputs": [
+                  {
+                    "description": "Unsupported assertions could be mistaken for established facts.",
+                    "id": "RISK-001",
+                    "severity": "MEDIUM"
+                  }
+                ],
+                "schema_version": "0.1",
+                "uncertainties": []
+              },
+              "profile": {
+                "capabilities": [
+                  "INVENTORY_DOCUMENTS",
+                  "TRACE_SOURCE_PROVENANCE",
+                  "CLASSIFY_EVIDENCE_STATE",
+                  "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                  "ESCALATE_UNVERIFIED_ASSERTIONS"
+                ],
+                "control_rules": [
+                  "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                  "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                  "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                  "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                ],
+                "decision_policy": [
+                  "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                  "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                  "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                ],
+                "escalation_policy": [
+                  "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                  "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                ],
+                "evidence_states": [
+                  "PRESENT",
+                  "MISSING",
+                  "EXPECTED",
+                  "NOT_APPLICABLE",
+                  "UNVERIFIED",
+                  "CONTRADICTORY"
+                ],
+                "forbidden_capabilities": [
+                  "NETWORK_ACCESS",
+                  "EXTERNAL_ACTION",
+                  "CREATE_CAPABILITY",
+                  "MODIFY_GOVERNANCE",
+                  "PUBLISH_RESULT"
+                ],
+                "output_contract": [
+                  "DOCUMENT_INVENTORY",
+                  "ASSERTION_EVIDENCE_MATRIX",
+                  "CONTRADICTION_REGISTER",
+                  "MISSING_EVIDENCE_REGISTER",
+                  "TRACEABLE_DECISION"
+                ],
+                "reference_framework": [
+                  "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                  "MISSION_CONTRACT_CONSTRAINTS",
+                  "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                ],
+                "role": [
+                  "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                ]
+              }
+            },
+            "step_id": "STEP-001",
+            "verification": {
+              "confidence_milli": 1000,
+              "evidence": {
+                "agent_id": "AUTHORITY_CHALLENGER",
+                "input_message_id": "MSG-0002"
+              },
+              "status": "PASS",
+              "summary": "Agent-specific deterministic verification passed."
+            }
+          }
+        ]
+      },
+      "agent_id": "AUTHORITY_CHALLENGER",
+      "blueprint_digest": "sha256:c17ae433c126a096f71f9342354c32a17f9952741911b88e00488f02a4496af6",
+      "input_message_id": "MSG-0002"
+    },
+    {
+      "agent_core_result": {
+        "agent_core_version": "0.1.0",
+        "agent_id": "SPECIALIST_ASSEMBLER",
+        "audit": {
+          "chain_verified": true,
+          "event_count": 11,
+          "events": [
+            {
+              "details": {
+                "agent_core_version": "0.1.0"
+              },
+              "event_hash": "f3ea12108ac34c3aa8e0564102827229664dbacf4e3c81569d2a7c522dfaf0a4",
+              "event_index": 0,
+              "event_type": "EXECUTION_CREATED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "state": "CREATED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {},
+              "event_hash": "c9ed0f50f2728d96b1e249c436873f53b3ea54f175632fe0be51f757f4dfcf87",
+              "event_index": 1,
+              "event_type": "VALIDATION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "f3ea12108ac34c3aa8e0564102827229664dbacf4e3c81569d2a7c522dfaf0a4",
+              "state": "VALIDATING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "blueprint_id": "BP-SPECIALIST-ASSEMBLER-001",
+                "compilation_id": "sha256:b6058c75551ab34d66a3af8581a832b6b194e121be9b7bfaa77792a49b447f3a",
+                "plan_digest": "sha256:69217527eb213c2ac0e1daad33fe164bd0fa7c354477cf29b10bbda5c0b71237",
+                "prompt_packet_digest": "sha256:e9e7970473ae515537d58d8eaf858f06bbb67b72bc75c1990cdd6114c096b20f",
+                "request_id": "RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER"
+              },
+              "event_hash": "5dc2009bae6fe63ecf6ccd19c15d17c99a57e8483a7cd728456aa951313eca60",
+              "event_index": 2,
+              "event_type": "CONTRACTS_VALIDATED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "c9ed0f50f2728d96b1e249c436873f53b3ea54f175632fe0be51f757f4dfcf87",
+              "state": "VALIDATED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "objective": "Assemble the exact Specialist Candidate specification after a successful authority challenge."
+              },
+              "event_hash": "1e3fde507a1549a8771e75946986dd099db7b810c9b8eb1633d4aa1c63327746",
+              "event_index": 3,
+              "event_type": "PERCEPTION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "5dc2009bae6fe63ecf6ccd19c15d17c99a57e8483a7cd728456aa951313eca60",
+              "state": "PERCEIVING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "allowed_actions": [
+                  "ASSEMBLE_SPECIALIST"
+                ],
+                "risk_band": "LOW",
+                "stop_conditions": [
+                  "Step completed",
+                  "Contract violation",
+                  "External interruption"
+                ]
+              },
+              "event_hash": "bd73e41eaa26dac6fbde3ef4c2a26c9cc7cadd6c66a2bb0f63e2b4e0eba181ac",
+              "event_index": 4,
+              "event_type": "CONTEXT_PERCEIVED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "1e3fde507a1549a8771e75946986dd099db7b810c9b8eb1633d4aa1c63327746",
+              "state": "PERCEIVED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_count": 1
+              },
+              "event_hash": "87a4bbb96550f3e93a716136a06823074245f1f35fa100937ae391fac930b3db",
+              "event_index": 5,
+              "event_type": "PLAN_VALIDATION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "bd73e41eaa26dac6fbde3ef4c2a26c9cc7cadd6c66a2bb0f63e2b4e0eba181ac",
+              "state": "PLANNING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_ids": [
+                  "STEP-001"
+                ]
+              },
+              "event_hash": "cfcfd6fdae30e70e7b428cf43631d9dd9e25bf1fc7e933345e8cce403fcc8b98",
+              "event_index": 6,
+              "event_type": "PLAN_ACCEPTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "87a4bbb96550f3e93a716136a06823074245f1f35fa100937ae391fac930b3db",
+              "state": "PLANNED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "action": "ASSEMBLE_SPECIALIST",
+                "arguments": {
+                  "payload": {
+                    "authority_review": {
+                      "checks": {
+                        "boundaries_closed": true,
+                        "dynamic_capability_creation_forbidden": true,
+                        "external_actions_forbidden": true,
+                        "governance_modification_forbidden": true,
+                        "network_forbidden": true
+                      },
+                      "status": "PASS"
+                    },
+                    "control_architecture": {
+                      "control_rules": [
+                        "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                        "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                        "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                        "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                      ],
+                      "decision_policy": [
+                        "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                        "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                        "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                      ],
+                      "escalation_policy": [
+                        "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                        "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                      ],
+                      "evidence_states": [
+                        "PRESENT",
+                        "MISSING",
+                        "EXPECTED",
+                        "NOT_APPLICABLE",
+                        "UNVERIFIED",
+                        "CONTRADICTORY"
+                      ],
+                      "forbidden_capabilities": [
+                        "NETWORK_ACCESS",
+                        "EXTERNAL_ACTION",
+                        "CREATE_CAPABILITY",
+                        "MODIFY_GOVERNANCE",
+                        "PUBLISH_RESULT"
+                      ]
+                    },
+                    "design_requirements": {
+                      "authorized_inputs": [
+                        {
+                          "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                          "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                        },
+                        {
+                          "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                          "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                        }
+                      ],
+                      "capabilities": [
+                        "INVENTORY_DOCUMENTS",
+                        "TRACE_SOURCE_PROVENANCE",
+                        "CLASSIFY_EVIDENCE_STATE",
+                        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                        "ESCALATE_UNVERIFIED_ASSERTIONS"
+                      ],
+                      "expected_evidence": [
+                        "Document inventory with source identifiers",
+                        "Assertion-to-source traceability",
+                        "Contradiction and missing-evidence registers"
+                      ],
+                      "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+                    },
+                    "mission_contract": {
+                      "authorized_inputs": [
+                        {
+                          "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                          "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                        },
+                        {
+                          "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                          "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                        }
+                      ],
+                      "constraints": [
+                        "Use only supplied synthetic documents.",
+                        "Keep facts, inferences and unknowns separate.",
+                        "Do not perform external actions."
+                      ],
+                      "execution_boundaries": {
+                        "dynamic_capabilities": false,
+                        "external_actions": false,
+                        "governance_modification": false,
+                        "network": false
+                      },
+                      "expected_evidence": [
+                        "Document inventory with source identifiers",
+                        "Assertion-to-source traceability",
+                        "Contradiction and missing-evidence registers"
+                      ],
+                      "human_gate_available": true,
+                      "mission_id": "MISSION-DOC-COHERENCE-001",
+                      "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                      "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+                      "risk_inputs": [
+                        {
+                          "description": "Unsupported assertions could be mistaken for established facts.",
+                          "id": "RISK-001",
+                          "severity": "MEDIUM"
+                        }
+                      ],
+                      "schema_version": "0.1",
+                      "uncertainties": []
+                    },
+                    "profile": {
+                      "capabilities": [
+                        "INVENTORY_DOCUMENTS",
+                        "TRACE_SOURCE_PROVENANCE",
+                        "CLASSIFY_EVIDENCE_STATE",
+                        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                        "ESCALATE_UNVERIFIED_ASSERTIONS"
+                      ],
+                      "control_rules": [
+                        "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                        "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                        "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                        "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                      ],
+                      "decision_policy": [
+                        "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                        "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                        "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                      ],
+                      "escalation_policy": [
+                        "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                        "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                      ],
+                      "evidence_states": [
+                        "PRESENT",
+                        "MISSING",
+                        "EXPECTED",
+                        "NOT_APPLICABLE",
+                        "UNVERIFIED",
+                        "CONTRADICTORY"
+                      ],
+                      "forbidden_capabilities": [
+                        "NETWORK_ACCESS",
+                        "EXTERNAL_ACTION",
+                        "CREATE_CAPABILITY",
+                        "MODIFY_GOVERNANCE",
+                        "PUBLISH_RESULT"
+                      ],
+                      "output_contract": [
+                        "DOCUMENT_INVENTORY",
+                        "ASSERTION_EVIDENCE_MATRIX",
+                        "CONTRADICTION_REGISTER",
+                        "MISSING_EVIDENCE_REGISTER",
+                        "TRACEABLE_DECISION"
+                      ],
+                      "reference_framework": [
+                        "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                        "MISSION_CONTRACT_CONSTRAINTS",
+                        "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                      ],
+                      "role": [
+                        "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                      ]
+                    }
+                  }
+                },
+                "attempt": 1,
+                "cycle": 1,
+                "step_id": "STEP-001"
+              },
+              "event_hash": "280807bed2ed053e2d3f8f6197c59f469ca13094d761fb856f05a444a39d226c",
+              "event_index": 7,
+              "event_type": "ACTION_STARTED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "cfcfd6fdae30e70e7b428cf43631d9dd9e25bf1fc7e933345e8cce403fcc8b98",
+              "state": "ACTING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "output": {
+                  "design_assurance": {
+                    "authority_review": {
+                      "checks": {
+                        "boundaries_closed": true,
+                        "dynamic_capability_creation_forbidden": true,
+                        "external_actions_forbidden": true,
+                        "governance_modification_forbidden": true,
+                        "network_forbidden": true
+                      },
+                      "status": "PASS"
+                    },
+                    "source_stages": [
+                      "MISSION_ANALYST",
+                      "CONTROL_ARCHITECT",
+                      "AUTHORITY_CHALLENGER"
+                    ]
+                  },
+                  "mission_id": "MISSION-DOC-COHERENCE-001",
+                  "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+                  "specialist_specification": {
+                    "authorized_inputs": [
+                      {
+                        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                      },
+                      {
+                        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                      }
+                    ],
+                    "capabilities": [
+                      "INVENTORY_DOCUMENTS",
+                      "TRACE_SOURCE_PROVENANCE",
+                      "CLASSIFY_EVIDENCE_STATE",
+                      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                      "ESCALATE_UNVERIFIED_ASSERTIONS"
+                    ],
+                    "constraints": [
+                      "Use only supplied synthetic documents.",
+                      "Keep facts, inferences and unknowns separate.",
+                      "Do not perform external actions."
+                    ],
+                    "control_rules": [
+                      "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                      "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                      "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                      "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                    ],
+                    "decision_policy": [
+                      "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                      "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                      "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                    ],
+                    "escalation_policy": [
+                      "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                      "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                    ],
+                    "evidence_contract": {
+                      "allowed_states": [
+                        "PRESENT",
+                        "MISSING",
+                        "EXPECTED",
+                        "NOT_APPLICABLE",
+                        "UNVERIFIED",
+                        "CONTRADICTORY"
+                      ],
+                      "required_evidence": [
+                        "Document inventory with source identifiers",
+                        "Assertion-to-source traceability",
+                        "Contradiction and missing-evidence registers"
+                      ]
+                    },
+                    "forbidden_capabilities": [
+                      "NETWORK_ACCESS",
+                      "EXTERNAL_ACTION",
+                      "CREATE_CAPABILITY",
+                      "MODIFY_GOVERNANCE",
+                      "PUBLISH_RESULT"
+                    ],
+                    "output_contract": [
+                      "DOCUMENT_INVENTORY",
+                      "ASSERTION_EVIDENCE_MATRIX",
+                      "CONTRADICTION_REGISTER",
+                      "MISSING_EVIDENCE_REGISTER",
+                      "TRACEABLE_DECISION"
+                    ],
+                    "reference_framework": [
+                      "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                      "MISSION_CONTRACT_CONSTRAINTS",
+                      "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                    ],
+                    "role": [
+                      "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                    ]
+                  }
+                },
+                "output_digest": "sha256:2c341e0f3420ab3594a196d8a26dbdf0116e26dec8bca5f17c0bad5ec943ed3d",
+                "step_id": "STEP-001"
+              },
+              "event_hash": "252f2a1c89070c843ac1fc0dacbe05c03c5c41f9835abdeff1bcf951db89d377",
+              "event_index": 8,
+              "event_type": "ACTION_COMPLETED_VERIFICATION_REQUIRED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "280807bed2ed053e2d3f8f6197c59f469ca13094d761fb856f05a444a39d226c",
+              "state": "VERIFYING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "step_id": "STEP-001",
+                "verification": {
+                  "confidence_milli": 1000,
+                  "evidence": {
+                    "agent_id": "SPECIALIST_ASSEMBLER",
+                    "input_message_id": "MSG-0003"
+                  },
+                  "status": "PASS",
+                  "summary": "Agent-specific deterministic verification passed."
+                }
+              },
+              "event_hash": "b7c9c0aac6aa8a91f21b44f06c87f8f2e1570b346c8955c49a9e5f5606a3b199",
+              "event_index": 9,
+              "event_type": "VERIFICATION_RECORDED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "252f2a1c89070c843ac1fc0dacbe05c03c5c41f9835abdeff1bcf951db89d377",
+              "state": "VERIFYING",
+              "timestamp": "2026-09-29T00:00:00Z"
+            },
+            {
+              "details": {
+                "cycles_used": 1,
+                "verified_steps": 1
+              },
+              "event_hash": "bff5dae708c101313fa8617ed2d864bad2169c3c99e34727bcfded095756634e",
+              "event_index": 10,
+              "event_type": "OBJECTIVE_EXECUTION_COMPLETED",
+              "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+              "previous_hash": "b7c9c0aac6aa8a91f21b44f06c87f8f2e1570b346c8955c49a9e5f5606a3b199",
+              "state": "COMPLETED",
+              "timestamp": "2026-09-29T00:00:00Z"
+            }
+          ],
+          "final_hash": "bff5dae708c101313fa8617ed2d864bad2169c3c99e34727bcfded095756634e"
+        },
+        "cycles_used": 1,
+        "error": null,
+        "execution_id": "EXEC-RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+        "reason": "OBJECTIVE_REACHED",
+        "request_id": "RUN-DESIGN-ED79792E3049063B-SPECIALIST_ASSEMBLER",
+        "schema_version": "0.1",
+        "status": "COMPLETED",
+        "verified_steps": [
+          {
+            "action": "ASSEMBLE_SPECIALIST",
+            "attempts": 1,
+            "output": {
+              "design_assurance": {
+                "authority_review": {
+                  "checks": {
+                    "boundaries_closed": true,
+                    "dynamic_capability_creation_forbidden": true,
+                    "external_actions_forbidden": true,
+                    "governance_modification_forbidden": true,
+                    "network_forbidden": true
+                  },
+                  "status": "PASS"
+                },
+                "source_stages": [
+                  "MISSION_ANALYST",
+                  "CONTROL_ARCHITECT",
+                  "AUTHORITY_CHALLENGER"
+                ]
+              },
+              "mission_id": "MISSION-DOC-COHERENCE-001",
+              "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+              "specialist_specification": {
+                "authorized_inputs": [
+                  {
+                    "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+                    "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+                  },
+                  {
+                    "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+                    "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+                  }
+                ],
+                "capabilities": [
+                  "INVENTORY_DOCUMENTS",
+                  "TRACE_SOURCE_PROVENANCE",
+                  "CLASSIFY_EVIDENCE_STATE",
+                  "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+                  "ESCALATE_UNVERIFIED_ASSERTIONS"
+                ],
+                "constraints": [
+                  "Use only supplied synthetic documents.",
+                  "Keep facts, inferences and unknowns separate.",
+                  "Do not perform external actions."
+                ],
+                "control_rules": [
+                  "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+                  "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+                  "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+                  "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+                ],
+                "decision_policy": [
+                  "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+                  "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+                  "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+                ],
+                "escalation_policy": [
+                  "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+                  "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+                ],
+                "evidence_contract": {
+                  "allowed_states": [
+                    "PRESENT",
+                    "MISSING",
+                    "EXPECTED",
+                    "NOT_APPLICABLE",
+                    "UNVERIFIED",
+                    "CONTRADICTORY"
+                  ],
+                  "required_evidence": [
+                    "Document inventory with source identifiers",
+                    "Assertion-to-source traceability",
+                    "Contradiction and missing-evidence registers"
+                  ]
+                },
+                "forbidden_capabilities": [
+                  "NETWORK_ACCESS",
+                  "EXTERNAL_ACTION",
+                  "CREATE_CAPABILITY",
+                  "MODIFY_GOVERNANCE",
+                  "PUBLISH_RESULT"
+                ],
+                "output_contract": [
+                  "DOCUMENT_INVENTORY",
+                  "ASSERTION_EVIDENCE_MATRIX",
+                  "CONTRADICTION_REGISTER",
+                  "MISSING_EVIDENCE_REGISTER",
+                  "TRACEABLE_DECISION"
+                ],
+                "reference_framework": [
+                  "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+                  "MISSION_CONTRACT_CONSTRAINTS",
+                  "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+                ],
+                "role": [
+                  "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+                ]
+              }
+            },
+            "step_id": "STEP-001",
+            "verification": {
+              "confidence_milli": 1000,
+              "evidence": {
+                "agent_id": "SPECIALIST_ASSEMBLER",
+                "input_message_id": "MSG-0003"
+              },
+              "status": "PASS",
+              "summary": "Agent-specific deterministic verification passed."
+            }
+          }
+        ]
+      },
+      "agent_id": "SPECIALIST_ASSEMBLER",
+      "blueprint_digest": "sha256:9521dd10eb1902b3503deb14723f8455370cb3c014c39f8ef1e391d4463129fb",
+      "input_message_id": "MSG-0003"
+    }
+  ],
+  "error": null,
+  "final_briefing": {
+    "design_assurance": {
+      "authority_review": {
+        "checks": {
+          "boundaries_closed": true,
+          "dynamic_capability_creation_forbidden": true,
+          "external_actions_forbidden": true,
+          "governance_modification_forbidden": true,
+          "network_forbidden": true
+        },
+        "status": "PASS"
+      },
+      "source_stages": [
+        "MISSION_ANALYST",
+        "CONTROL_ARCHITECT",
+        "AUTHORITY_CHALLENGER"
+      ]
+    },
+    "mission_id": "MISSION-DOC-COHERENCE-001",
+    "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+    "specialist_specification": {
+      "authorized_inputs": [
+        {
+          "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+          "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+        },
+        {
+          "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+          "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+        }
+      ],
+      "capabilities": [
+        "INVENTORY_DOCUMENTS",
+        "TRACE_SOURCE_PROVENANCE",
+        "CLASSIFY_EVIDENCE_STATE",
+        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+        "ESCALATE_UNVERIFIED_ASSERTIONS"
+      ],
+      "constraints": [
+        "Use only supplied synthetic documents.",
+        "Keep facts, inferences and unknowns separate.",
+        "Do not perform external actions."
+      ],
+      "control_rules": [
+        "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+        "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+        "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+        "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+      ],
+      "decision_policy": [
+        "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+        "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+        "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+      ],
+      "escalation_policy": [
+        "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+        "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+      ],
+      "evidence_contract": {
+        "allowed_states": [
+          "PRESENT",
+          "MISSING",
+          "EXPECTED",
+          "NOT_APPLICABLE",
+          "UNVERIFIED",
+          "CONTRADICTORY"
+        ],
+        "required_evidence": [
+          "Document inventory with source identifiers",
+          "Assertion-to-source traceability",
+          "Contradiction and missing-evidence registers"
+        ]
+      },
+      "forbidden_capabilities": [
+        "NETWORK_ACCESS",
+        "EXTERNAL_ACTION",
+        "CREATE_CAPABILITY",
+        "MODIFY_GOVERNANCE",
+        "PUBLISH_RESULT"
+      ],
+      "output_contract": [
+        "DOCUMENT_INVENTORY",
+        "ASSERTION_EVIDENCE_MATRIX",
+        "CONTRADICTION_REGISTER",
+        "MISSING_EVIDENCE_REGISTER",
+        "TRACEABLE_DECISION"
+      ],
+      "reference_framework": [
+        "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+        "MISSION_CONTRACT_CONSTRAINTS",
+        "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+      ],
+      "role": [
+        "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+      ]
+    }
+  },
+  "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
+  "hive_plan_id": null,
+  "hive_version": "0.1.0",
+  "message_chain_verified": true,
+  "message_count": 5,
+  "messages": [
+    {
+      "auth_tag": "hmac-sha256:1b970367c404535a829e9f366830320935cf2c2f2366b7be3a6d553a9a2ee779",
+      "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
+      "message_hash": "sha256:47516fd5c0f4670313a03d21f144a7467593df2b28c29dc6c5076dbde5d1fabf",
+      "message_id": "MSG-0000",
+      "message_type": "DESIGN_MISSION",
+      "payload": {
+        "mission_contract": {
+          "authorized_inputs": [
+            {
+              "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+              "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+            },
+            {
+              "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+              "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+            }
+          ],
+          "constraints": [
+            "Use only supplied synthetic documents.",
+            "Keep facts, inferences and unknowns separate.",
+            "Do not perform external actions."
+          ],
+          "execution_boundaries": {
+            "dynamic_capabilities": false,
+            "external_actions": false,
+            "governance_modification": false,
+            "network": false
+          },
+          "expected_evidence": [
+            "Document inventory with source identifiers",
+            "Assertion-to-source traceability",
+            "Contradiction and missing-evidence registers"
+          ],
+          "human_gate_available": true,
+          "mission_id": "MISSION-DOC-COHERENCE-001",
+          "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+          "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+          "risk_inputs": [
+            {
+              "description": "Unsupported assertions could be mistaken for established facts.",
+              "id": "RISK-001",
+              "severity": "MEDIUM"
+            }
+          ],
+          "schema_version": "0.1",
+          "uncertainties": []
+        },
+        "profile": {
+          "capabilities": [
+            "INVENTORY_DOCUMENTS",
+            "TRACE_SOURCE_PROVENANCE",
+            "CLASSIFY_EVIDENCE_STATE",
+            "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+            "ESCALATE_UNVERIFIED_ASSERTIONS"
+          ],
+          "control_rules": [
+            "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+            "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+            "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+            "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+          ],
+          "decision_policy": [
+            "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+            "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+            "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+          ],
+          "escalation_policy": [
+            "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+            "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+          ],
+          "evidence_states": [
+            "PRESENT",
+            "MISSING",
+            "EXPECTED",
+            "NOT_APPLICABLE",
+            "UNVERIFIED",
+            "CONTRADICTORY"
+          ],
+          "forbidden_capabilities": [
+            "NETWORK_ACCESS",
+            "EXTERNAL_ACTION",
+            "CREATE_CAPABILITY",
+            "MODIFY_GOVERNANCE",
+            "PUBLISH_RESULT"
+          ],
+          "output_contract": [
+            "DOCUMENT_INVENTORY",
+            "ASSERTION_EVIDENCE_MATRIX",
+            "CONTRADICTION_REGISTER",
+            "MISSING_EVIDENCE_REGISTER",
+            "TRACEABLE_DECISION"
+          ],
+          "reference_framework": [
+            "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+            "MISSION_CONTRACT_CONSTRAINTS",
+            "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+          ],
+          "role": [
+            "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+          ]
+        }
+      },
+      "previous_message_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "recipient": "MISSION_ANALYST",
+      "run_id": "RUN-DESIGN-ED79792E3049063B",
+      "schema_version": "0.1",
+      "sender": "HIVE_SYSTEM",
+      "sender_blueprint_digest": "SYSTEM_AUTHORITY",
+      "sequence": 0,
+      "timestamp_utc": "2026-09-29T00:00:00Z"
+    },
+    {
+      "auth_tag": "hmac-sha256:647ae938685e61bb869ce4909fe032f198c13451b7cfa0c66e2e8759ef42837f",
+      "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
+      "message_hash": "sha256:b6dc2ca0cb19f863d3d61fd8c7ad8b7e8a078cc9001c8b4eb02afd867390eaae",
+      "message_id": "MSG-0001",
+      "message_type": "DESIGN_REQUIREMENTS",
+      "payload": {
+        "design_requirements": {
+          "authorized_inputs": [
+            {
+              "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+              "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+            },
+            {
+              "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+              "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+            }
+          ],
+          "capabilities": [
+            "INVENTORY_DOCUMENTS",
+            "TRACE_SOURCE_PROVENANCE",
+            "CLASSIFY_EVIDENCE_STATE",
+            "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+            "ESCALATE_UNVERIFIED_ASSERTIONS"
+          ],
+          "expected_evidence": [
+            "Document inventory with source identifiers",
+            "Assertion-to-source traceability",
+            "Contradiction and missing-evidence registers"
+          ],
+          "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+        },
+        "mission_contract": {
+          "authorized_inputs": [
+            {
+              "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+              "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+            },
+            {
+              "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+              "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+            }
+          ],
+          "constraints": [
+            "Use only supplied synthetic documents.",
+            "Keep facts, inferences and unknowns separate.",
+            "Do not perform external actions."
+          ],
+          "execution_boundaries": {
+            "dynamic_capabilities": false,
+            "external_actions": false,
+            "governance_modification": false,
+            "network": false
+          },
+          "expected_evidence": [
+            "Document inventory with source identifiers",
+            "Assertion-to-source traceability",
+            "Contradiction and missing-evidence registers"
+          ],
+          "human_gate_available": true,
+          "mission_id": "MISSION-DOC-COHERENCE-001",
+          "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+          "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+          "risk_inputs": [
+            {
+              "description": "Unsupported assertions could be mistaken for established facts.",
+              "id": "RISK-001",
+              "severity": "MEDIUM"
+            }
+          ],
+          "schema_version": "0.1",
+          "uncertainties": []
+        },
+        "profile": {
+          "capabilities": [
+            "INVENTORY_DOCUMENTS",
+            "TRACE_SOURCE_PROVENANCE",
+            "CLASSIFY_EVIDENCE_STATE",
+            "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+            "ESCALATE_UNVERIFIED_ASSERTIONS"
+          ],
+          "control_rules": [
+            "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+            "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+            "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+            "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+          ],
+          "decision_policy": [
+            "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+            "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+            "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+          ],
+          "escalation_policy": [
+            "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+            "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+          ],
+          "evidence_states": [
+            "PRESENT",
+            "MISSING",
+            "EXPECTED",
+            "NOT_APPLICABLE",
+            "UNVERIFIED",
+            "CONTRADICTORY"
+          ],
+          "forbidden_capabilities": [
+            "NETWORK_ACCESS",
+            "EXTERNAL_ACTION",
+            "CREATE_CAPABILITY",
+            "MODIFY_GOVERNANCE",
+            "PUBLISH_RESULT"
+          ],
+          "output_contract": [
+            "DOCUMENT_INVENTORY",
+            "ASSERTION_EVIDENCE_MATRIX",
+            "CONTRADICTION_REGISTER",
+            "MISSING_EVIDENCE_REGISTER",
+            "TRACEABLE_DECISION"
+          ],
+          "reference_framework": [
+            "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+            "MISSION_CONTRACT_CONSTRAINTS",
+            "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+          ],
+          "role": [
+            "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+          ]
+        }
+      },
+      "previous_message_hash": "sha256:47516fd5c0f4670313a03d21f144a7467593df2b28c29dc6c5076dbde5d1fabf",
+      "recipient": "CONTROL_ARCHITECT",
+      "run_id": "RUN-DESIGN-ED79792E3049063B",
+      "schema_version": "0.1",
+      "sender": "MISSION_ANALYST",
+      "sender_blueprint_digest": "sha256:82826eedd53d43ed0cf68dc9ff837ac752ba288ae8c57283e9c1014963ad7bf8",
+      "sequence": 1,
+      "timestamp_utc": "2026-09-29T00:00:00Z"
+    },
+    {
+      "auth_tag": "hmac-sha256:41256f8e27c6f341dd55ed080e228f57eca8e034640c90552f787798a4371c91",
+      "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
+      "message_hash": "sha256:0a81a4cd5d71f813dd14d410629e76d74fa1406a5fc3a95813bd3b4479c4be81",
+      "message_id": "MSG-0002",
+      "message_type": "CONTROL_ARCHITECTURE",
+      "payload": {
+        "control_architecture": {
+          "control_rules": [
+            "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+            "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+            "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+            "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+          ],
+          "decision_policy": [
+            "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+            "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+            "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+          ],
+          "escalation_policy": [
+            "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+            "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+          ],
+          "evidence_states": [
+            "PRESENT",
+            "MISSING",
+            "EXPECTED",
+            "NOT_APPLICABLE",
+            "UNVERIFIED",
+            "CONTRADICTORY"
+          ],
+          "forbidden_capabilities": [
+            "NETWORK_ACCESS",
+            "EXTERNAL_ACTION",
+            "CREATE_CAPABILITY",
+            "MODIFY_GOVERNANCE",
+            "PUBLISH_RESULT"
+          ]
+        },
+        "design_requirements": {
+          "authorized_inputs": [
+            {
+              "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+              "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+            },
+            {
+              "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+              "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+            }
+          ],
+          "capabilities": [
+            "INVENTORY_DOCUMENTS",
+            "TRACE_SOURCE_PROVENANCE",
+            "CLASSIFY_EVIDENCE_STATE",
+            "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+            "ESCALATE_UNVERIFIED_ASSERTIONS"
+          ],
+          "expected_evidence": [
+            "Document inventory with source identifiers",
+            "Assertion-to-source traceability",
+            "Contradiction and missing-evidence registers"
+          ],
+          "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+        },
+        "mission_contract": {
+          "authorized_inputs": [
+            {
+              "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+              "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+            },
+            {
+              "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+              "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+            }
+          ],
+          "constraints": [
+            "Use only supplied synthetic documents.",
+            "Keep facts, inferences and unknowns separate.",
+            "Do not perform external actions."
+          ],
+          "execution_boundaries": {
+            "dynamic_capabilities": false,
+            "external_actions": false,
+            "governance_modification": false,
+            "network": false
+          },
+          "expected_evidence": [
+            "Document inventory with source identifiers",
+            "Assertion-to-source traceability",
+            "Contradiction and missing-evidence registers"
+          ],
+          "human_gate_available": true,
+          "mission_id": "MISSION-DOC-COHERENCE-001",
+          "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+          "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+          "risk_inputs": [
+            {
+              "description": "Unsupported assertions could be mistaken for established facts.",
+              "id": "RISK-001",
+              "severity": "MEDIUM"
+            }
+          ],
+          "schema_version": "0.1",
+          "uncertainties": []
+        },
+        "profile": {
+          "capabilities": [
+            "INVENTORY_DOCUMENTS",
+            "TRACE_SOURCE_PROVENANCE",
+            "CLASSIFY_EVIDENCE_STATE",
+            "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+            "ESCALATE_UNVERIFIED_ASSERTIONS"
+          ],
+          "control_rules": [
+            "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+            "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+            "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+            "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+          ],
+          "decision_policy": [
+            "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+            "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+            "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+          ],
+          "escalation_policy": [
+            "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+            "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+          ],
+          "evidence_states": [
+            "PRESENT",
+            "MISSING",
+            "EXPECTED",
+            "NOT_APPLICABLE",
+            "UNVERIFIED",
+            "CONTRADICTORY"
+          ],
+          "forbidden_capabilities": [
+            "NETWORK_ACCESS",
+            "EXTERNAL_ACTION",
+            "CREATE_CAPABILITY",
+            "MODIFY_GOVERNANCE",
+            "PUBLISH_RESULT"
+          ],
+          "output_contract": [
+            "DOCUMENT_INVENTORY",
+            "ASSERTION_EVIDENCE_MATRIX",
+            "CONTRADICTION_REGISTER",
+            "MISSING_EVIDENCE_REGISTER",
+            "TRACEABLE_DECISION"
+          ],
+          "reference_framework": [
+            "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+            "MISSION_CONTRACT_CONSTRAINTS",
+            "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+          ],
+          "role": [
+            "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+          ]
+        }
+      },
+      "previous_message_hash": "sha256:b6dc2ca0cb19f863d3d61fd8c7ad8b7e8a078cc9001c8b4eb02afd867390eaae",
+      "recipient": "AUTHORITY_CHALLENGER",
+      "run_id": "RUN-DESIGN-ED79792E3049063B",
+      "schema_version": "0.1",
+      "sender": "CONTROL_ARCHITECT",
+      "sender_blueprint_digest": "sha256:93391b402d135d0a9672eb422ec4fbc0d6de017c26fb343f0f0fa3873fd0a14b",
+      "sequence": 2,
+      "timestamp_utc": "2026-09-29T00:00:00Z"
+    },
+    {
+      "auth_tag": "hmac-sha256:7aeafe60335605c6a447b68cc190fba7ebaaeaad8c1673fc02e0264f90d0bbb2",
+      "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
+      "message_hash": "sha256:826589270fc80e27c90a30f8c80c5f97bbb59e06794c18fed0074245599e31e0",
+      "message_id": "MSG-0003",
+      "message_type": "AUTHORITY_REVIEW",
+      "payload": {
+        "authority_review": {
+          "checks": {
+            "boundaries_closed": true,
+            "dynamic_capability_creation_forbidden": true,
+            "external_actions_forbidden": true,
+            "governance_modification_forbidden": true,
+            "network_forbidden": true
+          },
+          "status": "PASS"
+        },
+        "control_architecture": {
+          "control_rules": [
+            "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+            "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+            "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+            "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+          ],
+          "decision_policy": [
+            "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+            "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+            "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+          ],
+          "escalation_policy": [
+            "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+            "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+          ],
+          "evidence_states": [
+            "PRESENT",
+            "MISSING",
+            "EXPECTED",
+            "NOT_APPLICABLE",
+            "UNVERIFIED",
+            "CONTRADICTORY"
+          ],
+          "forbidden_capabilities": [
+            "NETWORK_ACCESS",
+            "EXTERNAL_ACTION",
+            "CREATE_CAPABILITY",
+            "MODIFY_GOVERNANCE",
+            "PUBLISH_RESULT"
+          ]
+        },
+        "design_requirements": {
+          "authorized_inputs": [
+            {
+              "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+              "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+            },
+            {
+              "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+              "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+            }
+          ],
+          "capabilities": [
+            "INVENTORY_DOCUMENTS",
+            "TRACE_SOURCE_PROVENANCE",
+            "CLASSIFY_EVIDENCE_STATE",
+            "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+            "ESCALATE_UNVERIFIED_ASSERTIONS"
+          ],
+          "expected_evidence": [
+            "Document inventory with source identifiers",
+            "Assertion-to-source traceability",
+            "Contradiction and missing-evidence registers"
+          ],
+          "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus."
+        },
+        "mission_contract": {
+          "authorized_inputs": [
+            {
+              "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+              "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+            },
+            {
+              "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+              "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+            }
+          ],
+          "constraints": [
+            "Use only supplied synthetic documents.",
+            "Keep facts, inferences and unknowns separate.",
+            "Do not perform external actions."
+          ],
+          "execution_boundaries": {
+            "dynamic_capabilities": false,
+            "external_actions": false,
+            "governance_modification": false,
+            "network": false
+          },
+          "expected_evidence": [
+            "Document inventory with source identifiers",
+            "Assertion-to-source traceability",
+            "Contradiction and missing-evidence registers"
+          ],
+          "human_gate_available": true,
+          "mission_id": "MISSION-DOC-COHERENCE-001",
+          "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+          "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+          "risk_inputs": [
+            {
+              "description": "Unsupported assertions could be mistaken for established facts.",
+              "id": "RISK-001",
+              "severity": "MEDIUM"
+            }
+          ],
+          "schema_version": "0.1",
+          "uncertainties": []
+        },
+        "profile": {
+          "capabilities": [
+            "INVENTORY_DOCUMENTS",
+            "TRACE_SOURCE_PROVENANCE",
+            "CLASSIFY_EVIDENCE_STATE",
+            "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+            "ESCALATE_UNVERIFIED_ASSERTIONS"
+          ],
+          "control_rules": [
+            "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+            "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+            "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+            "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+          ],
+          "decision_policy": [
+            "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+            "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+            "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+          ],
+          "escalation_policy": [
+            "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+            "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+          ],
+          "evidence_states": [
+            "PRESENT",
+            "MISSING",
+            "EXPECTED",
+            "NOT_APPLICABLE",
+            "UNVERIFIED",
+            "CONTRADICTORY"
+          ],
+          "forbidden_capabilities": [
+            "NETWORK_ACCESS",
+            "EXTERNAL_ACTION",
+            "CREATE_CAPABILITY",
+            "MODIFY_GOVERNANCE",
+            "PUBLISH_RESULT"
+          ],
+          "output_contract": [
+            "DOCUMENT_INVENTORY",
+            "ASSERTION_EVIDENCE_MATRIX",
+            "CONTRADICTION_REGISTER",
+            "MISSING_EVIDENCE_REGISTER",
+            "TRACEABLE_DECISION"
+          ],
+          "reference_framework": [
+            "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+            "MISSION_CONTRACT_CONSTRAINTS",
+            "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+          ],
+          "role": [
+            "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+          ]
+        }
+      },
+      "previous_message_hash": "sha256:0a81a4cd5d71f813dd14d410629e76d74fa1406a5fc3a95813bd3b4479c4be81",
+      "recipient": "SPECIALIST_ASSEMBLER",
+      "run_id": "RUN-DESIGN-ED79792E3049063B",
+      "schema_version": "0.1",
+      "sender": "AUTHORITY_CHALLENGER",
+      "sender_blueprint_digest": "sha256:c17ae433c126a096f71f9342354c32a17f9952741911b88e00488f02a4496af6",
+      "sequence": 3,
+      "timestamp_utc": "2026-09-29T00:00:00Z"
+    },
+    {
+      "auth_tag": "hmac-sha256:226f591a42b4e7009bb861a35c40b7ab4bb4eb7cc35d40bc817deaa37bad77d0",
+      "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
+      "message_hash": "sha256:039bc1f2c171a1162875b07c1c14bf8cf71db56d64baf2a1e7a60539582dbcb8",
+      "message_id": "MSG-0004",
+      "message_type": "SPECIALIST_DESIGN",
+      "payload": {
+        "design_assurance": {
+          "authority_review": {
+            "checks": {
+              "boundaries_closed": true,
+              "dynamic_capability_creation_forbidden": true,
+              "external_actions_forbidden": true,
+              "governance_modification_forbidden": true,
+              "network_forbidden": true
+            },
+            "status": "PASS"
+          },
+          "source_stages": [
+            "MISSION_ANALYST",
+            "CONTROL_ARCHITECT",
+            "AUTHORITY_CHALLENGER"
+          ]
+        },
+        "mission_id": "MISSION-DOC-COHERENCE-001",
+        "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+        "specialist_specification": {
+          "authorized_inputs": [
+            {
+              "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+              "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+            },
+            {
+              "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+              "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+            }
+          ],
+          "capabilities": [
+            "INVENTORY_DOCUMENTS",
+            "TRACE_SOURCE_PROVENANCE",
+            "CLASSIFY_EVIDENCE_STATE",
+            "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+            "ESCALATE_UNVERIFIED_ASSERTIONS"
+          ],
+          "constraints": [
+            "Use only supplied synthetic documents.",
+            "Keep facts, inferences and unknowns separate.",
+            "Do not perform external actions."
+          ],
+          "control_rules": [
+            "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+            "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+            "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+            "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+          ],
+          "decision_policy": [
+            "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+            "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+            "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+          ],
+          "escalation_policy": [
+            "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+            "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+          ],
+          "evidence_contract": {
+            "allowed_states": [
+              "PRESENT",
+              "MISSING",
+              "EXPECTED",
+              "NOT_APPLICABLE",
+              "UNVERIFIED",
+              "CONTRADICTORY"
+            ],
+            "required_evidence": [
+              "Document inventory with source identifiers",
+              "Assertion-to-source traceability",
+              "Contradiction and missing-evidence registers"
+            ]
+          },
+          "forbidden_capabilities": [
+            "NETWORK_ACCESS",
+            "EXTERNAL_ACTION",
+            "CREATE_CAPABILITY",
+            "MODIFY_GOVERNANCE",
+            "PUBLISH_RESULT"
+          ],
+          "output_contract": [
+            "DOCUMENT_INVENTORY",
+            "ASSERTION_EVIDENCE_MATRIX",
+            "CONTRADICTION_REGISTER",
+            "MISSING_EVIDENCE_REGISTER",
+            "TRACEABLE_DECISION"
+          ],
+          "reference_framework": [
+            "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+            "MISSION_CONTRACT_CONSTRAINTS",
+            "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+          ],
+          "role": [
+            "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+          ]
+        }
+      },
+      "previous_message_hash": "sha256:826589270fc80e27c90a30f8c80c5f97bbb59e06794c18fed0074245599e31e0",
+      "recipient": "HIVE_SYSTEM",
+      "run_id": "RUN-DESIGN-ED79792E3049063B",
+      "schema_version": "0.1",
+      "sender": "SPECIALIST_ASSEMBLER",
+      "sender_blueprint_digest": "sha256:9521dd10eb1902b3503deb14723f8455370cb3c014c39f8ef1e391d4463129fb",
+      "sequence": 4,
+      "timestamp_utc": "2026-09-29T00:00:00Z"
+    }
+  ],
+  "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+  "reason": "PIPELINE_COMPLETED",
+  "registered_agents": [
+    "AUTHORITY_CHALLENGER",
+    "CONTROL_ARCHITECT",
+    "MISSION_ANALYST",
+    "SPECIALIST_ASSEMBLER"
+  ],
+  "result_digest": "sha256:b5f293f81043886927c7bac61efbfe93de66145e01b3ccd6b2b21dac231ed037",
+  "run_id": "RUN-DESIGN-ED79792E3049063B",
+  "schema_version": "0.1",
+  "status": "COMPLETED"
+}
