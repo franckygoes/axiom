@@ -6,6 +6,7 @@ from pathlib import Path
 
 from axiom_platform import (
     execute_legacy_chain,
+    run_emblematic_proof_suite,
     run_bounded_specialist_proof,
     run_planned_governed_hive,
     run_specialist_factory,
@@ -37,6 +38,7 @@ def main() -> int:
     bounded_proof = run_bounded_specialist_proof(
         specialist["artifacts"]["frozen_specialist"], specialist_corpus
     )
+    emblematic_proof = run_emblematic_proof_suite()
     legacy_payload = (legacy.get("decision") or {}).get("payload") or {}
     hive = governed_hive.get("hive") or {}
     governance = governed_hive.get("governance") or {}
@@ -67,6 +69,9 @@ def main() -> int:
         ]
         and [value is not None for value in bounded_proof.get("human_review_request_ids", [])]
         == [False, True, False]
+        and emblematic_proof.get("status") == "PASS"
+        and emblematic_proof.get("profile_count") == 4
+        and emblematic_proof.get("scenario_count") == 16
     )
     if args.check:
         print(
@@ -74,7 +79,7 @@ def main() -> int:
             "planner=%s elite=%s prompt=%s planner_agent=%s hive=%s hive_plan_bound=%s "
             "hive_decision=%s governance=%s specialist=%s specialist_validation=%s "
             "specialist_governance=%s specialist_execution=%s audit_chain=%s "
-            "bounded_execution=%s"
+            "bounded_execution=%s emblematic=%s emblematic_profiles=%s emblematic_scenarios=%s"
             % (
                 "PASS" if valid else "FAIL",
                 legacy.get("runtime_status"),
@@ -94,6 +99,9 @@ def main() -> int:
                 specialist.get("artifacts", {}).get("frozen_specialist", {}).get("execution_authorization"),
                 str(specialist.get("audit", {}).get("chain_verified")).lower(),
                 ",".join(bounded_proof.get("decisions", [])),
+                emblematic_proof.get("status"),
+                emblematic_proof.get("profile_count"),
+                emblematic_proof.get("scenario_count"),
             )
         )
     else:
@@ -103,6 +111,7 @@ def main() -> int:
                 "governed_hive": governed_hive,
                 "specialist_factory": specialist,
                 "bounded_execution_proof": bounded_proof,
+                "emblematic_mission_proof": emblematic_proof,
             },
             ensure_ascii=False, indent=2, sort_keys=True,
         ))

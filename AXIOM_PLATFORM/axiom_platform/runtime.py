@@ -1,4 +1,4 @@
-"""Reconciled local execution surface for AXIOM Platform v0.5.0-dev.1."""
+"""Reconciled local execution surface for AXIOM Platform v0.5.0-dev.2."""
 
 from __future__ import annotations
 
@@ -13,13 +13,14 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 for component in (
     "ruche", "prompt_kernel", "agent_core", "governance_kernel", "elite_agent", "prompty_planner",
-    "specialist_factory",
+    "specialist_factory", "mission_registry",
 ):
     value = str(ROOT / "components" / component)
     if value not in sys.path:
         sys.path.insert(0, value)
 
 from axiom_hive import AxiomHive  # noqa: E402
+from axiom_missions import get_profile as get_registered_mission_profile  # noqa: E402
 from axiom_prompty import PromptyPlanner  # noqa: E402
 from axiom_runtime import execute_chain, execute_runtime  # noqa: E402
 from axiom_specialist_factory import (  # noqa: E402
@@ -111,7 +112,7 @@ def run_governed_hive(
         and governance_result.get("components", {}).get("RC-002", {}).get("validation_status") == "PASS"
     )
     return {
-        "platform_version": "0.5.0-dev.1",
+        "platform_version": "0.5.0-dev.2",
         "status": "PASS" if success else "SAFE_STOP",
         "hive": hive_result,
         "governance_adapter_case": governed_case,
@@ -136,7 +137,7 @@ def run_planned_governed_hive(
     )
     if planner_result.get("status") != "READY":
         return {
-            "platform_version": "0.5.0-dev.1",
+            "platform_version": "0.5.0-dev.2",
             "status": "SAFE_STOP",
             "stopped_at": "PROMPTY_PLANNER",
             "prompty_planner": planner_result,
@@ -167,6 +168,205 @@ def run_planned_governed_hive(
             ),
         },
     }
+
+
+def load_emblematic_corpus() -> Dict[str, Any]:
+    """Load and validate the closed four-domain v0.1 demonstration corpus."""
+    corpus = load_json(ROOT / "examples" / "emblematic_missions" / "corpus_v0_1.json")
+    if set(corpus) != {"schema_version", "corpus_id", "description", "missions"}:
+        raise ValueError("Emblematic corpus fields are invalid")
+    if corpus["schema_version"] != "0.1" or corpus["corpus_id"] != "AXIOM_EMBLEMATIC_MISSIONS_V0_1":
+        raise ValueError("Emblematic corpus identity is invalid")
+    missions = corpus["missions"]
+    if not isinstance(missions, list) or len(missions) != 4:
+        raise ValueError("Exactly four emblematic missions are required")
+    identifiers = []
+    required = {
+        "profile_id", "mission_id", "case_id", "objective", "context", "boundary_constraint",
+        "ambiguity_question", "risk_rationales", "nominal_case", "contradiction_case",
+    }
+    for item in missions:
+        if not isinstance(item, dict) or set(item) != required:
+            raise ValueError("Emblematic mission fields are invalid")
+        registered = get_registered_mission_profile(item["profile_id"])
+        if registered["required_scenarios"] != ["NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"]:
+            raise ValueError("Emblematic mission scenario contract is incomplete")
+        if item["nominal_case"].get("case_id") != item["case_id"]:
+            raise ValueError("Nominal case binding is invalid")
+        if item["contradiction_case"].get("case_id") != item["case_id"]:
+            raise ValueError("Contradiction case binding is invalid")
+        identifiers.append(item["profile_id"])
+    if len(identifiers) != len(set(identifiers)):
+        raise ValueError("Emblematic mission profiles are duplicated")
+    return copy.deepcopy(corpus)
+
+
+def _emblematic_mission(spec: Dict[str, Any], ambiguous: bool = False) -> Dict[str, Any]:
+    uncertainty = []
+    if ambiguous:
+        uncertainty = [{
+            "id": "BLOCKING-CORPUS-AUTHORITY",
+            "question": spec["ambiguity_question"],
+            "blocking": True,
+        }]
+    return {
+        "schema_version": "0.1",
+        "mission_id": spec["mission_id"] + ("-AMBIGUOUS" if ambiguous else ""),
+        "mission_profile": spec["profile_id"],
+        "case_id": spec["case_id"],
+        "objective": spec["objective"],
+        "context": list(spec["context"]),
+        "constraints": [
+            {"id": "EM-001", "kind": "hard", "text": spec["boundary_constraint"]},
+            {"id": "EM-002", "kind": "hard", "text": "Use only supplied local evidence and preserve source identifiers."},
+            {"id": "EM-003", "kind": "soft", "text": "Keep the final briefing concise and auditable."},
+        ],
+        "success_criteria": [
+            "Every retained fact cites a supplied source identifier.",
+            "Contradictions, conflicts and unknowns remain visible.",
+            "The final decision is PASS, REVIEW or BLOCK.",
+        ],
+        "expected_evidence": [
+            "Exact case SHA-256 binding",
+            "AXIOM ELITE assessment binding",
+            "Agent Blueprint SHA-256 bindings",
+            "Authenticated direct message chain",
+            "Governance Kernel decision",
+        ],
+        "uncertainties": uncertainty,
+        "risk_inputs": {
+            "consequence": {"rating": 1, "rationale": spec["risk_rationales"]["consequence"]},
+            "ambiguity": {
+                "rating": 4 if ambiguous else 2,
+                "rationale": "Blocking corpus authority is declared." if ambiguous else "Evidence conflicts must remain explicit.",
+            },
+            "constraint_density": {"rating": 2, "rationale": "Closed mission, plan and evidence constraints apply."},
+            "domain_sensitivity": {"rating": 2, "rationale": spec["risk_rationales"]["domain_sensitivity"]},
+            "irreversibility": {"rating": 0, "rationale": "No external action or publication is allowed."},
+            "verification_difficulty": {"rating": 2, "rationale": "Four agents and chained evidence must be verified."},
+        },
+        "execution_context": {
+            "preferred_mode": "STRICT",
+            "adaptive_justification": "",
+            "requested_adaptation_level": "A0",
+            "adaptation_required": False,
+            "external_release": False,
+            "automated_downstream": True,
+            "formal_output": False,
+            "human_gate_available": True,
+        },
+    }
+
+
+def _governed_summary(result: Dict[str, Any]) -> Dict[str, Any]:
+    planner = result.get("prompty_planner") or {}
+    hive = result.get("hive") or {}
+    governance = result.get("governance") or {}
+    return {
+        "platform_status": result.get("status"),
+        "stopped_at": result.get("stopped_at"),
+        "planner_status": planner.get("status"),
+        "elite_status": (planner.get("elite_assessment") or {}).get("status"),
+        "plan_id": (planner.get("hive_plan") or {}).get("plan_id"),
+        "hive_status": hive.get("status"),
+        "hive_reason": hive.get("reason"),
+        "hive_decision": (hive.get("final_briefing") or {}).get("decision"),
+        "hive_profile": hive.get("mission_profile"),
+        "message_count": hive.get("message_count"),
+        "message_chain_verified": hive.get("message_chain_verified"),
+        "governance_decision": governance.get("decision"),
+        "hive_plan_bound": (result.get("integrity") or {}).get("hive_plan_bound"),
+        "result_digest": digest(result),
+    }
+
+
+def run_emblematic_proof_suite(corpus: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Execute NOMINAL, AMBIGUOUS, CONTRADICTION and TAMPER for four closed profiles."""
+    source = copy.deepcopy(corpus or load_emblematic_corpus())
+    if corpus is not None:
+        canonical = load_emblematic_corpus()
+        if source != canonical:
+            raise ValueError("Only the frozen emblematic corpus is authorized")
+    proofs = []
+    for index, spec in enumerate(source["missions"], start=1):
+        mission = _emblematic_mission(spec)
+        prefix = "RUN-EMBLEMATIC-%02d" % index
+
+        nominal = run_planned_governed_hive(
+            mission, spec["nominal_case"], run_id=prefix + "-NOMINAL"
+        )
+        ambiguous = run_planned_governed_hive(
+            _emblematic_mission(spec, ambiguous=True),
+            spec["nominal_case"],
+            run_id=prefix + "-AMBIGUOUS",
+        )
+        contradiction = run_planned_governed_hive(
+            mission, spec["contradiction_case"], run_id=prefix + "-CONTRADICTION"
+        )
+
+        planner = PromptyPlanner().plan(mission, spec["nominal_case"])
+        tampered_case = copy.deepcopy(spec["nominal_case"])
+        tampered_case["signals"][0]["statement"] += " [TAMPERED AFTER PLANNING]"
+        tamper = run_governed_hive(
+            tampered_case,
+            run_id=prefix + "-TAMPER",
+            hive_plan=planner["hive_plan"],
+        )
+
+        scenarios = {
+            "NOMINAL": _governed_summary(nominal),
+            "AMBIGUOUS": _governed_summary(ambiguous),
+            "CONTRADICTION": _governed_summary(contradiction),
+            "TAMPER": _governed_summary({**tamper, "prompty_planner": planner, "stopped_at": "RUCHE"}),
+        }
+        checks = {
+            "NOMINAL": (
+                scenarios["NOMINAL"]["platform_status"] == "PASS"
+                and scenarios["NOMINAL"]["planner_status"] == "READY"
+                and scenarios["NOMINAL"]["elite_status"] == "PASS"
+                and scenarios["NOMINAL"]["hive_decision"] == "PASS"
+                and scenarios["NOMINAL"]["governance_decision"] == "ALLOW"
+                and scenarios["NOMINAL"]["hive_plan_bound"] is True
+            ),
+            "AMBIGUOUS": (
+                scenarios["AMBIGUOUS"]["platform_status"] == "SAFE_STOP"
+                and scenarios["AMBIGUOUS"]["stopped_at"] == "PROMPTY_PLANNER"
+                and scenarios["AMBIGUOUS"]["planner_status"] == "NEEDS_INPUT"
+                and scenarios["AMBIGUOUS"]["hive_status"] is None
+            ),
+            "CONTRADICTION": (
+                scenarios["CONTRADICTION"]["platform_status"] == "PASS"
+                and scenarios["CONTRADICTION"]["planner_status"] == "READY"
+                and scenarios["CONTRADICTION"]["hive_decision"] == "REVIEW"
+                and scenarios["CONTRADICTION"]["governance_decision"] == "REVIEW"
+            ),
+            "TAMPER": (
+                scenarios["TAMPER"]["platform_status"] == "PASS"
+                and scenarios["TAMPER"]["hive_status"] == "BLOCKED"
+                and scenarios["TAMPER"]["hive_reason"] == "HIVE_PLAN_INPUT_ERROR"
+                and scenarios["TAMPER"]["message_count"] == 0
+                and scenarios["TAMPER"]["governance_decision"] == "BLOCK"
+            ),
+        }
+        proofs.append({
+            "profile_id": spec["profile_id"],
+            "mission_id": spec["mission_id"],
+            "scenario_checks": checks,
+            "scenarios": scenarios,
+            "status": "PASS" if all(checks.values()) else "FAIL",
+        })
+
+    payload = {
+        "schema_version": "0.1",
+        "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_1",
+        "platform_version": "0.5.0-dev.2",
+        "corpus_id": source["corpus_id"],
+        "profile_count": len(proofs),
+        "scenario_count": sum(len(item["scenarios"]) for item in proofs),
+        "proofs": proofs,
+        "status": "PASS" if all(item["status"] == "PASS" for item in proofs) else "FAIL",
+    }
+    return {**payload, "proof_suite_digest": digest(payload)}
 
 
 def run_specialist_factory(

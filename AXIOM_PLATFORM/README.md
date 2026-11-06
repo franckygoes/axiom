@@ -1,4 +1,4 @@
-# AXIOM Platform v0.5.0-dev.1
+# AXIOM Platform v0.5.0-dev.2
 
 Statut : **incrément de développement privé vérifiable**
 
@@ -11,7 +11,7 @@ Réseau, achat, API et action externe : **aucun**
 
 ## Objet
 
-Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. La branche v0.3.0 préserve le socle v0.2.0 et ajoute un premier **Specialist Factory v0.1** borné.
+Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. L’incrément v0.5 préserve les releases privées précédentes et ajoute quatre missions emblématiques exécutables sur des corpus locaux fermés.
 
 Le nouvel incrément exécute :
 
@@ -67,7 +67,7 @@ python3 demo.py --check
 Résultat attendu :
 
 ```text
-AXIOM_PLATFORM_DEMO=PASS legacy=SUCCESS legacy_content=ACCEPT legacy_governance=REVIEW planner=READY elite=PASS prompt=PASS planner_agent=COMPLETED hive=COMPLETED hive_plan_bound=true hive_decision=REVIEW governance=REVIEW specialist=FROZEN specialist_validation=PASS specialist_governance=PASS specialist_execution=PER_REQUEST_GOVERNANCE_REQUIRED audit_chain=true bounded_execution=PASS,REVIEW,BLOCK
+AXIOM_PLATFORM_DEMO=PASS ... bounded_execution=PASS,REVIEW,BLOCK emblematic=PASS emblematic_profiles=4 emblematic_scenarios=16
 ```
 
 ## Vérification complète
@@ -84,6 +84,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `components/prompty_planner/` : mission vers Hive Plan.
 - `components/elite_agent/` : évaluation sémantique avant planification.
 - `components/mission_registry/` : profils de missions emblématiques fermés.
+- `examples/emblematic_missions/` : quatre corpus concrets et seize preuves `NOMINAL / AMBIGUOUS / CONTRADICTION / TAMPER`.
 - `components/specialist_factory/` : mission vers spécialiste gouverné figé, puis exécution locale bornée par requête.
 - `components/ruche/` : exécution directe par agents gouvernés.
 - `components/prompt_kernel/` : compilation déterministe du Prompt Contract et risque déclaré.
@@ -96,7 +97,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 
 ## Limites assumées
 
-- Prompty Planificateur conserve un seul profil de mission approuvé : briefing de crise fictive.
+- Prompty Planificateur accepte uniquement le profil historique et les quatre profils fermés du Mission Registry.
 - Specialist Factory possède un seul profil de conception : audit de cohérence documentaire synthétique.
 - La planification est contractuelle et déterministe, pas générale ni libre.
 - AXIOM ELITE v0.1 reste déterministe et borné ; il ne constitue pas encore une expertise générale.

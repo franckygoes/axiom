@@ -85,6 +85,28 @@ class ReadyPlanTests(unittest.TestCase):
         second = PromptyPlanner().plan(mission(), changed)["hive_plan"]["plan_id"]
         self.assertNotEqual(first, second)
 
+    def test_four_registered_emblematic_profiles_are_ready(self):
+        identifiers = (
+            "CYBER_CRISIS_SYNTHETIC_V0_1",
+            "OSINT_CORPUS_AUDIT_V0_1",
+            "HISTORICAL_MARKET_ANALYSIS_V0_1",
+            "SYNTHETIC_FRAUD_TRIAGE_V0_1",
+        )
+        for identifier in identifiers:
+            data = mission()
+            data["mission_profile"] = identifier
+            result = PromptyPlanner().plan(data, case_file())
+            self.assertEqual(result["status"], "READY", identifier)
+            self.assertEqual(result["hive_plan"]["mission_profile"], identifier)
+
+    def test_registered_profile_safety_boundary_reaches_prompt_packet(self):
+        data = mission()
+        data["mission_profile"] = "HISTORICAL_MARKET_ANALYSIS_V0_1"
+        packet = PromptyPlanner().plan(data, case_file())["prompt_packet"]
+        constraints = packet["execution_spec"]["constraint_matrix"]["hard_constraints"]
+        self.assertTrue(any(item["id"] == "AXIOM-MISSION-BOUNDARY" for item in constraints))
+        self.assertIn("PLACE_ORDER", packet["execution_spec"]["forbidden_moves_register"])
+
 
 class NeedsInputTests(unittest.TestCase):
     def test_blocking_uncertainty_yields_no_provisional_plan(self):

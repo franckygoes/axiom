@@ -2,7 +2,14 @@
   "policy_id": "AXIOM_RUCHE_POLICY",
   "policy_version": "0.1.0-policy.1",
   "hive_id": "AXIOM-RUCHE-LOCAL-001",
-  "mission_profile": "FICTIONAL_CRISIS_BRIEFING_V0_1",
+  "default_mission_profile": "FICTIONAL_CRISIS_BRIEFING_V0_1",
+  "mission_profiles": [
+    "FICTIONAL_CRISIS_BRIEFING_V0_1",
+    "CYBER_CRISIS_SYNTHETIC_V0_1",
+    "OSINT_CORPUS_AUDIT_V0_1",
+    "HISTORICAL_MARKET_ANALYSIS_V0_1",
+    "SYNTHETIC_FRAUD_TRIAGE_V0_1"
+  ],
   "input_contract": "AXIOM_RUCHE_CASE_V0_1",
   "input_message_type": "CASE_FILE",
   "pipeline": ["SENTINEL", "ANALYST", "CONTRADICTOR", "BRIEFING"],

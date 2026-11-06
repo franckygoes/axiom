@@ -81,8 +81,8 @@ def main():
     print(
         "AXIOM_PLATFORM_CHECK=PASS manifest_files=%d governance_tests=41 "
         "prompt_tests=50 agent_tests=53 elite_tests=16 mission_registry_tests=12 "
-        "prompty_tests=31 hive_tests=28 stack_tests=16 platform_tests=49 "
-        "release_tests=8 tests_total=304"
+        "prompty_tests=33 hive_tests=28 stack_tests=16 platform_tests=57 "
+        "release_tests=8 tests_total=314"
         % count
     )
 
