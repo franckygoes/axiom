@@ -11,6 +11,7 @@ from .contracts import normalize_case, normalize_mission
 from .errors import PromptyError
 
 from axiom_agent_core import ActionDefinition, ActionRegistry, AgentCore, VerificationResult
+from axiom_elite import EliteError, assess_mission
 from axiom_hive import build_registry as build_hive_registry
 from axiom_prompt_kernel import ContractError, compile_prompt_contract
 
@@ -74,11 +75,12 @@ def _prompt_input(mission: Dict[str, Any], profile: Dict[str, Any], policy: Dict
 
 
 def _compose_hive_plan(arguments: Dict[str, Any]) -> Dict[str, Any]:
-    required = {"mission", "case_file", "prompt_binding", "profile"}
+    required = {"mission", "case_file", "elite_assessment", "prompt_binding", "profile"}
     if not isinstance(arguments, dict) or set(arguments) != required:
         raise PromptyError("ACTION_INPUT_ERROR", "BUILD_HIVE_PLAN arguments are invalid")
     mission = arguments["mission"]
     case_file = arguments["case_file"]
+    elite_assessment = arguments["elite_assessment"]
     prompt_binding = arguments["prompt_binding"]
     profile = arguments["profile"]
     registry = build_hive_registry()
@@ -101,6 +103,11 @@ def _compose_hive_plan(arguments: Dict[str, Any]) -> Dict[str, Any]:
             "contract": profile["input_contract"],
             "case_id": case_file["case_id"],
             "case_digest": digest(case_file),
+        },
+        "elite_binding": {
+            "assessment_id": elite_assessment["assessment_id"],
+            "assessment_digest": digest(elite_assessment),
+            "status": elite_assessment["status"],
         },
         "prompt_binding": copy.deepcopy(prompt_binding),
         "topology": {
@@ -164,17 +171,19 @@ class PromptyPlanner:
             mission = normalize_mission(mission_document)
             profile = _policy_profile(self.policy, mission["mission_profile"])
             case_file = normalize_case(case_document, mission["case_id"])
-            blocking = [item for item in mission["uncertainties"] if item["blocking"]]
-            if blocking:
-                limit = self.policy.get("maximum_blocking_questions")
-                if not isinstance(limit, int) or not 1 <= limit <= 2:
-                    raise PromptyError("PLANNER_POLICY_ERROR", "Question limit must be one or two")
+            elite_assessment = assess_mission(mission, case_file)
+            if elite_assessment["status"] != "PASS":
                 return {
                     "schema_version": "0.1",
                     "planner_version": "0.1.0",
                     "mission_id": mission["mission_id"],
-                    "status": "NEEDS_INPUT",
-                    "questions": [item["question"] for item in blocking[:limit]],
+                    "status": {
+                        "NEEDS_INPUT": "NEEDS_INPUT",
+                        "REVIEW": "REVIEW",
+                        "BLOCK": "BLOCKED",
+                    }[elite_assessment["status"]],
+                    "questions": list(elite_assessment["questions"]),
+                    "elite_assessment": elite_assessment,
                     "prompt_packet": None,
                     "agent_core": None,
                     "hive_plan": None,
@@ -188,6 +197,7 @@ class PromptyPlanner:
                     "mission_id": mission["mission_id"],
                     "status": "REVIEW" if prompt_packet["status"] == "ESCALATE" else "BLOCKED",
                     "questions": [],
+                    "elite_assessment": elite_assessment,
                     "prompt_packet": prompt_packet,
                     "agent_core": None,
                     "hive_plan": None,
@@ -201,6 +211,7 @@ class PromptyPlanner:
             arguments = {
                 "mission": mission,
                 "case_file": case_file,
+                "elite_assessment": elite_assessment,
                 "prompt_binding": prompt_binding,
                 "profile": profile,
             }
@@ -230,6 +241,7 @@ class PromptyPlanner:
                 "mission_id": mission["mission_id"],
                 "status": "READY" if ready else "SAFE_STOP",
                 "questions": [],
+                "elite_assessment": elite_assessment,
                 "prompt_packet": prompt_packet,
                 "agent_core": agent_result,
                 "hive_plan": copy.deepcopy(agent_result["verified_steps"][0]["output"]) if ready else None,
@@ -242,18 +254,20 @@ class PromptyPlanner:
                 "mission_id": mission_document.get("mission_id") if isinstance(mission_document, dict) else None,
                 "status": "CONTRACT_ERROR",
                 "questions": [],
+                "elite_assessment": None,
                 "prompt_packet": None,
                 "agent_core": None,
                 "hive_plan": None,
                 "error": error.to_dict(),
             }
-        except ContractError as error:
+        except (ContractError, EliteError) as error:
             return {
                 "schema_version": "0.1",
                 "planner_version": "0.1.0",
                 "mission_id": mission_document.get("mission_id") if isinstance(mission_document, dict) else None,
                 "status": "CONTRACT_ERROR",
                 "questions": [],
+                "elite_assessment": None,
                 "prompt_packet": None,
                 "agent_core": None,
                 "hive_plan": None,

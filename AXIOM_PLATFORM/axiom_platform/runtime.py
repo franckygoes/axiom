@@ -1,4 +1,4 @@
-"""Reconciled local execution surface for AXIOM Platform v0.2.0."""
+"""Reconciled local execution surface for AXIOM Platform v0.4.0."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from typing import Any, Dict, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 for component in (
-    "ruche", "prompt_kernel", "agent_core", "governance_kernel", "prompty_planner",
+    "ruche", "prompt_kernel", "agent_core", "governance_kernel", "elite_agent", "prompty_planner",
     "specialist_factory",
 ):
     value = str(ROOT / "components" / component)
@@ -111,7 +111,7 @@ def run_governed_hive(
         and governance_result.get("components", {}).get("RC-002", {}).get("validation_status") == "PASS"
     )
     return {
-        "platform_version": "0.2.0",
+        "platform_version": "0.4.0",
         "status": "PASS" if success else "SAFE_STOP",
         "hive": hive_result,
         "governance_adapter_case": governed_case,
@@ -136,7 +136,7 @@ def run_planned_governed_hive(
     )
     if planner_result.get("status") != "READY":
         return {
-            "platform_version": "0.2.0",
+            "platform_version": "0.4.0",
             "status": "SAFE_STOP",
             "stopped_at": "PROMPTY_PLANNER",
             "prompty_planner": planner_result,

@@ -23,7 +23,7 @@ def validate_hive_plan(
     plan = _object(document, "hive_plan")
     fields = {
         "schema_version", "plan_id", "mission_id", "mission_profile", "input_binding",
-        "prompt_binding", "topology", "agents", "stop_conditions", "authorization",
+        "elite_binding", "prompt_binding", "topology", "agents", "stop_conditions", "authorization",
     }
     if set(plan) != fields or plan.get("schema_version") != "0.1":
         raise HiveError("HIVE_PLAN_CONTRACT_ERROR", "Hive Plan fields or schema are invalid")
@@ -42,6 +42,15 @@ def validate_hive_plan(
         raise HiveError("HIVE_PLAN_INPUT_ERROR", "Input contract is not supported", "input_binding.contract")
     if binding["case_id"] != case_file.get("case_id") or binding["case_digest"] != digest(case_file):
         raise HiveError("HIVE_PLAN_INPUT_ERROR", "Hive Plan is not bound to the exact case", "input_binding")
+
+    elite = _object(plan.get("elite_binding"), "elite_binding")
+    if set(elite) != {"assessment_id", "assessment_digest", "status"}:
+        raise HiveError("HIVE_PLAN_ELITE_ERROR", "ELITE assessment binding is invalid", "elite_binding")
+    if elite["status"] != "PASS":
+        raise HiveError("HIVE_PLAN_ELITE_ERROR", "ELITE did not authorize planning", "elite_binding.status")
+    for field in ("assessment_id", "assessment_digest"):
+        if not isinstance(elite[field], str) or re.fullmatch(r"sha256:[0-9a-f]{64}", elite[field]) is None:
+            raise HiveError("HIVE_PLAN_ELITE_ERROR", "ELITE digest is invalid", "elite_binding.%s" % field)
 
     prompt = _object(plan.get("prompt_binding"), "prompt_binding")
     if set(prompt) != {"request_id", "compilation_id", "prompt_packet_digest"}:

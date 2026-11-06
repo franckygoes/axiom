@@ -47,6 +47,7 @@ def main() -> int:
         and legacy_payload.get("governance_decision") == "REVIEW"
         and governed_hive.get("status") == "PASS"
         and planner.get("status") == "READY"
+        and (planner.get("elite_assessment") or {}).get("status") == "PASS"
         and (planner.get("prompt_packet") or {}).get("status") == "PASS"
         and (planner.get("agent_core") or {}).get("status") == "COMPLETED"
         and governed_hive.get("integrity", {}).get("hive_plan_bound") is True
@@ -70,7 +71,7 @@ def main() -> int:
     if args.check:
         print(
             "AXIOM_PLATFORM_DEMO=%s legacy=%s legacy_content=%s legacy_governance=%s "
-            "planner=%s prompt=%s planner_agent=%s hive=%s hive_plan_bound=%s "
+            "planner=%s elite=%s prompt=%s planner_agent=%s hive=%s hive_plan_bound=%s "
             "hive_decision=%s governance=%s specialist=%s specialist_validation=%s "
             "specialist_governance=%s specialist_execution=%s audit_chain=%s "
             "bounded_execution=%s"
@@ -80,6 +81,7 @@ def main() -> int:
                 legacy_payload.get("content_decision"),
                 legacy_payload.get("governance_decision"),
                 planner.get("status"),
+                (planner.get("elite_assessment") or {}).get("status"),
                 (planner.get("prompt_packet") or {}).get("status"),
                 (planner.get("agent_core") or {}).get("status"),
                 hive.get("status"),

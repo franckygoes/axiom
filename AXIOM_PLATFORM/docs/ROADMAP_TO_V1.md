@@ -32,6 +32,8 @@ Critères de gel :
 
 Construire un agent sémantique gouverné distinct du simple calcul de risque déclaré.
 
+État : **gelé en release privée `v0.4.0`** après recette locale, clean-room et CI GitHub vertes.
+
 Livrable : `ELITE Assessment Contract` exposant omissions, contradictions, hypothèses, risques non déclarés, questions bloquantes, confiance et preuves.
 
 Porte de sortie : aucun Hive Plan n’est produit lorsque l’évaluation vaut `NEEDS_INPUT`, `REVIEW` non autorisé ou `BLOCK`.

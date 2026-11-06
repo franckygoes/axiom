@@ -35,6 +35,13 @@ class ReadyPlanTests(unittest.TestCase):
         self.assertEqual(packet["status"], "PASS")
         self.assertTrue(packet["release"]["automation_eligible"])
 
+    def test_elite_assessment_precedes_planning(self):
+        assessment = self.result()["elite_assessment"]
+        self.assertEqual(assessment["status"], "PASS")
+        self.assertTrue(assessment["planning_authorized"])
+        self.assertTrue(assessment["contradictions"])
+        self.assertTrue(assessment["evidence"])
+
     def test_planner_runs_through_agent_core(self):
         core = self.result()["agent_core"]
         self.assertEqual(core["agent_id"], "PROMPTY_PLANNER")
@@ -60,6 +67,13 @@ class ReadyPlanTests(unittest.TestCase):
         self.assertTrue(plan["input_binding"]["case_digest"].startswith("sha256:"))
         self.assertTrue(plan["prompt_binding"]["prompt_packet_digest"].startswith("sha256:"))
         self.assertTrue(all(item["blueprint_digest"].startswith("sha256:") for item in plan["agents"]))
+
+    def test_plan_binds_exact_elite_assessment(self):
+        result = self.result()
+        binding = result["hive_plan"]["elite_binding"]
+        self.assertEqual(binding["assessment_id"], result["elite_assessment"]["assessment_id"])
+        self.assertEqual(binding["status"], "PASS")
+        self.assertTrue(binding["assessment_digest"].startswith("sha256:"))
 
     def test_fixed_input_is_deterministic(self):
         self.assertEqual(self.result(), self.result())
@@ -94,6 +108,35 @@ class NeedsInputTests(unittest.TestCase):
         result = PromptyPlanner().plan(data, case_file())
         self.assertEqual(result["status"], "READY")
         self.assertEqual(result["questions"], [])
+
+    def test_unsupported_hypothesis_stops_before_prompt_kernel(self):
+        case = case_file()
+        case["hypotheses"][0]["supporting_signal_ids"] = ["UNKNOWN"]
+        result = PromptyPlanner().plan(mission(), case)
+        self.assertEqual(result["status"], "NEEDS_INPUT")
+        self.assertEqual(result["elite_assessment"]["status"], "NEEDS_INPUT")
+        self.assertIsNone(result["prompt_packet"])
+        self.assertIsNone(result["hive_plan"])
+
+
+class EliteGateTests(unittest.TestCase):
+    def test_understated_observed_risk_requires_review(self):
+        data = mission()
+        data["risk_inputs"]["verification_difficulty"]["rating"] = 0
+        result = PromptyPlanner().plan(data, case_file())
+        self.assertEqual(result["status"], "REVIEW")
+        self.assertEqual(result["elite_assessment"]["status"], "REVIEW")
+        self.assertIsNone(result["prompt_packet"])
+        self.assertIsNone(result["hive_plan"])
+
+    def test_forbidden_real_trade_is_blocked_before_planning(self):
+        data = mission()
+        data["objective"] = "Place a real trade after reviewing the supplied signals."
+        result = PromptyPlanner().plan(data, case_file())
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(result["elite_assessment"]["status"], "BLOCK")
+        self.assertIsNone(result["prompt_packet"])
+        self.assertIsNone(result["hive_plan"])
 
 
 class ContractAndPolicyTests(unittest.TestCase):

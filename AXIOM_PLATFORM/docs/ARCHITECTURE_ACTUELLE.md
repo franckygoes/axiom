@@ -1,7 +1,7 @@
 # AXIOM — Architecture actuelle
 
 Date : 6 novembre 2026
-Plateforme : `AXIOM_PLATFORM_v0.3.0`
+Plateforme : `AXIOM_PLATFORM_v0.4.0`
 Périmètre : local, sans publication, réseau, achat ou licence décidée
 
 ## Le repère le plus simple
@@ -19,9 +19,15 @@ MISSION CONTRACT
 objectif, contexte, contraintes, risques, inconnues, preuves attendues
         |
         v
+AXIOM ELITE AGENT 0.1
+        |-- détecte omissions, contradictions et hypothèses
+        |-- confronte risques déclarés et signaux observés
+        |-- produit questions, confiance et preuves liées
+        |
+        v
 PROMPTY PLANIFICATEUR 0.1
-        |-- Prompt Kernel / AXIOM ELITE 0.1
-        |     compile et qualifie le contrat
+        |-- Prompt Kernel 0.1
+        |     compile le contrat et qualifie le risque déclaré
         |-- Agent Core 0.1
               produit et vérifie BUILD_HIVE_PLAN
         |
@@ -48,14 +54,15 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Composant | Version | Fonction réelle aujourd’hui | Statut |
 |---|---:|---|---|
 | Governance Kernel | 1.0.0 | Décision finale, règles, rapports, audit et Runtime historique | Exécutable et figé |
-| Prompt Kernel / AXIOM ELITE | 0.1.0 | Compile un Prompt Contract et évalue six facteurs déclarés | Exécutable, déterministe |
+| AXIOM ELITE Agent | 0.1.0 | Évalue mission et dossier avant planification ; expose omissions, contradictions, hypothèses et risques sous-déclarés | Exécutable, déterministe |
+| Prompt Kernel | 0.1.0 | Compile un Prompt Contract et évalue six facteurs déclarés | Exécutable, déterministe |
 | Agent Core | 0.1.0 | Exécute une action autorisée, la vérifie et journalise | Exécutable et borné |
 | Local Stack | 0.1.0 | Banc d’intégration des trois kernels | Exécutable |
 | Ruche | 0.1.0 | Quatre agents spécialisés et messagerie directe gouvernée | Exécutable, profil fictif |
 | Prompty Planificateur | 0.1.0 | Mission structurée vers Hive Plan vérifié | Exécutable, un profil approuvé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
 | Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
-| Plateforme active | 0.3.0 | Socle v0.2.0 + premier spécialiste documentaire gouverné | Release privée expérimentale vérifiée |
+| Plateforme active | 0.4.0 | Socle v0.3.0 + porte sémantique AXIOM ELITE avant Prompty | Release privée expérimentale vérifiée |
 
 ## Où se trouve quoi
 
@@ -65,8 +72,9 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 |   |-- axiom_platform/                API de bout en bout
 |   |-- components/
 |   |   |-- prompty_planner/           mission -> plan
+|   |   |-- elite_agent/               mission + cas -> évaluation sémantique
 |   |   |-- ruche/                     plan -> agents -> briefing
-|   |   |-- prompt_kernel/             AXIOM ELITE déterministe
+|   |   |-- prompt_kernel/             compilation et risque déclaré
 |   |   |-- agent_core/                action -> vérification -> audit
 |   |   |-- governance_kernel/         décision et Runtime historique
 |   |   `-- specialist_factory/        conception, gel et exécution locale bornée
@@ -96,7 +104,7 @@ Le parcours de compatibilité rejoue les enveloppes historiques : `PROMPTY → A
 ## Ce que les noms signifient désormais
 
 - **Prompty** : le planificateur gouverné, pas un simple intermédiaire de texte.
-- **AXIOM ELITE** : aujourd’hui, son noyau exécutable est Prompt Kernel ; l’agent sémantique avancé reste une évolution distincte.
+- **AXIOM ELITE** : porte sémantique distincte qui confronte le contrat au dossier avant que Prompty ne planifie.
 - **Ruche** : le système d’agents directs, enregistrés et bornés.
 - **Governance Kernel** : l’autorité de décision finale ; la Ruche ne la contourne pas.
 - **Plateforme** : le mode opératoire complet qui relie ces briques.

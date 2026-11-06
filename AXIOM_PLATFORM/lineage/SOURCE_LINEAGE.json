@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "generated_date": "2026-08-21",
-  "platform": "AXIOM_PLATFORM_v0.3.0",
+  "platform": "AXIOM_PLATFORM_v0.4.0",
   "sources": [
     {
       "id": "HISTORICAL_RUNTIME_DOCUMENTS",
@@ -49,6 +49,11 @@
       "id": "PROMPTY_PLANNER",
       "version": "0.1.0",
       "relationship": "MISSION_TO_VERIFIED_HIVE_PLAN"
+    },
+    {
+      "id": "AXIOM_ELITE_AGENT",
+      "version": "0.1.0",
+      "relationship": "MISSION_AND_CASE_TO_SEMANTIC_ASSESSMENT_GATE"
     },
     {
       "id": "SPECIALIST_FACTORY",

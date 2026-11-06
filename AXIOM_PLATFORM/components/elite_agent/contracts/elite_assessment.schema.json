@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.axiom/contracts/elite-assessment-0.1.schema.json",
+  "title": "AXIOM ELITE Assessment Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assessment_id", "schema_version", "elite_version", "mission_id",
+    "mission_digest", "case_digest", "status", "omissions", "contradictions",
+    "assumptions", "undeclared_risks", "questions", "confidence_milli",
+    "evidence", "planning_authorized", "review_planning_allowed"
+  ],
+  "properties": {
+    "assessment_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "schema_version": {"const": "0.1"},
+    "elite_version": {"const": "0.1.0"},
+    "mission_id": {"type": "string", "minLength": 1},
+    "mission_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "case_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "status": {"enum": ["PASS", "REVIEW", "NEEDS_INPUT", "BLOCK"]},
+    "omissions": {"type": "array"},
+    "contradictions": {"type": "array"},
+    "assumptions": {"type": "array"},
+    "undeclared_risks": {"type": "array"},
+    "questions": {"type": "array", "maxItems": 2, "items": {"type": "string", "minLength": 1}},
+    "confidence_milli": {"type": "integer", "minimum": 0, "maximum": 1000},
+    "evidence": {"type": "array", "minItems": 1},
+    "planning_authorized": {"type": "boolean"},
+    "review_planning_allowed": {"const": false}
+  }
+}
