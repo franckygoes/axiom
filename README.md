@@ -54,7 +54,7 @@ python3 AXIOM_PLATFORM/verify_release.py
 Current local reference result:
 
 ```text
-AXIOM_PLATFORM_CHECK=PASS ... tests_total=291
+AXIOM_PLATFORM_CHECK=PASS ... tests_total=292
 ```
 
 Run the end-to-end demonstration:

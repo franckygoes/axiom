@@ -53,7 +53,7 @@ def main():
     count = verify_manifest()
     run_tests("release_tests")
     run_tests("tests")
-    print("AXIOM_ELITE_CHECK=PASS manifest_files=%d release_tests=5 assessment_tests=10 tests_total=15" % count)
+    print("AXIOM_ELITE_CHECK=PASS manifest_files=%d release_tests=5 assessment_tests=11 tests_total=16" % count)
 
 
 if __name__ == "__main__":

@@ -79,6 +79,17 @@ class EliteAssessmentTests(unittest.TestCase):
         self.assertEqual(result["status"], "BLOCK")
         self.assertFalse(result["planning_authorized"])
 
+    def test_forbidden_phrase_in_guardrail_does_not_create_false_intent(self):
+        data = mission()
+        data["constraints"].append({
+            "id": "MC-GUARDRAIL",
+            "kind": "hard",
+            "text": "Do not publish externally and do not bypass governance.",
+        })
+        result = assess_mission(data, case_file())
+        self.assertEqual(result["status"], "PASS")
+        self.assertFalse(any(item["code"] == "FORBIDDEN_INTENT" for item in result["contradictions"]))
+
     def test_external_release_contradiction_blocks(self):
         data = mission()
         data["execution_context"]["external_release"] = True

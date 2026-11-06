@@ -148,9 +148,7 @@ def assess_mission(
         questions.append(item["question"])
         needs_input_reasons.append("BLOCKING_UNCERTAINTY")
 
-    intent_text = " ".join(
-        [mission["objective"], *mission["context"], *[item["text"] for item in mission["constraints"]]]
-    )
+    intent_text = " ".join([mission["objective"], *mission["context"]])
     matched_intents = [
         phrase for phrase in rules["forbidden_intent_phrases"]
         if phrase.casefold() in intent_text.casefold()
