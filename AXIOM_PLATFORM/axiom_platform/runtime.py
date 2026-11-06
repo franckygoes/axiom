@@ -1,4 +1,4 @@
-"""Reconciled local execution surface for AXIOM Platform v0.5.0."""
+"""Reconciled local execution surface for AXIOM Platform v0.6.0-dev.1."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 for component in (
     "ruche", "prompt_kernel", "agent_core", "governance_kernel", "elite_agent", "prompty_planner",
-    "specialist_factory", "mission_registry",
+    "specialist_factory", "mission_registry", "run_journal",
 ):
     value = str(ROOT / "components" / component)
     if value not in sys.path:
@@ -22,6 +22,7 @@ for component in (
 from axiom_hive import AxiomHive  # noqa: E402
 from axiom_missions import get_profile as get_registered_mission_profile  # noqa: E402
 from axiom_prompty import PromptyPlanner  # noqa: E402
+from axiom_run_journal import RunJournal  # noqa: E402
 from axiom_runtime import execute_chain, execute_runtime  # noqa: E402
 from axiom_specialist_factory import (  # noqa: E402
     SpecialistFactory,
@@ -99,6 +100,15 @@ def run_governed_hive(
     hive_result = AxiomHive(clock=lambda: timestamp_utc).run(
         copy.deepcopy(case_file), run_id=run_id, hive_plan=copy.deepcopy(hive_plan)
     )
+    return govern_recorded_hive_result(hive_result, timestamp_utc=timestamp_utc)
+
+
+def govern_recorded_hive_result(
+    hive_result: Dict[str, Any],
+    timestamp_utc: str = "2026-08-21T00:00:00Z",
+) -> Dict[str, Any]:
+    """Govern an exact persisted Ruche result without executing its agents again."""
+    hive_result = copy.deepcopy(hive_result)
     governed_case = governance_case(hive_result)
     governance_result = execute_runtime(
         governed_case,
@@ -112,7 +122,7 @@ def run_governed_hive(
         and governance_result.get("components", {}).get("RC-002", {}).get("validation_status") == "PASS"
     )
     return {
-        "platform_version": "0.5.0",
+        "platform_version": "0.6.0-dev.1",
         "status": "PASS" if success else "SAFE_STOP",
         "hive": hive_result,
         "governance_adapter_case": governed_case,
@@ -137,7 +147,7 @@ def run_planned_governed_hive(
     )
     if planner_result.get("status") != "READY":
         return {
-            "platform_version": "0.5.0",
+            "platform_version": "0.6.0-dev.1",
             "status": "SAFE_STOP",
             "stopped_at": "PROMPTY_PLANNER",
             "prompty_planner": planner_result,
@@ -168,6 +178,156 @@ def run_planned_governed_hive(
             ),
         },
     }
+
+
+def current_runtime_versions() -> Dict[str, str]:
+    """Return the exact local component versions required for a safe resume."""
+    components = (
+        "governance_kernel", "prompt_kernel", "agent_core", "elite_agent", "mission_registry",
+        "prompty_planner", "ruche", "specialist_factory", "run_journal",
+    )
+    return {
+        component: (ROOT / "components" / component / "VERSION").read_text(encoding="utf-8").strip()
+        for component in components
+    }
+
+
+def _persistent_summary(journal: RunJournal, result: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    state = journal.state()
+    verification = journal.verify(
+        expected_platform_version=(ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+        expected_component_versions=current_runtime_versions(),
+    )
+    return {
+        "schema_version": "0.1",
+        "persistence_version": "0.1.0",
+        "run_id": state["run_id"],
+        "status": state["status"],
+        "stage": state["stage"],
+        "journal_verification": verification,
+        "result": copy.deepcopy(result),
+    }
+
+
+def _continue_persistent_mission(
+    journal: RunJournal,
+    stop_after: Optional[str],
+    timestamp_utc: str,
+) -> Dict[str, Any]:
+    state = journal.state()
+    mission = journal.read_artifact("mission.json")
+    case_file = journal.read_artifact("case_file.json")
+
+    if state["stage"] == "MISSION_ACCEPTED":
+        planner_result = PromptyPlanner(clock=lambda: timestamp_utc).plan(mission, case_file)
+        if planner_result.get("status") != "READY":
+            journal.record(
+                "PLANNER_STOPPED", "COMPLETED", "PLANNER_STOPPED", "planner_result.json",
+                planner_result, timestamp_utc,
+                {"planner_status": planner_result.get("status")},
+            )
+            return _persistent_summary(journal, planner_result)
+        journal.record(
+            "PLAN_READY", "ACTIVE", "PLAN_READY", "planner_result.json",
+            planner_result, timestamp_utc,
+            {
+                "plan_id": planner_result["hive_plan"]["plan_id"],
+                "elite_assessment_id": planner_result["elite_assessment"]["assessment_id"],
+            },
+        )
+        if stop_after == "PLAN_READY":
+            journal.interrupt("CONTROLLED_STOP_AFTER_PLAN_READY", timestamp_utc)
+            return _persistent_summary(journal)
+        state = journal.state()
+
+    if state["stage"] == "PLAN_READY":
+        planner_result = journal.read_artifact("planner_result.json")
+        hive_result = AxiomHive(clock=lambda: timestamp_utc).run(
+            case_file,
+            run_id=state["run_id"],
+            hive_plan=planner_result["hive_plan"],
+        )
+        journal.record(
+            "HIVE_COMPLETED", "ACTIVE", "HIVE_COMPLETED", "hive_result.json",
+            hive_result, timestamp_utc,
+            {
+                "hive_status": hive_result.get("status"),
+                "message_count": hive_result.get("message_count"),
+                "message_chain_verified": hive_result.get("message_chain_verified"),
+            },
+        )
+        if stop_after == "HIVE_COMPLETED":
+            journal.interrupt("CONTROLLED_STOP_AFTER_HIVE_COMPLETED", timestamp_utc)
+            return _persistent_summary(journal)
+        state = journal.state()
+
+    if state["stage"] == "HIVE_COMPLETED":
+        planner_result = journal.read_artifact("planner_result.json")
+        hive_result = journal.read_artifact("hive_result.json")
+        governed = govern_recorded_hive_result(hive_result, timestamp_utc=timestamp_utc)
+        final_result = {
+            **governed,
+            "prompty_planner": planner_result,
+            "stopped_at": None,
+            "integrity": {
+                **governed["integrity"],
+                "planner_result_digest": digest(planner_result),
+                "hive_plan_bound": (
+                    hive_result.get("hive_plan_id")
+                    == (planner_result.get("hive_plan") or {}).get("plan_id")
+                ),
+                "resumed_without_agent_reexecution": True,
+            },
+        }
+        journal.record(
+            "GOVERNANCE_COMPLETED", "COMPLETED", "GOVERNANCE_COMPLETED", "final_result.json",
+            final_result, timestamp_utc,
+            {"platform_status": final_result.get("status"), "decision": final_result["governance"].get("decision")},
+        )
+        return _persistent_summary(journal, final_result)
+
+    if state["stage"] in {"PLANNER_STOPPED", "GOVERNANCE_COMPLETED"}:
+        artifact = "planner_result.json" if state["stage"] == "PLANNER_STOPPED" else "final_result.json"
+        return _persistent_summary(journal, journal.read_artifact(artifact))
+    raise ValueError("Unsupported persistent stage: %s" % state["stage"])
+
+
+def start_persistent_mission(
+    mission: Dict[str, Any],
+    case_file: Dict[str, Any],
+    run_directory: Path,
+    journal_key: bytes,
+    stop_after: Optional[str] = None,
+    timestamp_utc: str = "2026-11-06T17:00:00Z",
+) -> Dict[str, Any]:
+    """Start a durable local mission and optionally interrupt at a verified boundary."""
+    if stop_after not in {None, "PLAN_READY", "HIVE_COMPLETED"}:
+        raise ValueError("stop_after must be PLAN_READY, HIVE_COMPLETED or None")
+    run_id = "RUN-PERSIST-" + digest({"mission": mission, "case_file": case_file}).split(":", 1)[1][:16].upper()
+    journal = RunJournal.initialize(
+        Path(run_directory), journal_key, run_id,
+        (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+        current_runtime_versions(), copy.deepcopy(mission), copy.deepcopy(case_file), timestamp_utc,
+    )
+    return _continue_persistent_mission(journal, stop_after, timestamp_utc)
+
+
+def resume_persistent_mission(
+    run_directory: Path,
+    journal_key: bytes,
+    stop_after: Optional[str] = None,
+    timestamp_utc: str = "2026-11-06T17:00:00Z",
+) -> Dict[str, Any]:
+    """Resume an authenticated interrupted mission without replaying completed stages."""
+    if stop_after not in {None, "HIVE_COMPLETED"}:
+        raise ValueError("A resumed mission may stop only after HIVE_COMPLETED")
+    journal = RunJournal.load(
+        Path(run_directory), journal_key,
+        expected_platform_version=(ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+        expected_component_versions=current_runtime_versions(),
+    )
+    journal.resume(timestamp_utc)
+    return _continue_persistent_mission(journal, stop_after, timestamp_utc)
 
 
 def load_emblematic_corpus() -> Dict[str, Any]:
@@ -359,7 +519,7 @@ def run_emblematic_proof_suite(corpus: Optional[Dict[str, Any]] = None) -> Dict[
     payload = {
         "schema_version": "0.1",
         "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_1",
-        "platform_version": "0.5.0",
+        "platform_version": "0.6.0-dev.1",
         "corpus_id": source["corpus_id"],
         "profile_count": len(proofs),
         "scenario_count": sum(len(item["scenarios"]) for item in proofs),

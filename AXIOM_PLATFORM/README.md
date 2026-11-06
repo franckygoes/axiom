@@ -1,6 +1,6 @@
-# AXIOM Platform v0.5.0
+# AXIOM Platform v0.6.0-dev.1
 
-Statut : **release privée vérifiée**
+Statut : **incrément privé de persistance et reprise**
 
 Publication publique : **non autorisée**
 
@@ -51,6 +51,8 @@ Adaptateur fermé -> Governance Kernel 1.0 -> ALLOW / REVIEW / BLOCK
 
 Le Planificateur ne crée pas librement d’agents. Il choisit un profil approuvé, borne la topologie, lie le plan au cas, au Prompt Packet et aux Blueprints, puis la Ruche revalide l’ensemble avant son premier message.
 
+Run Journal v0.1 peut désormais persister les entrées, le résultat du planificateur, les agents et messages de la Ruche, la décision finale, les interruptions et la reprise. L’état, les événements et le manifeste sont authentifiés par une clé locale qui n’est jamais écrite dans le dossier. Une reprise refuse toute altération, étape manquante ou dérive de version.
+
 Le Runtime historique v1.0 reste couvert par le parcours de compatibilité :
 
 ```text
@@ -67,7 +69,7 @@ python3 demo.py --check
 Résultat attendu :
 
 ```text
-AXIOM_PLATFORM_DEMO=PASS ... bounded_execution=PASS,REVIEW,BLOCK emblematic=PASS emblematic_profiles=4 emblematic_scenarios=16
+AXIOM_PLATFORM_DEMO=PASS ... emblematic=PASS emblematic_profiles=4 emblematic_scenarios=16 persistence=COMPLETED resume_stage=GOVERNANCE_COMPLETED resume_events=6
 ```
 
 ## Vérification complète
@@ -84,6 +86,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `components/prompty_planner/` : mission vers Hive Plan.
 - `components/elite_agent/` : évaluation sémantique avant planification.
 - `components/mission_registry/` : profils de missions emblématiques fermés.
+- `components/run_journal/` : persistance locale authentifiée, interruption et reprise.
 - `examples/emblematic_missions/` : quatre corpus concrets et seize preuves `NOMINAL / AMBIGUOUS / CONTRADICTION / TAMPER`.
 - `components/specialist_factory/` : mission vers spécialiste gouverné figé, puis exécution locale bornée par requête.
 - `components/ruche/` : exécution directe par agents gouvernés.
@@ -101,6 +104,6 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - Specialist Factory possède un seul profil de conception : audit de cohérence documentaire synthétique.
 - La planification est contractuelle et déterministe, pas générale ni libre.
 - AXIOM ELITE v0.1 reste déterministe et borné ; il ne constitue pas encore une expertise générale.
-- Aucune mémoire experte persistante, identité de production ou action externe.
+- Aucune mémoire experte apprenante, identité de production ou action externe ; Run Journal conserve uniquement les états et preuves exacts d'une mission.
 - L'exécution reste limitée au corpus synthétique, à une opération locale enregistrée et à une autorisation de gouvernance par requête.
 - Les sources historiques sont conservées et ne sont pas supprimées.

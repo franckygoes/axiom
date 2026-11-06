@@ -57,6 +57,8 @@ Preuve actuelle : les quatre profils passent `NOMINAL`, s'arrêtent sur `AMBIGUO
 
 Journaliser durablement mission, plan, agents, messages, décisions, interruptions et reprise. Une reprise doit refuser tout état dont la chaîne ou les versions ont changé.
 
+État : **Run Journal v0.1 intégré sur `develop/v0.6.0`** ; reprise après plan et après Ruche, authentification locale, refus d'altération et dérive de version implémentés. Recette de release en cours.
+
 ### v0.7 — Mission Control locale
 
 Interface locale permettant de créer/importer une mission, consulter ELITE, approuver une porte humaine, exécuter, interrompre, reprendre et exporter le dossier de preuve.

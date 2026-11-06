@@ -1,6 +1,8 @@
 from .runtime import (
     derive_governance_category,
+    current_runtime_versions,
     execute_legacy_chain,
+    govern_recorded_hive_result,
     load_emblematic_corpus,
     run_emblematic_proof_suite,
     run_governed_hive,
@@ -8,11 +10,15 @@ from .runtime import (
     run_bounded_specialist_execution,
     run_bounded_specialist_proof,
     run_specialist_factory,
+    start_persistent_mission,
+    resume_persistent_mission,
 )
 
 __all__ = [
     "derive_governance_category",
+    "current_runtime_versions",
     "execute_legacy_chain",
+    "govern_recorded_hive_result",
     "load_emblematic_corpus",
     "run_emblematic_proof_suite",
     "run_governed_hive",
@@ -20,4 +26,6 @@ __all__ = [
     "run_bounded_specialist_execution",
     "run_bounded_specialist_proof",
     "run_specialist_factory",
+    "start_persistent_mission",
+    "resume_persistent_mission",
 ]

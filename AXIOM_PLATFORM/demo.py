@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import tempfile
 from pathlib import Path
 
 from axiom_platform import (
@@ -10,6 +11,8 @@ from axiom_platform import (
     run_bounded_specialist_proof,
     run_planned_governed_hive,
     run_specialist_factory,
+    start_persistent_mission,
+    resume_persistent_mission,
 )
 
 
@@ -39,6 +42,19 @@ def main() -> int:
         specialist["artifacts"]["frozen_specialist"], specialist_corpus
     )
     emblematic_proof = run_emblematic_proof_suite()
+    with tempfile.TemporaryDirectory() as holder:
+        persistent_directory = Path(holder) / "run"
+        persistent_interrupted = start_persistent_mission(
+            mission,
+            case_file,
+            persistent_directory,
+            b"axiom-local-demo-persistence-key-0001",
+            stop_after="PLAN_READY",
+        )
+        persistent_final = resume_persistent_mission(
+            persistent_directory,
+            b"axiom-local-demo-persistence-key-0001",
+        )
     legacy_payload = (legacy.get("decision") or {}).get("payload") or {}
     hive = governed_hive.get("hive") or {}
     governance = governed_hive.get("governance") or {}
@@ -72,6 +88,12 @@ def main() -> int:
         and emblematic_proof.get("status") == "PASS"
         and emblematic_proof.get("profile_count") == 4
         and emblematic_proof.get("scenario_count") == 16
+        and persistent_interrupted.get("status") == "INTERRUPTED"
+        and persistent_interrupted.get("stage") == "PLAN_READY"
+        and persistent_final.get("status") == "COMPLETED"
+        and persistent_final.get("stage") == "GOVERNANCE_COMPLETED"
+        and persistent_final.get("journal_verification", {}).get("artifact_count") == 5
+        and persistent_final.get("journal_verification", {}).get("event_count") == 6
     )
     if args.check:
         print(
@@ -79,7 +101,8 @@ def main() -> int:
             "planner=%s elite=%s prompt=%s planner_agent=%s hive=%s hive_plan_bound=%s "
             "hive_decision=%s governance=%s specialist=%s specialist_validation=%s "
             "specialist_governance=%s specialist_execution=%s audit_chain=%s "
-            "bounded_execution=%s emblematic=%s emblematic_profiles=%s emblematic_scenarios=%s"
+            "bounded_execution=%s emblematic=%s emblematic_profiles=%s emblematic_scenarios=%s "
+            "persistence=%s resume_stage=%s resume_events=%s"
             % (
                 "PASS" if valid else "FAIL",
                 legacy.get("runtime_status"),
@@ -102,6 +125,9 @@ def main() -> int:
                 emblematic_proof.get("status"),
                 emblematic_proof.get("profile_count"),
                 emblematic_proof.get("scenario_count"),
+                persistent_final.get("status"),
+                persistent_final.get("stage"),
+                persistent_final.get("journal_verification", {}).get("event_count"),
             )
         )
     else:
@@ -112,6 +138,8 @@ def main() -> int:
                 "specialist_factory": specialist,
                 "bounded_execution_proof": bounded_proof,
                 "emblematic_mission_proof": emblematic_proof,
+                "persistent_interruption": persistent_interrupted,
+                "persistent_resume": persistent_final,
             },
             ensure_ascii=False, indent=2, sort_keys=True,
         ))

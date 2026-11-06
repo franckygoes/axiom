@@ -6,6 +6,8 @@ Repository status: **private development repository**
 
 Canonical release branch: `main`
 
+Active development branch: `develop/v0.6.0`
+
 Stable baseline: `v0.5.0`
 
 Public license: **not decided**
@@ -29,6 +31,9 @@ Ruche: governed specialist agents with direct authenticated messages
       |
       v
 Governance Kernel: ALLOW / REVIEW / BLOCK
+      |
+      v
+Authenticated Run Journal: interrupt / resume / audit
 ```
 
 The v0.3 release contains the first governed Specialist Factory:
@@ -52,7 +57,7 @@ python3 AXIOM_PLATFORM/verify_release.py
 Current local reference result:
 
 ```text
-AXIOM_PLATFORM_CHECK=PASS ... tests_total=314
+AXIOM_PLATFORM_CHECK=PASS ... tests_total=342
 ```
 
 Run the end-to-end demonstration:
@@ -68,6 +73,7 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/components/prompt_kernel/` — deterministic Prompt Contract compilation and declared-risk evaluation.
 - `AXIOM_PLATFORM/components/elite_agent/` — pre-planning semantic assessment of omissions, contradictions, assumptions, observed risks, confidence, and evidence.
 - `AXIOM_PLATFORM/components/mission_registry/` — closed registry for cyber, authorized frozen OSINT, historical market analysis, and synthetic fraud missions.
+- `AXIOM_PLATFORM/components/run_journal/` — authenticated local persistence, interruption, and version-bound resume.
 - `AXIOM_PLATFORM/examples/emblematic_missions/` — four concrete local corpora and sixteen executable scenario proofs.
 - `AXIOM_PLATFORM/components/agent_core/` — bounded action, verification, interruption, and audit.
 - `AXIOM_PLATFORM/components/prompty_planner/` — structured mission to verified Hive Plan.

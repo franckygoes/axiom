@@ -6,9 +6,11 @@ import hashlib
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from axiom_platform import (
     derive_governance_category,
+    current_runtime_versions,
     execute_legacy_chain,
     load_emblematic_corpus,
     run_emblematic_proof_suite,
@@ -17,7 +19,10 @@ from axiom_platform import (
     run_bounded_specialist_execution,
     run_bounded_specialist_proof,
     run_specialist_factory,
+    start_persistent_mission,
+    resume_persistent_mission,
 )
+from axiom_run_journal import JournalError
 from axiom_specialist_factory import (
     SpecialistFactory,
     build_execution_request,
@@ -227,6 +232,92 @@ class EmblematicMissionProofTests(unittest.TestCase):
 
     def test_fixed_corpus_proof_is_deterministic(self):
         self.assertEqual(self.result, run_emblematic_proof_suite())
+
+
+class PersistentMissionTests(unittest.TestCase):
+    key = b"axiom-platform-persistent-test-key-0001"
+
+    def directory(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        return Path(holder.name) / "run"
+
+    def test_uninterrupted_mission_persists_all_five_artifacts(self):
+        result = start_persistent_mission(mission(), case_file(), self.directory(), self.key)
+        self.assertEqual(result["status"], "COMPLETED")
+        self.assertEqual(result["stage"], "GOVERNANCE_COMPLETED")
+        self.assertEqual(result["result"]["status"], "PASS")
+        self.assertEqual(result["journal_verification"]["artifact_count"], 5)
+        self.assertEqual(result["journal_verification"]["event_count"], 4)
+
+    def test_resume_after_plan_reaches_governance(self):
+        directory = self.directory()
+        first = start_persistent_mission(
+            mission(), case_file(), directory, self.key, stop_after="PLAN_READY"
+        )
+        self.assertEqual(first["status"], "INTERRUPTED")
+        self.assertEqual(first["stage"], "PLAN_READY")
+        final = resume_persistent_mission(directory, self.key)
+        self.assertEqual(final["status"], "COMPLETED")
+        self.assertEqual(final["result"]["governance"]["decision"], "REVIEW")
+        self.assertTrue(final["result"]["integrity"]["hive_plan_bound"])
+
+    def test_resume_after_hive_does_not_reexecute_agents(self):
+        directory = self.directory()
+        first = start_persistent_mission(
+            mission(), case_file(), directory, self.key, stop_after="HIVE_COMPLETED"
+        )
+        before = json.loads((directory / "artifacts" / "hive_result.json").read_text(encoding="utf-8"))
+        final = resume_persistent_mission(directory, self.key)
+        after = json.loads((directory / "artifacts" / "hive_result.json").read_text(encoding="utf-8"))
+        self.assertEqual(before, after)
+        self.assertEqual(
+            final["result"]["integrity"]["hive_result_digest"], digest(before)
+        )
+        self.assertTrue(final["result"]["integrity"]["resumed_without_agent_reexecution"])
+
+    def test_planner_needs_input_is_persisted_as_terminal_stop(self):
+        data = mission()
+        data["uncertainties"] = [{
+            "id": "PERSIST-U-1", "question": "Which local corpus is authoritative?", "blocking": True,
+        }]
+        result = start_persistent_mission(data, case_file(), self.directory(), self.key)
+        self.assertEqual(result["status"], "COMPLETED")
+        self.assertEqual(result["stage"], "PLANNER_STOPPED")
+        self.assertEqual(result["result"]["status"], "NEEDS_INPUT")
+        self.assertEqual(result["journal_verification"]["artifact_count"], 3)
+
+    def test_wrong_key_blocks_resume(self):
+        directory = self.directory()
+        start_persistent_mission(mission(), case_file(), directory, self.key, stop_after="PLAN_READY")
+        with self.assertRaises(JournalError) as caught:
+            resume_persistent_mission(directory, b"different-persistent-test-key-0002")
+        self.assertEqual(caught.exception.code, "STATE_AUTH_ERROR")
+
+    def test_tampered_persisted_plan_blocks_resume(self):
+        directory = self.directory()
+        start_persistent_mission(mission(), case_file(), directory, self.key, stop_after="PLAN_READY")
+        path = directory / "artifacts" / "planner_result.json"
+        document = json.loads(path.read_text(encoding="utf-8"))
+        document["status"] = "TAMPERED"
+        path.write_text(json.dumps(document), encoding="utf-8")
+        with self.assertRaises(JournalError) as caught:
+            resume_persistent_mission(directory, self.key)
+        self.assertEqual(caught.exception.code, "MANIFEST_COVERAGE_ERROR")
+
+    def test_component_version_drift_blocks_resume(self):
+        directory = self.directory()
+        start_persistent_mission(mission(), case_file(), directory, self.key, stop_after="PLAN_READY")
+        changed = dict(current_runtime_versions(), ruche="9.9.9")
+        with patch("axiom_platform.runtime.current_runtime_versions", return_value=changed):
+            with self.assertRaises(JournalError) as caught:
+                resume_persistent_mission(directory, self.key)
+        self.assertEqual(caught.exception.code, "VERSION_DRIFT")
+
+    def test_fixed_persistent_execution_is_location_independent(self):
+        first = start_persistent_mission(mission(), case_file(), self.directory(), self.key)
+        second = start_persistent_mission(mission(), case_file(), self.directory(), self.key)
+        self.assertEqual(first, second)
 
 
 class SpecialistFactoryTests(unittest.TestCase):
