@@ -1,4 +1,4 @@
-"""Reconciled local execution surface for AXIOM Platform v0.6.0."""
+"""Reconciled local execution surface for AXIOM Platform v0.7.0-dev.1."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 for component in (
     "ruche", "prompt_kernel", "agent_core", "governance_kernel", "elite_agent", "prompty_planner",
-    "specialist_factory", "mission_registry", "run_journal",
+    "specialist_factory", "mission_registry", "run_journal", "mission_control",
 ):
     value = str(ROOT / "components" / component)
     if value not in sys.path:
@@ -122,7 +122,7 @@ def govern_recorded_hive_result(
         and governance_result.get("components", {}).get("RC-002", {}).get("validation_status") == "PASS"
     )
     return {
-        "platform_version": "0.6.0",
+        "platform_version": "0.7.0-dev.1",
         "status": "PASS" if success else "SAFE_STOP",
         "hive": hive_result,
         "governance_adapter_case": governed_case,
@@ -147,7 +147,7 @@ def run_planned_governed_hive(
     )
     if planner_result.get("status") != "READY":
         return {
-            "platform_version": "0.6.0",
+            "platform_version": "0.7.0-dev.1",
             "status": "SAFE_STOP",
             "stopped_at": "PROMPTY_PLANNER",
             "prompty_planner": planner_result,
@@ -184,7 +184,7 @@ def current_runtime_versions() -> Dict[str, str]:
     """Return the exact local component versions required for a safe resume."""
     components = (
         "governance_kernel", "prompt_kernel", "agent_core", "elite_agent", "mission_registry",
-        "prompty_planner", "ruche", "specialist_factory", "run_journal",
+        "prompty_planner", "ruche", "specialist_factory", "run_journal", "mission_control",
     )
     return {
         component: (ROOT / "components" / component / "VERSION").read_text(encoding="utf-8").strip()
@@ -519,7 +519,7 @@ def run_emblematic_proof_suite(corpus: Optional[Dict[str, Any]] = None) -> Dict[
     payload = {
         "schema_version": "0.1",
         "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_1",
-        "platform_version": "0.6.0",
+        "platform_version": "0.7.0-dev.1",
         "corpus_id": source["corpus_id"],
         "profile_count": len(proofs),
         "scenario_count": sum(len(item["scenarios"]) for item in proofs),

@@ -1,4 +1,4 @@
-# AXIOM Run Journal v0.1.0
+# AXIOM Run Journal v0.2.0
 
 Run Journal persists one governed mission as authenticated local JSON:
 
@@ -7,6 +7,7 @@ Run Journal persists one governed mission as authenticated local JSON:
 - an append-only HMAC-SHA256 audit chain;
 - an authenticated artifact manifest;
 - current stage, interruption status and component versions.
+- an optional human approval bound to the exact plan, reviewer identifier and rationale.
 
 A resume operation requires the same local authentication key and the exact platform/component versions. Altered state, artifacts, audit events, manifests, unexpected files, invalid transitions and version drift fail closed.
 

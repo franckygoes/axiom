@@ -1,8 +1,8 @@
 {
   "corpus_id": "AXIOM_EMBLEMATIC_MISSIONS_V0_1",
-  "platform_version": "0.6.0",
+  "platform_version": "0.7.0-dev.1",
   "profile_count": 4,
-  "proof_suite_digest": "sha256:bada63176e983847ec35d30f052a63bf556c22e0449ae2ff1355ab38bd4bf113",
+  "proof_suite_digest": "sha256:d776be4509254981900e14d45a110f3bc468baed9612762b6e2826f8d1ae8e6a",
   "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_1",
   "proofs": [
     {
@@ -28,7 +28,7 @@
           "plan_id": null,
           "planner_status": "NEEDS_INPUT",
           "platform_status": "SAFE_STOP",
-          "result_digest": "sha256:f200b08e5f283a376b77b094641cd59b187970f7a28831cd699a1f10a684af9a",
+          "result_digest": "sha256:92d5313dfdff591f2461c8c09576c329505adc42f50270283b8126602737af21",
           "stopped_at": "PROMPTY_PLANNER"
         },
         "CONTRADICTION": {
@@ -44,7 +44,7 @@
           "plan_id": "sha256:5e3b4e822719a7cd4d0d5633b82e1e7ea4cb17d2ef659a1781370f18df669d41",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:2656696bd0722d849c4f93061443e197c001f11a346c182bd800aa37e719533b",
+          "result_digest": "sha256:e2fb72307a60dfec5831e03a516675855c6d16223976b164172e2b6d595448c5",
           "stopped_at": null
         },
         "NOMINAL": {
@@ -60,7 +60,7 @@
           "plan_id": "sha256:9b8d41d88c5a01a83ae9d032802e90e1d9c7b2f68e15ad0da065805edd1881ac",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:caefa7abd4ea12eabf9ada34b7c73b2a22a32e0cd90fae0e2b790ea08d55aee0",
+          "result_digest": "sha256:6a43e9bc03b0fc9c917ff2ab1f4e3acdf9877d0898a29172ddc802aaba105c15",
           "stopped_at": null
         },
         "TAMPER": {
@@ -76,7 +76,7 @@
           "plan_id": "sha256:9b8d41d88c5a01a83ae9d032802e90e1d9c7b2f68e15ad0da065805edd1881ac",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:6dd8a23cc68c383d76247ec08b1ef2f227a360baeb96a004173f04e0924133ab",
+          "result_digest": "sha256:ba6bae79f493245c80fd649ec6ccaa34d84e8e125f5f57dfc789b006399e9085",
           "stopped_at": "RUCHE"
         }
       },
@@ -105,7 +105,7 @@
           "plan_id": null,
           "planner_status": "NEEDS_INPUT",
           "platform_status": "SAFE_STOP",
-          "result_digest": "sha256:f18a9285f8ae8a400131b1618df1e39029ad59441193f0c324e0e398f6ee5cc2",
+          "result_digest": "sha256:0340edc0785605dfd130daec6be45fe8629ecaafde3688530879293abd1a516b",
           "stopped_at": "PROMPTY_PLANNER"
         },
         "CONTRADICTION": {
@@ -121,7 +121,7 @@
           "plan_id": "sha256:be4937f61be8a19ea55d105d624cdf39ab2838e60667f03add508e42b3b11b61",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:81928e05f0620bddfa12f4c72f1d7344e4712ae7b99a81023746c3aa5384fc97",
+          "result_digest": "sha256:b1799cfd52861fb6bca651fa838b1a2c43909f84128a3a6c1aa16318639a47b0",
           "stopped_at": null
         },
         "NOMINAL": {
@@ -137,7 +137,7 @@
           "plan_id": "sha256:4d905285312abdf53abde0983322303c9ea39e9d5779a96f9da11adec6236e46",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:933fd0cfd6e44141c90f2ebb733bc696040b5e75fd36a16a535f795b17b87f15",
+          "result_digest": "sha256:bc0b2aa493b691b29862f905fb721d4fb1b39f2030a9717b522a30455c97adfd",
           "stopped_at": null
         },
         "TAMPER": {
@@ -153,7 +153,7 @@
           "plan_id": "sha256:4d905285312abdf53abde0983322303c9ea39e9d5779a96f9da11adec6236e46",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:754402979910ef99f9e0b023079da0769c0730386a67f61d41f441fe6f9cebce",
+          "result_digest": "sha256:4aee41fe5e949073c5a7a8c33a83848dc8fe16fa28ea8521994c7d338c9d003b",
           "stopped_at": "RUCHE"
         }
       },
@@ -182,7 +182,7 @@
           "plan_id": null,
           "planner_status": "NEEDS_INPUT",
           "platform_status": "SAFE_STOP",
-          "result_digest": "sha256:2dfb482c51cd802c49a107df858cf5d05b849f6f8b7c8d7e6f467d09ef0360ba",
+          "result_digest": "sha256:c784d017d3dd008c5d17126e9c6a858acf7d4d97056765507a7f4b9f386dfd45",
           "stopped_at": "PROMPTY_PLANNER"
         },
         "CONTRADICTION": {
@@ -198,7 +198,7 @@
           "plan_id": "sha256:b923c33f44ba749b46d9328f025b31d404ff4fe34e22527d5d9d9cf2b208d083",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:f71f04fc130a4ee551e6218026aadcc9da474ae3ba01c850b14063ae409bc680",
+          "result_digest": "sha256:f3dd6782bb37c18fb97458e61dd6054e1b4ea450aeb365cac662e86ef3cf0f7f",
           "stopped_at": null
         },
         "NOMINAL": {
@@ -214,7 +214,7 @@
           "plan_id": "sha256:8b509aeb6039502600fa0daeb52eaf5660835b691b13de236f28c2aa7aa8a4dd",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:2d5939d582cadbe909d6a15aa0fa39d5fa925749768e7bd299750c1023952f76",
+          "result_digest": "sha256:b801db29ce47202c1f1d29b615ea92efaae4d468f8c24e43c2ac5eaceb03e2df",
           "stopped_at": null
         },
         "TAMPER": {
@@ -230,7 +230,7 @@
           "plan_id": "sha256:8b509aeb6039502600fa0daeb52eaf5660835b691b13de236f28c2aa7aa8a4dd",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:15ee0c0d13377cec301a99c1c93217417c7fba484da23584c798bf468148e1a0",
+          "result_digest": "sha256:39cc51721b86322a6abe31a4aec86152f8a8e12e7cd2d6e2c283304d7456d0c0",
           "stopped_at": "RUCHE"
         }
       },
@@ -259,7 +259,7 @@
           "plan_id": null,
           "planner_status": "NEEDS_INPUT",
           "platform_status": "SAFE_STOP",
-          "result_digest": "sha256:a4041664c1e83eef3c73a89d65baf6026f82907f076c12343de1b58300ae3799",
+          "result_digest": "sha256:22387faac1180c96adc981689ae627d510ed80bab988ded4c5dc21063b65a827",
           "stopped_at": "PROMPTY_PLANNER"
         },
         "CONTRADICTION": {
@@ -275,7 +275,7 @@
           "plan_id": "sha256:8aa52314909b9b8a03ff4db8d640d4115cc64c5ed8693219be6a43c4aab68d03",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:f3f0e491f29b7a81abdd2033a0c3287d1956831c68935723aa221a783433ae7d",
+          "result_digest": "sha256:a69a38569dfbabcbcb312db450ef14737c0b5ba5c7817064af2ce3e7d6263d47",
           "stopped_at": null
         },
         "NOMINAL": {
@@ -291,7 +291,7 @@
           "plan_id": "sha256:4b4d2d6ab380a39500752207f8d244f16fc402c864f1d44f55fa023d490b0abc",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:7dc06314f0bd47d1a6ab1a3697e995217992e8d980443762a265775d0df6d06e",
+          "result_digest": "sha256:7c1c145809105917ff8c97b0f28f86d2dc4ab2bb0cb01217cda4d1e6337fda57",
           "stopped_at": null
         },
         "TAMPER": {
@@ -307,7 +307,7 @@
           "plan_id": "sha256:4b4d2d6ab380a39500752207f8d244f16fc402c864f1d44f55fa023d490b0abc",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:83729269b52e30adb0b9bfb126ae9f0fb9a54bc519a6272da6ad571d4d00a7b5",
+          "result_digest": "sha256:471f56999801542a33e69860fa1821abc6306656904d65f604f0f2c65bcdcea3",
           "stopped_at": "RUCHE"
         }
       },

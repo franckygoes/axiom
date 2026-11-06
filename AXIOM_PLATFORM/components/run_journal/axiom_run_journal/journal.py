@@ -267,6 +267,43 @@ class RunJournal:
             raise JournalError("RESUME_ERROR", "Only an interrupted run can be resumed", "status")
         return self._status_event("RUN_RESUMED", "ACTIVE", {"resume_from": state["stage"]}, timestamp_utc)
 
+    def record_human_approval(self, approval: Dict[str, Any], timestamp_utc: str) -> Dict[str, Any]:
+        """Persist an explicit human approval without inventing reviewer identity or intent."""
+        self.verify()
+        state = self.state()
+        if state["status"] != "INTERRUPTED" or state["stage"] != "PLAN_READY":
+            raise JournalError(
+                "HUMAN_APPROVAL_STAGE_ERROR",
+                "Human approval is accepted only at an interrupted PLAN_READY gate",
+                "stage",
+            )
+        fields = {
+            "schema_version", "decision", "reviewer_id", "rationale", "approved_at_utc", "plan_id",
+        }
+        if not isinstance(approval, dict) or set(approval) != fields:
+            raise JournalError("HUMAN_APPROVAL_CONTRACT_ERROR", "Human approval fields are invalid")
+        if approval.get("schema_version") != "0.1" or approval.get("decision") != "APPROVE":
+            raise JournalError("HUMAN_APPROVAL_CONTRACT_ERROR", "Human approval decision is invalid")
+        for field in ("reviewer_id", "rationale", "approved_at_utc", "plan_id"):
+            if not isinstance(approval.get(field), str) or not approval[field].strip():
+                raise JournalError("HUMAN_APPROVAL_CONTRACT_ERROR", "%s is required" % field, field)
+        planner = self.read_artifact("planner_result.json")
+        expected_plan = (planner.get("hive_plan") or {}).get("plan_id")
+        if approval["plan_id"] != expected_plan:
+            raise JournalError("HUMAN_APPROVAL_BINDING_ERROR", "Approval is not bound to the exact plan", "plan_id")
+        self._write_artifact_unchecked("human_approval.json", approval)
+        self._write_manifest(state["run_id"])
+        return self._status_event(
+            "HUMAN_APPROVAL_RECORDED",
+            "INTERRUPTED",
+            {
+                "approval_digest": digest(approval),
+                "plan_id": approval["plan_id"],
+                "reviewer_id": approval["reviewer_id"],
+            },
+            timestamp_utc,
+        )
+
     def _status_event(
         self, event_type: str, status: str, payload: Dict[str, Any], timestamp_utc: str
     ) -> Dict[str, Any]:
@@ -387,8 +424,27 @@ class RunJournal:
                 "mission.json", "case_file.json", "planner_result.json", "hive_result.json", "final_result.json",
             },
         }[state["stage"]]
-        if {path.name for path in actual_artifacts} != required_artifacts:
+        actual_names = {path.name for path in actual_artifacts}
+        optional = {"human_approval.json"} if state["stage"] in {
+            "PLAN_READY", "HIVE_COMPLETED", "GOVERNANCE_COMPLETED"
+        } else set()
+        if not required_artifacts.issubset(actual_names) or actual_names - required_artifacts - optional:
             raise JournalError("STAGE_ARTIFACT_ERROR", "Persistent artifacts do not match recorded stage")
+        if "human_approval.json" in actual_names:
+            approval = _load_json(self.artifacts / "human_approval.json")
+            approval_fields = {
+                "schema_version", "decision", "reviewer_id", "rationale", "approved_at_utc", "plan_id",
+            }
+            planner = _load_json(self.artifacts / "planner_result.json")
+            if (
+                not isinstance(approval, dict) or set(approval) != approval_fields
+                or approval.get("schema_version") != "0.1" or approval.get("decision") != "APPROVE"
+                or approval.get("plan_id") != (planner.get("hive_plan") or {}).get("plan_id")
+                or any(not isinstance(approval.get(field), str) or not approval[field].strip() for field in (
+                    "reviewer_id", "rationale", "approved_at_utc",
+                ))
+            ):
+                raise JournalError("HUMAN_APPROVAL_CONTRACT_ERROR", "Persisted human approval is invalid")
         return {
             "status": "PASS",
             "run_id": state["run_id"],

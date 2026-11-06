@@ -1,6 +1,6 @@
-# AXIOM Platform v0.6.0
+# AXIOM Platform v0.7.0-dev.1
 
-Statut : **release privée vérifiée**
+Statut : **incrément privé Mission Control**
 
 Publication publique : **non autorisée**
 
@@ -51,7 +51,9 @@ Adaptateur fermé -> Governance Kernel 1.0 -> ALLOW / REVIEW / BLOCK
 
 Le Planificateur ne crée pas librement d’agents. Il choisit un profil approuvé, borne la topologie, lie le plan au cas, au Prompt Packet et aux Blueprints, puis la Ruche revalide l’ensemble avant son premier message.
 
-Run Journal v0.1 peut désormais persister les entrées, le résultat du planificateur, les agents et messages de la Ruche, la décision finale, les interruptions et la reprise. L’état, les événements et le manifeste sont authentifiés par une clé locale qui n’est jamais écrite dans le dossier. Une reprise refuse toute altération, étape manquante ou dérive de version.
+Run Journal v0.2 peut désormais persister les entrées, le résultat du planificateur, les agents et messages de la Ruche, l'approbation humaine, la décision finale, les interruptions et la reprise. L’état, les événements et le manifeste sont authentifiés par une clé locale qui n’est jamais écrite dans le dossier. Une reprise refuse toute altération, étape manquante ou dérive de version.
+
+Mission Control v0.1 fournit l'application opérateur locale. Elle présente ELITE, Prompty, la Ruche et les preuves persistées ; elle exige une approbation humaine explicite liée au plan, puis une reprise séparée avant la gouvernance finale. Son serveur standard-library écoute uniquement sur `127.0.0.1`, sans actif ni appel externe.
 
 Le Runtime historique v1.0 reste couvert par le parcours de compatibilité :
 
@@ -69,7 +71,7 @@ python3 demo.py --check
 Résultat attendu :
 
 ```text
-AXIOM_PLATFORM_DEMO=PASS ... emblematic=PASS emblematic_profiles=4 emblematic_scenarios=16 persistence=COMPLETED resume_stage=GOVERNANCE_COMPLETED resume_events=6
+AXIOM_PLATFORM_DEMO=PASS ... persistence=COMPLETED resume_stage=GOVERNANCE_COMPLETED resume_events=6 mission_control=GOVERNANCE_COMPLETED approval_bound=true
 ```
 
 ## Vérification complète
@@ -87,6 +89,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `components/elite_agent/` : évaluation sémantique avant planification.
 - `components/mission_registry/` : profils de missions emblématiques fermés.
 - `components/run_journal/` : persistance locale authentifiée, interruption et reprise.
+- `components/mission_control/` : interface locale de lancement, revue, approbation, exécution et audit.
 - `examples/emblematic_missions/` : quatre corpus concrets et seize preuves `NOMINAL / AMBIGUOUS / CONTRADICTION / TAMPER`.
 - `components/specialist_factory/` : mission vers spécialiste gouverné figé, puis exécution locale bornée par requête.
 - `components/ruche/` : exécution directe par agents gouvernés.
@@ -105,5 +108,6 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - La planification est contractuelle et déterministe, pas générale ni libre.
 - AXIOM ELITE v0.1 reste déterministe et borné ; il ne constitue pas encore une expertise générale.
 - Aucune mémoire experte apprenante, identité de production ou action externe ; Run Journal conserve uniquement les états et preuves exacts d'une mission.
+- Mission Control est une application locale mono-opérateur de démonstration ; elle n'est ni un service distant ni un système d'identité de production.
 - L'exécution reste limitée au corpus synthétique, à une opération locale enregistrée et à une autorisation de gouvernance par requête.
 - Les sources historiques sont conservées et ne sont pas supprimées.

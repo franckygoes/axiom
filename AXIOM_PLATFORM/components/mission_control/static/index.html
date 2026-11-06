@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="axiom-session-token" content="__AXIOM_SESSION_TOKEN__">
+  <title>AXIOM Mission Control</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">LOCAL · FAIL-CLOSED · AUDITABLE</p>
+      <h1>AXIOM Mission Control</h1>
+    </div>
+    <div class="status"><span class="pulse"></span> 127.0.0.1 uniquement</div>
+  </header>
+
+  <main class="layout">
+    <section class="panel composer" aria-labelledby="mission-title">
+      <div class="panel-heading">
+        <div>
+          <p class="step">01 · CONTRAT</p>
+          <h2 id="mission-title">Préparer une mission</h2>
+        </div>
+        <button id="load-example" class="button secondary" type="button">Charger l’exemple</button>
+      </div>
+      <label for="mission-json">Mission Contract</label>
+      <textarea id="mission-json" spellcheck="false" aria-label="Mission Contract JSON"></textarea>
+      <label for="case-json">Case File</label>
+      <textarea id="case-json" spellcheck="false" aria-label="Case File JSON"></textarea>
+      <div class="action-row">
+        <button id="start-run" class="button primary" type="button">Évaluer et préparer le plan</button>
+        <p class="hint">L’exécution s’arrête automatiquement avant la Ruche.</p>
+      </div>
+    </section>
+
+    <section class="panel runs" aria-labelledby="runs-title">
+      <div class="panel-heading">
+        <div>
+          <p class="step">02 · JOURNAL</p>
+          <h2 id="runs-title">Missions locales</h2>
+        </div>
+        <button id="refresh-runs" class="button icon" type="button" aria-label="Actualiser">↻</button>
+      </div>
+      <div id="run-list" class="run-list" aria-live="polite"></div>
+    </section>
+
+    <section class="panel detail" aria-labelledby="detail-title">
+      <div class="panel-heading">
+        <div>
+          <p class="step">03 · CONTRÔLE</p>
+          <h2 id="detail-title">Inspection et décision</h2>
+        </div>
+      </div>
+      <div id="run-detail" class="empty-state">
+        Sélectionnez une mission pour consulter ELITE, le plan, la Ruche et la décision de gouvernance.
+      </div>
+    </section>
+  </main>
+
+  <aside id="notice" class="notice" role="status" aria-live="polite"></aside>
+  <script src="/app.js" defer></script>
+</body>
+</html>
