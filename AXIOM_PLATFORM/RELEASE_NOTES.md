@@ -1,8 +1,8 @@
 # Notes de release AXIOM Platform
 
-## v1.0.0-rc.1 — candidat privé
+## v1.0.0 — release privée
 
-Ce candidat assemble et documente le premier produit AXIOM complet et
+Cette release assemble et documente le premier produit AXIOM complet et
 démontrable :
 
 - AXIOM ELITE qualifie la mission avant planification ;

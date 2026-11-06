@@ -67,7 +67,7 @@ Interface locale permettant de créer/importer une mission, consulter ELITE, app
 
 ### v1.0 — Release privée complète
 
-État : **candidat privé `v1.0.0-rc.1` en recette**. Le White Paper, le guide opérateur, le modèle de sécurité, l'installation portable, le contrat d'acceptation et le lanceur Mission Control sont intégrés. Le gel exige encore la clean-room finale, la CI multi-Python et l'intégration sur `main`.
+État : **gelé en release privée `v1.0.0`**. Le White Paper, le guide opérateur, le modèle de sécurité, l'installation portable, le contrat d'acceptation et le lanceur Mission Control sont intégrés. La recette locale, la clean-room, le contrôle visuel et la CI Python 3.10 à 3.14 sont validés.
 
 Toute publication publique reste différée : elle exigera une décision de licence et une validation explicite séparée du propriétaire.
 

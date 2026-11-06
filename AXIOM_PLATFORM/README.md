@@ -1,6 +1,6 @@
-# AXIOM Platform v1.0.0-rc.1
+# AXIOM Platform v1.0.0
 
-Statut : **candidat privé v1.0 en recette**
+Statut : **release privée v1.0 gelée**
 
 Publication publique : **non autorisée**
 

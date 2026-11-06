@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "generated_date": "2026-11-06",
-  "platform": "AXIOM_PLATFORM_v1.0.0-rc.1",
+  "platform": "AXIOM_PLATFORM_v1.0.0",
   "sources": [
     {
       "id": "HISTORICAL_RUNTIME_DOCUMENTS",
