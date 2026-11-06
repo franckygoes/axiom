@@ -1,6 +1,6 @@
-# AXIOM Platform v0.7.0-dev.1
+# AXIOM Platform v0.7.0
 
-Statut : **incrément privé Mission Control**
+Statut : **release privée gelée**
 
 Publication publique : **non autorisée**
 
