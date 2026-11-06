@@ -57,7 +57,7 @@ Preuve actuelle : les quatre profils passent `NOMINAL`, s'arrêtent sur `AMBIGUO
 
 Journaliser durablement mission, plan, agents, messages, décisions, interruptions et reprise. Une reprise doit refuser tout état dont la chaîne ou les versions ont changé.
 
-État : **Run Journal v0.1 intégré sur `develop/v0.6.0`** ; reprise après plan et après Ruche, authentification locale, refus d'altération et dérive de version implémentés. Recette de release en cours.
+État : **gelé en release privée `v0.6.0`** après reprise vérifiée aux deux frontières, recette locale, clean-room et CI GitHub multi-Python.
 
 ### v0.7 — Mission Control locale
 
