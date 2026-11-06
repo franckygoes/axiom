@@ -18,3 +18,6 @@ Do not publish suspected vulnerabilities. Report them privately to the repositor
 - A successful agent execution is not an authorization decision.
 - Every released example must use synthetic, public, or explicitly authorized data.
 - Public release is forbidden until a license and a dedicated disclosure policy are approved.
+
+The complete v1 threat model, trust boundaries, covered threats, and explicit
+non-goals are documented in `AXIOM_PLATFORM/docs/SECURITY_MODEL.md`.

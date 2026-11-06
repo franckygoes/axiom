@@ -65,9 +65,11 @@ Interface locale permettant de créer/importer une mission, consulter ELITE, app
 
 État : **gelé en release privée `v0.7.0`** ; loopback exclusif, jeton de mutation, revue du plan, approbation humaine liée, double frontière d'interruption, consultation des artefacts, recette visuelle, clean-room et CI multi-Python validés.
 
-### v1.0 — Gel public potentiel
+### v1.0 — Release privée complète
 
-Avant toute publication publique : décision de licence, revue de sécurité, suppression des chemins locaux et métadonnées personnelles, documentation d’installation, clean-room, CI verte, manifeste final et validation explicite du propriétaire.
+État : **candidat privé `v1.0.0-rc.1` en recette**. Le White Paper, le guide opérateur, le modèle de sécurité, l'installation portable, le contrat d'acceptation et le lanceur Mission Control sont intégrés. Le gel exige encore la clean-room finale, la CI multi-Python et l'intégration sur `main`.
+
+Toute publication publique reste différée : elle exigera une décision de licence et une validation explicite séparée du propriétaire.
 
 ## Règles permanentes
 

@@ -1,6 +1,6 @@
-# AXIOM Platform v0.7.0
+# AXIOM Platform v1.0.0-rc.1
 
-Statut : **release privée gelée**
+Statut : **candidat privé v1.0 en recette**
 
 Publication publique : **non autorisée**
 
@@ -68,6 +68,12 @@ PROMPTY -> AXIOM_ELITE -> VALIDATION -> SCORER -> DECISION
 python3 demo.py --check
 ```
 
+Lancer l'application opérateur :
+
+```bash
+python3 mission_control.py
+```
+
 Résultat attendu :
 
 ```text
@@ -100,6 +106,11 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `docs/ARCHITECTURE_ACTUELLE.md` : carte détaillée du projet.
 - `docs/AXIOM_V0.4.0_ELITE_SPEC.md` : contrat et portes de sortie d’AXIOM ELITE.
 - `lineage/SOURCE_LINEAGE.json` : filiation et contraintes locales.
+- `docs/WHITE_PAPER.md` : doctrine, architecture, preuves et limites.
+- `docs/INSTALLATION.md` : installation sans dépendance tierce.
+- `docs/OPERATING_GUIDE.md` : parcours opérateur complet.
+- `docs/SECURITY_MODEL.md` : frontières, menaces couvertes et hors périmètre.
+- `release/ACCEPTANCE_V1.json` : contrat structuré d'acceptation v1.0.
 
 ## Limites assumées
 

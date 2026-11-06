@@ -1,5 +1,7 @@
 import hashlib
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -52,7 +54,7 @@ class ManifestTests(unittest.TestCase):
 
 class StructureTests(unittest.TestCase):
     def test_versions_are_explicit(self):
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.7.0")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.0.0-rc.1")
         self.assertEqual((ROOT / "components" / "governance_kernel" / "VERSION").read_text().strip(), "1.0.0")
         self.assertEqual((ROOT / "components" / "prompt_kernel" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "agent_core" / "VERSION").read_text().strip(), "0.1.0")
@@ -71,7 +73,7 @@ class StructureTests(unittest.TestCase):
 
     def test_lineage_is_structured_and_local_only(self):
         lineage = json.loads((ROOT / "lineage" / "SOURCE_LINEAGE.json").read_text(encoding="utf-8"))
-        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v0.7.0")
+        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v1.0.0-rc.1")
         self.assertFalse(lineage["constraints"]["publication"])
         self.assertFalse(lineage["constraints"]["network"])
         self.assertFalse(lineage["constraints"]["source_deletion"])
@@ -84,6 +86,51 @@ class StructureTests(unittest.TestCase):
             {item["tree_sha256_excluding_logs_manifest_caches"] for item in historical},
             {"b2b98175ba82be49e5581c89307c36c471b412bdde87b4614f12d0f13ce57a5f"},
         )
+
+    def test_v1_acceptance_contract_is_explicit(self):
+        acceptance = json.loads((ROOT / "release" / "ACCEPTANCE_V1.json").read_text(encoding="utf-8"))
+        self.assertEqual(acceptance["release"], "AXIOM_PLATFORM_v1.0.0-rc.1")
+        self.assertEqual(acceptance["verification"]["expected_tests"], 370)
+        self.assertEqual(acceptance["verification"]["emblematic_scenarios"], 16)
+        self.assertEqual(acceptance["python_matrix"], ["3.10", "3.11", "3.12", "3.13", "3.14"])
+        self.assertFalse(acceptance["publication_authorized"])
+        self.assertFalse(acceptance["license_decided"])
+
+    def test_v1_documentation_set_is_complete(self):
+        required = {
+            "INSTALLATION.md", "OPERATING_GUIDE.md", "RELEASE_ACCEPTANCE.md",
+            "SECURITY_MODEL.md", "WHITE_PAPER.md",
+        }
+        self.assertTrue(required.issubset({path.name for path in (ROOT / "docs").iterdir()}))
+        security = (ROOT / "docs" / "SECURITY_MODEL.md").read_text(encoding="utf-8")
+        self.assertIn("127.0.0.1", security)
+        self.assertIn("HMAC-SHA-256", security)
+        self.assertIn("hors périmètre", security)
+
+    def test_distributed_metadata_has_no_owner_absolute_path(self):
+        targets = list((ROOT / "docs").glob("*.md")) + [ROOT / "lineage" / "SOURCE_LINEAGE.json"]
+        for target in targets:
+            content = target.read_text(encoding="utf-8")
+            self.assertNotIn("/Users/", content, target.name)
+            self.assertNotIn("C:\\Users\\", content, target.name)
+
+    def test_portable_mission_control_launcher(self):
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "mission_control.py"), "--help"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--storage", result.stdout)
+        self.assertIn("--key-file", result.stdout)
+
+    def test_publication_and_license_remain_closed(self):
+        status = (ROOT / "LICENSE_STATUS.md").read_text(encoding="utf-8")
+        self.assertIn("Aucune licence publique", status)
+        self.assertIn("ne doit pas devenir public", status)
+        self.assertFalse((ROOT.parent / "LICENSE").exists())
 
 
 if __name__ == "__main__":
