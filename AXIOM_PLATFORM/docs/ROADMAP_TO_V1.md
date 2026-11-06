@@ -32,7 +32,7 @@ Critères de gel :
 
 Construire un agent sémantique gouverné distinct du simple calcul de risque déclaré.
 
-État : **premier incrément implémenté sur `develop/v0.4.0`**, en cours de recette et d’élargissement.
+État : **gelé en release privée `v0.4.0`** après recette locale, clean-room et CI GitHub vertes.
 
 Livrable : `ELITE Assessment Contract` exposant omissions, contradictions, hypothèses, risques non déclarés, questions bloquantes, confiance et preuves.
 

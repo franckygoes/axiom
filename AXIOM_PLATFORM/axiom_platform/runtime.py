@@ -1,4 +1,4 @@
-"""Reconciled local execution surface for AXIOM Platform v0.4.0-dev.1."""
+"""Reconciled local execution surface for AXIOM Platform v0.4.0."""
 
 from __future__ import annotations
 
@@ -111,7 +111,7 @@ def run_governed_hive(
         and governance_result.get("components", {}).get("RC-002", {}).get("validation_status") == "PASS"
     )
     return {
-        "platform_version": "0.4.0-dev.1",
+        "platform_version": "0.4.0",
         "status": "PASS" if success else "SAFE_STOP",
         "hive": hive_result,
         "governance_adapter_case": governed_case,
@@ -136,7 +136,7 @@ def run_planned_governed_hive(
     )
     if planner_result.get("status") != "READY":
         return {
-            "platform_version": "0.4.0-dev.1",
+            "platform_version": "0.4.0",
             "status": "SAFE_STOP",
             "stopped_at": "PROMPTY_PLANNER",
             "prompty_planner": planner_result,
