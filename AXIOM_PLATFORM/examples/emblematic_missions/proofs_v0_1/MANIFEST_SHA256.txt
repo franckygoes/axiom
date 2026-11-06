@@ -1,1 +1,1 @@
-e01a8bd5da081ca96b4096c43a0d8c1b431f9b7db2775fc608b3ebcef43355e7  ./proof_suite.json
+b80d859dba9dc61897f8b9213d0c6eab7b3105e0296d6960d8da66a8033190a3  ./proof_suite.json

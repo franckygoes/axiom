@@ -40,7 +40,7 @@ Porte de sortie : aucun Hive Plan n’est produit lorsque l’évaluation vaut `
 
 ### v0.5 — Registre de missions et démonstrations emblématiques
 
-État : **registre fermé v0.1, quatre corpus locaux et seize scénarios exécutables implémentés sur `develop/v0.5.0` ; recette de release en cours.**
+État : **gelé en release privée `v0.5.0`** après recette locale, clean-room, 16 scénarios de preuve et CI GitHub vertes.
 
 Ajouter des profils versionnés sans topologie improvisée :
 

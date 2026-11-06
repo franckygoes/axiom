@@ -52,7 +52,7 @@ class ManifestTests(unittest.TestCase):
 
 class StructureTests(unittest.TestCase):
     def test_versions_are_explicit(self):
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.5.0-dev.2")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.5.0")
         self.assertEqual((ROOT / "components" / "governance_kernel" / "VERSION").read_text().strip(), "1.0.0")
         self.assertEqual((ROOT / "components" / "prompt_kernel" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "agent_core" / "VERSION").read_text().strip(), "0.1.0")
@@ -69,7 +69,7 @@ class StructureTests(unittest.TestCase):
 
     def test_lineage_is_structured_and_local_only(self):
         lineage = json.loads((ROOT / "lineage" / "SOURCE_LINEAGE.json").read_text(encoding="utf-8"))
-        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v0.5.0-dev.2")
+        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v0.5.0")
         self.assertFalse(lineage["constraints"]["publication"])
         self.assertFalse(lineage["constraints"]["network"])
         self.assertFalse(lineage["constraints"]["source_deletion"])

@@ -1,4 +1,4 @@
-"""Reconciled local execution surface for AXIOM Platform v0.5.0-dev.2."""
+"""Reconciled local execution surface for AXIOM Platform v0.5.0."""
 
 from __future__ import annotations
 
@@ -112,7 +112,7 @@ def run_governed_hive(
         and governance_result.get("components", {}).get("RC-002", {}).get("validation_status") == "PASS"
     )
     return {
-        "platform_version": "0.5.0-dev.2",
+        "platform_version": "0.5.0",
         "status": "PASS" if success else "SAFE_STOP",
         "hive": hive_result,
         "governance_adapter_case": governed_case,
@@ -137,7 +137,7 @@ def run_planned_governed_hive(
     )
     if planner_result.get("status") != "READY":
         return {
-            "platform_version": "0.5.0-dev.2",
+            "platform_version": "0.5.0",
             "status": "SAFE_STOP",
             "stopped_at": "PROMPTY_PLANNER",
             "prompty_planner": planner_result,
@@ -359,7 +359,7 @@ def run_emblematic_proof_suite(corpus: Optional[Dict[str, Any]] = None) -> Dict[
     payload = {
         "schema_version": "0.1",
         "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_1",
-        "platform_version": "0.5.0-dev.2",
+        "platform_version": "0.5.0",
         "corpus_id": source["corpus_id"],
         "profile_count": len(proofs),
         "scenario_count": sum(len(item["scenarios"]) for item in proofs),

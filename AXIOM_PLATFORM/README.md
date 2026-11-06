@@ -1,6 +1,6 @@
-# AXIOM Platform v0.5.0-dev.2
+# AXIOM Platform v0.5.0
 
-Statut : **incrément de développement privé vérifiable**
+Statut : **release privée vérifiée**
 
 Publication publique : **non autorisée**
 
