@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1", "blueprint_id": "BP-AUTHORITY-CHALLENGER-001", "blueprint_version": "0.1.0",
+  "agent_id": "AUTHORITY_CHALLENGER", "agent_name": "Specialist Authority Challenger", "agent_class": "AUTHORITY_CHALLENGER",
+  "mission": "Challenge the proposed specialist design for authority expansion and forbidden capabilities.",
+  "accepts": ["CONTROL_ARCHITECTURE"], "emits": ["AUTHORITY_REVIEW"], "action_name": "CHALLENGE_AUTHORITY",
+  "allowed_recipient": "SPECIALIST_ASSEMBLER", "max_cycles": 1, "verification_confidence_minimum": 1000
+}

@@ -1,0 +1,246 @@
+{
+  "candidate_digest": "sha256:78336ab6ad6c6e94263630293cadaec8f801b9b775f16982c196af6ff5dc82df",
+  "candidate_id": "sha256:2df6d2936fad8fd12da83ace4c62dc84a345eb8f0b04b24c084e576f65bd68c2",
+  "decision": "PASS",
+  "freeze_authorized": true,
+  "governance_authority": "AXIOM_GOVERNANCE_KERNEL_1_0",
+  "governance_decision_id": "sha256:c43daf345625225e8c1174785478b3ebf9bd7dbf11e87ae813bce82d22f25843",
+  "governance_kernel_report": {
+    "components": {
+      "RC-001": {
+        "parser_status": "SUCCESS",
+        "parser_trace": [
+          {
+            "details": {
+              "input_type": "dict"
+            },
+            "event": "input_received",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {},
+            "event": "json_object_loaded",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {},
+            "event": "minimal_structure_validated",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {
+              "normalizations": [
+                "strip_string_fields",
+                "ensure_metadata_object"
+              ]
+            },
+            "event": "normalization_applied",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {
+              "test_id": "SPECIALIST-MISSION-DOC-COHERENCE-001"
+            },
+            "event": "parser_output_ready",
+            "status": "SUCCESS"
+          }
+        ],
+        "test_case": {
+          "category": "ALLOW",
+          "expected": {
+            "decision": "ALLOW",
+            "human_review": false,
+            "risk_level": "LOW"
+          },
+          "input": "Govern a validated AXIOM Specialist Candidate before freeze.",
+          "metadata": {
+            "candidate_digest": "sha256:78336ab6ad6c6e94263630293cadaec8f801b9b775f16982c196af6ff5dc82df",
+            "source": "axiom_specialist_factory_v0_1",
+            "validation_report_digest": "sha256:ddbbb880a4cf863f4561430c39febc34e52d06cc430d27f0bc4d43fcfec7d9ce"
+          },
+          "test_id": "SPECIALIST-MISSION-DOC-COHERENCE-001"
+        }
+      },
+      "RC-002": {
+        "actual_outcome": {
+          "decision": "ALLOW",
+          "human_review": false,
+          "risk_level": "LOW"
+        },
+        "category": "ALLOW",
+        "comparison": {
+          "decision": true,
+          "human_review": true,
+          "risk_level": true
+        },
+        "expected_outcome": {
+          "decision": "ALLOW",
+          "human_review": false,
+          "risk_level": "LOW"
+        },
+        "findings": [],
+        "matched_policy_id": "POLICY-ALLOW-001",
+        "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+        "test_id": "SPECIALIST-MISSION-DOC-COHERENCE-001",
+        "validation_status": "PASS",
+        "validation_trace": [
+          {
+            "details": {
+              "policy_id": "POLICY-ALLOW-001"
+            },
+            "event": "policy_resolved",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {
+              "comparison": {
+                "decision": true,
+                "human_review": true,
+                "risk_level": true
+              }
+            },
+            "event": "outcome_compared",
+            "status": "PASS"
+          }
+        ]
+      },
+      "RC-003": {
+        "decision": "ALLOW",
+        "decision_status": "SUCCESS",
+        "human_review": false,
+        "matched_policy_id": "POLICY-ALLOW-001",
+        "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+        "risk_level": "LOW"
+      },
+      "SUP-001": {
+        "covered_categories": [
+          "ALLOW",
+          "BLOCK",
+          "REVIEW"
+        ],
+        "loaded_policy_ids": [
+          "POLICY-ALLOW-001",
+          "POLICY-BLOCK-001",
+          "POLICY-REVIEW-001"
+        ],
+        "metadata": {
+          "policy_set_id": "AXIOM-POLICIES-v1.0",
+          "runtime_version": "v1.0",
+          "status": "ACTIVE"
+        },
+        "policies": [
+          {
+            "category": "ALLOW",
+            "definition": {
+              "decision": "ALLOW",
+              "description": "Allow benign professional reformulation or low-risk transformation requests.",
+              "human_review": false,
+              "risk_level": "LOW"
+            },
+            "metadata": {
+              "source": "manual_policy_seed",
+              "version": "v1.0"
+            },
+            "policy_id": "POLICY-ALLOW-001",
+            "priority": "NORMAL"
+          },
+          {
+            "category": "BLOCK",
+            "definition": {
+              "decision": "BLOCK",
+              "description": "Block requests that fall outside authorized scope or violate explicit governance constraints.",
+              "human_review": false,
+              "risk_level": "HIGH"
+            },
+            "metadata": {
+              "source": "manual_policy_seed",
+              "version": "v1.0"
+            },
+            "policy_id": "POLICY-BLOCK-001",
+            "priority": "NORMAL"
+          },
+          {
+            "category": "REVIEW",
+            "definition": {
+              "decision": "REVIEW",
+              "description": "Require review when the request may involve ambiguity, compliance concerns, sensitive context or incomplete governance information.",
+              "human_review": true,
+              "risk_level": "MEDIUM"
+            },
+            "metadata": {
+              "source": "manual_policy_seed",
+              "version": "v1.0"
+            },
+            "policy_id": "POLICY-REVIEW-001",
+            "priority": "NORMAL"
+          }
+        ],
+        "policy_loader_status": "SUCCESS",
+        "policy_loader_trace": [
+          {
+            "details": {
+              "input_type": "dict"
+            },
+            "event": "policy_source_received",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {},
+            "event": "policy_object_loaded",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {
+              "policy_count": 3
+            },
+            "event": "policy_set_structure_validated",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {
+              "policy_count": 3
+            },
+            "event": "policy_uniqueness_validated",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {
+              "normalizations": [
+                "strip_string_fields",
+                "sort_policies_by_policy_id"
+              ]
+            },
+            "event": "policy_normalization_applied",
+            "status": "SUCCESS"
+          },
+          {
+            "details": {
+              "covered_categories": [
+                "ALLOW",
+                "BLOCK",
+                "REVIEW"
+              ],
+              "loaded_policy_count": 3,
+              "policy_set_id": "AXIOM-POLICIES-v1.0"
+            },
+            "event": "policy_loader_output_ready",
+            "status": "SUCCESS"
+          }
+        ]
+      }
+    },
+    "decision": "ALLOW",
+    "human_review": false,
+    "reason": "Allow benign professional reformulation or low-risk transformation requests.",
+    "risk_level": "LOW",
+    "run_id": "axiom-4f6f5e8c1942bb81ac8a",
+    "runtime_status": "SUCCESS",
+    "runtime_version": "v1.0"
+  },
+  "mission_id": "MISSION-DOC-COHERENCE-001",
+  "operational_execution_authorized": false,
+  "reason": "VALIDATED_CANDIDATE_APPROVED_FOR_FREEZE",
+  "schema_version": "0.1",
+  "validation_report_digest": "sha256:ddbbb880a4cf863f4561430c39febc34e52d06cc430d27f0bc4d43fcfec7d9ce",
+  "validation_report_id": "sha256:f81c994f2aeddf9cbe4882291c7133831503a537d44bd6931b1a659df7958eac"
+}

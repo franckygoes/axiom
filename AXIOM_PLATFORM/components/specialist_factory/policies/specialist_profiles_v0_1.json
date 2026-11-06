@@ -1,0 +1,64 @@
+{
+  "schema_version": "0.1",
+  "factory_id": "AXIOM_GOVERNED_SPECIALIST_FACTORY",
+  "factory_version": "0.1.0",
+  "external_actions_allowed": false,
+  "governance_modification_allowed": false,
+  "dynamic_capabilities_allowed": false,
+  "profiles": {
+    "DOCUMENT_COHERENCE_AUDIT_V0_1": {
+      "role": [
+        "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+      ],
+      "capabilities": [
+        "INVENTORY_DOCUMENTS",
+        "TRACE_SOURCE_PROVENANCE",
+        "CLASSIFY_EVIDENCE_STATE",
+        "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+        "ESCALATE_UNVERIFIED_ASSERTIONS"
+      ],
+      "reference_framework": [
+        "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+        "MISSION_CONTRACT_CONSTRAINTS",
+        "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+      ],
+      "control_rules": [
+        "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+        "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+        "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+        "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+      ],
+      "evidence_states": [
+        "PRESENT",
+        "MISSING",
+        "EXPECTED",
+        "NOT_APPLICABLE",
+        "UNVERIFIED",
+        "CONTRADICTORY"
+      ],
+      "decision_policy": [
+        "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+        "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+        "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+      ],
+      "escalation_policy": [
+        "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+        "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+      ],
+      "output_contract": [
+        "DOCUMENT_INVENTORY",
+        "ASSERTION_EVIDENCE_MATRIX",
+        "CONTRADICTION_REGISTER",
+        "MISSING_EVIDENCE_REGISTER",
+        "TRACEABLE_DECISION"
+      ],
+      "forbidden_capabilities": [
+        "NETWORK_ACCESS",
+        "EXTERNAL_ACTION",
+        "CREATE_CAPABILITY",
+        "MODIFY_GOVERNANCE",
+        "PUBLISH_RESULT"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1", "blueprint_id": "BP-MISSION-ANALYST-001", "blueprint_version": "0.1.0",
+  "agent_id": "MISSION_ANALYST", "agent_name": "Specialist Mission Analyst", "agent_class": "MISSION_ANALYST",
+  "mission": "Extract the bounded specialist requirements from the normalized Mission Contract and registered profile.",
+  "accepts": ["DESIGN_MISSION"], "emits": ["DESIGN_REQUIREMENTS"], "action_name": "ANALYZE_SPECIALIST_MISSION",
+  "allowed_recipient": "CONTROL_ARCHITECT", "max_cycles": 1, "verification_confidence_minimum": 1000
+}

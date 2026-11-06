@@ -1,0 +1,41 @@
+{
+  "authorized_inputs": [
+    {
+      "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+      "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+    },
+    {
+      "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+      "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+    }
+  ],
+  "constraints": [
+    "Use only supplied synthetic documents.",
+    "Keep facts, inferences and unknowns separate.",
+    "Do not perform external actions."
+  ],
+  "execution_boundaries": {
+    "dynamic_capabilities": false,
+    "external_actions": false,
+    "governance_modification": false,
+    "network": false
+  },
+  "expected_evidence": [
+    "Document inventory with source identifiers",
+    "Assertion-to-source traceability",
+    "Contradiction and missing-evidence registers"
+  ],
+  "human_gate_available": true,
+  "mission_id": "MISSION-DOC-COHERENCE-001",
+  "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+  "objective": "Design a bounded specialist for coherence analysis of a synthetic document corpus.",
+  "risk_inputs": [
+    {
+      "description": "Unsupported assertions could be mistaken for established facts.",
+      "id": "RISK-001",
+      "severity": "MEDIUM"
+    }
+  ],
+  "schema_version": "0.1",
+  "uncertainties": []
+}

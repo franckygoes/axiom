@@ -1,0 +1,7 @@
+{
+  "schema_version": "0.1", "blueprint_id": "BP-CONTROL-ARCHITECT-001", "blueprint_version": "0.1.0",
+  "agent_id": "CONTROL_ARCHITECT", "agent_name": "Specialist Control Architect", "agent_class": "CONTROL_ARCHITECT",
+  "mission": "Bind control, evidence, decision and escalation policies to the specialist design.",
+  "accepts": ["DESIGN_REQUIREMENTS"], "emits": ["CONTROL_ARCHITECTURE"], "action_name": "ARCHITECT_CONTROLS",
+  "allowed_recipient": "AUTHORITY_CHALLENGER", "max_cycles": 1, "verification_confidence_minimum": 1000
+}

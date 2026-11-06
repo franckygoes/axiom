@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.axiom/contracts/human-review-request-0.1.schema.json",
+  "title": "AXIOM HumanReviewRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "human_review_request_id", "schema_version", "request_id",
+    "execution_request_digest", "provisional_execution_result_digest",
+    "evidence_bundle_digest", "result_governance_digest", "status",
+    "reason_codes", "allowed_decisions", "automatic_resolution"
+  ],
+  "properties": {
+    "human_review_request_id": {"$ref": "#/$defs/digest"},
+    "schema_version": {"const": "0.1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "execution_request_digest": {"$ref": "#/$defs/digest"},
+    "provisional_execution_result_digest": {"$ref": "#/$defs/digest"},
+    "evidence_bundle_digest": {"$ref": "#/$defs/digest"},
+    "result_governance_digest": {"$ref": "#/$defs/digest"},
+    "status": {"const": "PENDING_HUMAN_REVIEW"},
+    "reason_codes": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {
+        "enum": [
+          "MISSING_EXPECTED_EVIDENCE",
+          "UNVERIFIED_ASSERTION",
+          "CONTRADICTORY_EVIDENCE"
+        ]
+      }
+    },
+    "allowed_decisions": {
+      "type": "array", "prefixItems": [{"const": "APPROVE"}, {"const": "REJECT"}],
+      "items": false, "minItems": 2, "maxItems": 2
+    },
+    "automatic_resolution": {"const": false}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+  }
+}

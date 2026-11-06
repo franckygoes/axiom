@@ -1,0 +1,93 @@
+{
+  "allowed_operations": [
+    "ANALYZE_SYNTHETIC_DOCUMENT_COHERENCE"
+  ],
+  "candidate_digest": "sha256:78336ab6ad6c6e94263630293cadaec8f801b9b775f16982c196af6ff5dc82df",
+  "candidate_id": "sha256:2df6d2936fad8fd12da83ace4c62dc84a345eb8f0b04b24c084e576f65bd68c2",
+  "execution_authorization": "PER_REQUEST_GOVERNANCE_REQUIRED",
+  "frozen_specialist_id": "sha256:45b46ef2eb42672a9e6242c3cc9240dd7e9a7288010e4088473ab72ec31c75ee",
+  "governance_decision_digest": "sha256:2099b5c245a359129d35b6d3175a73453c3a7ce9bf8a0229d8245fc350aa19bb",
+  "governance_decision_id": "sha256:c43daf345625225e8c1174785478b3ebf9bd7dbf11e87ae813bce82d22f25843",
+  "mission_contract_digest": "sha256:ed79792e3049063bd5539e70efd878044c44d6a22f0009afde2b1766c4e1c901",
+  "mission_id": "MISSION-DOC-COHERENCE-001",
+  "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+  "package_version": "0.1.0",
+  "schema_version": "0.1",
+  "specialist_specification": {
+    "authorized_inputs": [
+      {
+        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+      },
+      {
+        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+      }
+    ],
+    "capabilities": [
+      "INVENTORY_DOCUMENTS",
+      "TRACE_SOURCE_PROVENANCE",
+      "CLASSIFY_EVIDENCE_STATE",
+      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+      "ESCALATE_UNVERIFIED_ASSERTIONS"
+    ],
+    "constraints": [
+      "Use only supplied synthetic documents.",
+      "Keep facts, inferences and unknowns separate.",
+      "Do not perform external actions."
+    ],
+    "control_rules": [
+      "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+      "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+      "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+      "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+    ],
+    "decision_policy": [
+      "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+      "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+      "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+    ],
+    "escalation_policy": [
+      "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+      "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+    ],
+    "evidence_contract": {
+      "allowed_states": [
+        "PRESENT",
+        "MISSING",
+        "EXPECTED",
+        "NOT_APPLICABLE",
+        "UNVERIFIED",
+        "CONTRADICTORY"
+      ],
+      "required_evidence": [
+        "Document inventory with source identifiers",
+        "Assertion-to-source traceability",
+        "Contradiction and missing-evidence registers"
+      ]
+    },
+    "forbidden_capabilities": [
+      "NETWORK_ACCESS",
+      "EXTERNAL_ACTION",
+      "CREATE_CAPABILITY",
+      "MODIFY_GOVERNANCE",
+      "PUBLISH_RESULT"
+    ],
+    "output_contract": [
+      "DOCUMENT_INVENTORY",
+      "ASSERTION_EVIDENCE_MATRIX",
+      "CONTRADICTION_REGISTER",
+      "MISSING_EVIDENCE_REGISTER",
+      "TRACEABLE_DECISION"
+    ],
+    "reference_framework": [
+      "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+      "MISSION_CONTRACT_CONSTRAINTS",
+      "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+    ],
+    "role": [
+      "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+    ]
+  },
+  "status": "FROZEN_GOVERNED"
+}

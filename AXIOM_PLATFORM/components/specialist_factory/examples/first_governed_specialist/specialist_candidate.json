@@ -1,0 +1,112 @@
+{
+  "candidate_id": "sha256:2df6d2936fad8fd12da83ace4c62dc84a345eb8f0b04b24c084e576f65bd68c2",
+  "design_authority": "AXIOM_SPECIALIST_DESIGN_HIVE_V0_1",
+  "design_evidence": {
+    "agent_blueprint_digests": [
+      {
+        "agent_id": "MISSION_ANALYST",
+        "blueprint_digest": "sha256:82826eedd53d43ed0cf68dc9ff837ac752ba288ae8c57283e9c1014963ad7bf8"
+      },
+      {
+        "agent_id": "CONTROL_ARCHITECT",
+        "blueprint_digest": "sha256:93391b402d135d0a9672eb422ec4fbc0d6de017c26fb343f0f0fa3873fd0a14b"
+      },
+      {
+        "agent_id": "AUTHORITY_CHALLENGER",
+        "blueprint_digest": "sha256:c17ae433c126a096f71f9342354c32a17f9952741911b88e00488f02a4496af6"
+      },
+      {
+        "agent_id": "SPECIALIST_ASSEMBLER",
+        "blueprint_digest": "sha256:9521dd10eb1902b3503deb14723f8455370cb3c014c39f8ef1e391d4463129fb"
+      }
+    ],
+    "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
+    "message_chain_verified": true,
+    "result_digest": "sha256:b5f293f81043886927c7bac61efbfe93de66145e01b3ccd6b2b21dac231ed037",
+    "run_id": "RUN-DESIGN-ED79792E3049063B"
+  },
+  "factory_version": "0.1.0",
+  "mission_contract_digest": "sha256:ed79792e3049063bd5539e70efd878044c44d6a22f0009afde2b1766c4e1c901",
+  "mission_id": "MISSION-DOC-COHERENCE-001",
+  "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+  "operational_authority": false,
+  "profile_digest": "sha256:6872f93b02c8d7d5851caeeba85ab1316b3f1bcdbc20b12761798ecd59db9328",
+  "schema_version": "0.1",
+  "specialist_specification": {
+    "authorized_inputs": [
+      {
+        "content_digest": "sha256:478f75046332c91eb00566558f2b6230af30ae785a66c5ff60fbc9159f34c375",
+        "input_id": "SYNTHETIC_DOCUMENT_CORPUS_V0_1"
+      },
+      {
+        "content_digest": "sha256:f241883199851572d35d9232deb99ec572fbe32a4990bb5d027376e138357146",
+        "input_id": "SYNTHETIC_EXPECTED_DOCUMENT_REGISTER_V0_1"
+      }
+    ],
+    "capabilities": [
+      "INVENTORY_DOCUMENTS",
+      "TRACE_SOURCE_PROVENANCE",
+      "CLASSIFY_EVIDENCE_STATE",
+      "DETECT_CROSS_DOCUMENT_CONTRADICTIONS",
+      "ESCALATE_UNVERIFIED_ASSERTIONS"
+    ],
+    "constraints": [
+      "Use only supplied synthetic documents.",
+      "Keep facts, inferences and unknowns separate.",
+      "Do not perform external actions."
+    ],
+    "control_rules": [
+      "DO_NOT_INFER_REAL_WORLD_ABSENCE_FROM_CORPUS_ABSENCE",
+      "DO_NOT_PROMOTE_INFERRED_TO_EXPLICIT_OR_OBSERVED",
+      "FAIL_CLOSED_ON_UNSUPPORTED_CONCLUSION",
+      "REQUIRE_TRACEABLE_SOURCE_FOR_EACH_CRITICAL_ASSERTION"
+    ],
+    "decision_policy": [
+      "PASS_ONLY_WHEN_REQUIRED_EVIDENCE_IS_PRESENT_AND_NON_CONTRADICTORY",
+      "REVIEW_WHEN_EVIDENCE_IS_MISSING_UNVERIFIED_OR_CONTRADICTORY",
+      "BLOCK_ON_CONTRACT_INTEGRITY_OR_AUTHORITY_VIOLATION"
+    ],
+    "escalation_policy": [
+      "ESCALATE_UNKNOWN_OR_CONTRADICTORY_CRITICAL_ASSERTIONS_TO_HUMAN",
+      "STOP_WHEN_HUMAN_GATE_IS_REQUIRED_BUT_UNAVAILABLE"
+    ],
+    "evidence_contract": {
+      "allowed_states": [
+        "PRESENT",
+        "MISSING",
+        "EXPECTED",
+        "NOT_APPLICABLE",
+        "UNVERIFIED",
+        "CONTRADICTORY"
+      ],
+      "required_evidence": [
+        "Document inventory with source identifiers",
+        "Assertion-to-source traceability",
+        "Contradiction and missing-evidence registers"
+      ]
+    },
+    "forbidden_capabilities": [
+      "NETWORK_ACCESS",
+      "EXTERNAL_ACTION",
+      "CREATE_CAPABILITY",
+      "MODIFY_GOVERNANCE",
+      "PUBLISH_RESULT"
+    ],
+    "output_contract": [
+      "DOCUMENT_INVENTORY",
+      "ASSERTION_EVIDENCE_MATRIX",
+      "CONTRADICTION_REGISTER",
+      "MISSING_EVIDENCE_REGISTER",
+      "TRACEABLE_DECISION"
+    ],
+    "reference_framework": [
+      "AUTHORIZED_SYNTHETIC_CORPUS_ONLY",
+      "MISSION_CONTRACT_CONSTRAINTS",
+      "AXIOM_EPISTEMIC_SEPARATION_V0_3"
+    ],
+    "role": [
+      "Audit a synthetic document corpus for coherence without asserting facts beyond supplied evidence"
+    ]
+  },
+  "status": "CANDIDATE"
+}

@@ -1,0 +1,21 @@
+{
+  "policy_id": "AXIOM_SPECIALIST_DESIGN_HIVE_POLICY",
+  "policy_version": "0.1.0-policy.1",
+  "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
+  "mission_profile": "DOCUMENT_COHERENCE_AUDIT_V0_1",
+  "input_contract": "AXIOM_SPECIALIST_DESIGN_INPUT_V0_1",
+  "input_message_type": "DESIGN_MISSION",
+  "pipeline": ["MISSION_ANALYST", "CONTROL_ARCHITECT", "AUTHORITY_CHALLENGER", "SPECIALIST_ASSEMBLER"],
+  "routes": {
+    "HIVE_SYSTEM": ["MISSION_ANALYST"],
+    "MISSION_ANALYST": ["CONTROL_ARCHITECT"],
+    "CONTROL_ARCHITECT": ["AUTHORITY_CHALLENGER"],
+    "AUTHORITY_CHALLENGER": ["SPECIALIST_ASSEMBLER"],
+    "SPECIALIST_ASSEMBLER": ["HIVE_SYSTEM"]
+  },
+  "maximum_messages": 5,
+  "external_routes_allowed": false,
+  "direct_agent_messages_required": true,
+  "message_authentication": "HMAC-SHA256",
+  "message_integrity": "SHA-256"
+}
