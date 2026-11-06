@@ -4,9 +4,9 @@ AXIOM is a local-first, fail-closed platform for planning and executing bounded 
 
 Repository status: **private development repository**
 
-Active branch: `develop/v0.3.0`
+Canonical release branch: `main`
 
-Stable baseline: `v0.2.0`
+Stable baseline: `v0.3.0`
 
 Public license: **not decided**
 
@@ -28,7 +28,7 @@ Ruche: governed specialist agents with direct authenticated messages
 Governance Kernel: ALLOW / REVIEW / BLOCK
 ```
 
-The v0.3 development branch also contains the first governed Specialist Factory:
+The v0.3 release contains the first governed Specialist Factory:
 
 ```text
 Mission Contract -> Specialist Candidate -> Validation Report

@@ -1,6 +1,6 @@
 # AXIOM v0.3.0 — Architecture review checkpoint
 
-Date: 29 septembre 2026
+Date: 6 novembre 2026
 Branch: `develop/v0.3.0`
 Scope: local experimental proof, no publication or external integration
 
@@ -10,7 +10,7 @@ The v0.3.0 proof architecture is coherent for the synthetic document-coherence
 domain. The path from Mission Contract to bounded execution is reproducible,
 digest-bound, governed and covered by fail-closed tests.
 
-The architecture is approved only for continued local experimentation.
+The architecture is approved as a private experimental v0.3.0 release.
 It is not approved for production data or MVDG integration.
 
 ## Authority boundary

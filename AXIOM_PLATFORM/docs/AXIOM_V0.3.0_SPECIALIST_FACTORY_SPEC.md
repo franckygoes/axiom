@@ -345,7 +345,7 @@ v0.3.0 SHALL NOT attempt:
 ## 15. Implementation sequence
 
 1. Preserve v0.2.0 baseline and tag.
-2. Maintain development on develop/v0.3.0.
+2. Develop on develop/v0.3.0, then merge the verified release into main.
 3. Normalize the active tree as AXIOM_PLATFORM.
 4. Introduce explicit multi-profile contracts.
 5. Remove the hard-coded single-profile Ruche restriction safely.

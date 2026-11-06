@@ -2,7 +2,7 @@
 
 Date de référence : 6 novembre 2026
 
-Branche active : `develop/v0.3.0`
+Branche de référence : `main`
 
 ## Définition de « terminé »
 
@@ -18,7 +18,7 @@ AXIOM v1.0 sera considéré comme terminé lorsque les cinq portes suivantes ser
 
 ### v0.3 — Specialist Factory gouverné
 
-État : implémenté sur `develop/v0.3.0`, recette locale verte.
+État : **gelé en release privée `v0.3.0`** après recette locale, clean-room et CI GitHub vertes.
 
 Critères de gel :
 
