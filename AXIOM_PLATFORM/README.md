@@ -1,6 +1,6 @@
-# AXIOM Platform v0.3.0
+# AXIOM Platform v0.4.0-dev.1
 
-Statut : **release privée expérimentale vérifiée**
+Statut : **incrément de développement privé vérifiable**
 
 Publication publique : **non autorisée**
 
@@ -30,8 +30,13 @@ identité de réviseur ni approbation humaine.
 Mission Contract + Case File
             |
             v
+AXIOM ELITE Agent 0.1
+  | omissions, contradictions, hypothèses
+  | risques sous-déclarés, confiance, preuves
+            |
+            v
 Prompty Planificateur 0.1
-  | Prompt Kernel / AXIOM ELITE 0.1
+  | Prompt Kernel 0.1
   | Agent Core 0.1
             |
             v
@@ -62,7 +67,7 @@ python3 demo.py --check
 Résultat attendu :
 
 ```text
-AXIOM_PLATFORM_DEMO=PASS legacy=SUCCESS legacy_content=ACCEPT legacy_governance=REVIEW planner=READY prompt=PASS planner_agent=COMPLETED hive=COMPLETED hive_plan_bound=true hive_decision=REVIEW governance=REVIEW specialist=FROZEN specialist_validation=PASS specialist_governance=PASS specialist_execution=PER_REQUEST_GOVERNANCE_REQUIRED audit_chain=true bounded_execution=PASS,REVIEW,BLOCK
+AXIOM_PLATFORM_DEMO=PASS legacy=SUCCESS legacy_content=ACCEPT legacy_governance=REVIEW planner=READY elite=PASS prompt=PASS planner_agent=COMPLETED hive=COMPLETED hive_plan_bound=true hive_decision=REVIEW governance=REVIEW specialist=FROZEN specialist_validation=PASS specialist_governance=PASS specialist_execution=PER_REQUEST_GOVERNANCE_REQUIRED audit_chain=true bounded_execution=PASS,REVIEW,BLOCK
 ```
 
 ## Vérification complète
@@ -77,13 +82,15 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 
 - `axiom_platform/` : API d’orchestration canonique.
 - `components/prompty_planner/` : mission vers Hive Plan.
+- `components/elite_agent/` : évaluation sémantique avant planification.
 - `components/specialist_factory/` : mission vers spécialiste gouverné figé, puis exécution locale bornée par requête.
 - `components/ruche/` : exécution directe par agents gouvernés.
-- `components/prompt_kernel/` : compilation déterministe AXIOM ELITE.
+- `components/prompt_kernel/` : compilation déterministe du Prompt Contract et risque déclaré.
 - `components/agent_core/` : cycle d’action et vérification.
 - `components/governance_kernel/` : décision finale et compatibilité historique.
 - `integrations/local_stack/` : banc d’intégration historique des kernels.
 - `docs/ARCHITECTURE_ACTUELLE.md` : carte détaillée du projet.
+- `docs/AXIOM_V0.4.0_ELITE_SPEC.md` : contrat et portes de sortie d’AXIOM ELITE.
 - `lineage/SOURCE_LINEAGE.json` : filiation et contraintes locales.
 
 ## Limites assumées
@@ -91,7 +98,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - Prompty Planificateur conserve un seul profil de mission approuvé : briefing de crise fictive.
 - Specialist Factory possède un seul profil de conception : audit de cohérence documentaire synthétique.
 - La planification est contractuelle et déterministe, pas générale ni libre.
-- L’évaluation sémantique autonome complète d’AXIOM ELITE reste à construire.
+- AXIOM ELITE v0.1 reste déterministe et borné ; il ne constitue pas encore une expertise générale.
 - Aucune mémoire experte persistante, identité de production ou action externe.
 - L'exécution reste limitée au corpus synthétique, à une opération locale enregistrée et à une autorisation de gouvernance par requête.
 - Les sources historiques sont conservées et ne sont pas supprimées.

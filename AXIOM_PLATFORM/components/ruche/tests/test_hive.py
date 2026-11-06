@@ -123,6 +123,15 @@ class HiveExecutionTests(unittest.TestCase):
         self.assertEqual(result["status"], "COMPLETED")
         self.assertEqual(result["hive_plan_id"], plan["plan_id"])
 
+    def test_elite_binding_must_authorize_planning(self):
+        plan = valid_plan()
+        plan["elite_binding"]["status"] = "REVIEW"
+        plan["plan_id"] = canonical_digest({key: value for key, value in plan.items() if key != "plan_id"})
+        result = AxiomHive().run(case_file(), hive_plan=plan)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertEqual(result["error"]["code"], "HIVE_PLAN_ELITE_ERROR")
+        self.assertEqual(result["message_count"], 0)
+
     def test_tampered_plan_identifier_is_blocked_before_messages(self):
         plan = valid_plan()
         plan["plan_id"] = "sha256:" + "0" * 64

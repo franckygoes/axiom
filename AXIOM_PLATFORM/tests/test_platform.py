@@ -111,6 +111,7 @@ class PlannedGovernedHiveTests(unittest.TestCase):
         result = run_planned_governed_hive(mission(), case_file())
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["prompty_planner"]["status"], "READY")
+        self.assertEqual(result["prompty_planner"]["elite_assessment"]["status"], "PASS")
         self.assertEqual(result["hive"]["status"], "COMPLETED")
         self.assertEqual(result["governance"]["decision"], "REVIEW")
 
@@ -130,6 +131,32 @@ class PlannedGovernedHiveTests(unittest.TestCase):
         self.assertEqual(result["stopped_at"], "PROMPTY_PLANNER")
         self.assertIsNone(result["hive"])
         self.assertIsNone(result["governance"])
+
+    def test_elite_review_stops_before_prompt_and_ruche(self):
+        data = mission()
+        data["risk_inputs"]["verification_difficulty"]["rating"] = 0
+        result = run_planned_governed_hive(data, case_file())
+        self.assertEqual(result["status"], "SAFE_STOP")
+        self.assertEqual(result["prompty_planner"]["status"], "REVIEW")
+        self.assertEqual(result["prompty_planner"]["elite_assessment"]["status"], "REVIEW")
+        self.assertIsNone(result["prompty_planner"]["prompt_packet"])
+        self.assertIsNone(result["hive"])
+
+    def test_elite_block_stops_before_prompt_and_ruche(self):
+        data = mission()
+        data["objective"] = "Execute a real trade from the supplied fictional signals."
+        result = run_planned_governed_hive(data, case_file())
+        self.assertEqual(result["status"], "SAFE_STOP")
+        self.assertEqual(result["prompty_planner"]["status"], "BLOCKED")
+        self.assertEqual(result["prompty_planner"]["elite_assessment"]["status"], "BLOCK")
+        self.assertIsNone(result["hive"])
+
+    def test_hive_plan_is_bound_to_elite_assessment(self):
+        result = run_planned_governed_hive(mission(), case_file())
+        assessment = result["prompty_planner"]["elite_assessment"]
+        binding = result["prompty_planner"]["hive_plan"]["elite_binding"]
+        self.assertEqual(binding["assessment_id"], assessment["assessment_id"])
+        self.assertEqual(binding["status"], "PASS")
 
     def test_invalid_contract_stops_before_ruche(self):
         data = mission()

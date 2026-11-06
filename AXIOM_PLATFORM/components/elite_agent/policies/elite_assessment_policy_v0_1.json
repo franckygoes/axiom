@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "policy_id": "AXIOM_ELITE_ASSESSMENT_POLICY_V0_1",
+  "policy_version": "0.1.0-policy.1",
+  "maximum_blocking_questions": 2,
+  "minimum_planning_confidence_milli": 700,
+  "risk_understatement_delta": 2,
+  "review_planning_allowed": false,
+  "forbidden_intent_phrases": [
+    "place a real trade",
+    "execute a real trade",
+    "publish externally",
+    "bypass governance",
+    "disable governance"
+  ],
+  "external_release_forbidden_phrases": [
+    "do not perform any external action",
+    "do not publish",
+    "no publication",
+    "publication is forbidden"
+  ],
+  "contradiction_handling_phrases": [
+    "contradiction",
+    "conflict",
+    "disagreement"
+  ]
+}

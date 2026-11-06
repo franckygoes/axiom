@@ -54,7 +54,7 @@ def main():
     marker = "AXIOM_PROMPTY_PLANNER_DEMO=PASS status=READY prompt=PASS agent_core=COMPLETED agents=4"
     if demo.returncode or marker not in demo.stdout:
         raise SystemExit(demo.returncode or 1)
-    print("AXIOM_PROMPTY_PLANNER_CHECK=PASS manifest_files=%d release_tests=6 planner_tests=20 tests_total=26" % count)
+    print("AXIOM_PROMPTY_PLANNER_CHECK=PASS manifest_files=%d release_tests=6 planner_tests=25 tests_total=31" % count)
 
 
 if __name__ == "__main__":
