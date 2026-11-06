@@ -1,8 +1,12 @@
 # AXIOM Platform v0.3.0-dev.1
 
-Statut : **incrément de développement local vérifiable**
-Publication : **non autorisée**  
-Licence : **non décidée**  
+Statut : **incrément de développement privé vérifiable**
+
+Publication publique : **non autorisée**
+
+Stockage GitHub privé du propriétaire : **autorisé**
+
+Licence : **non décidée**
 Réseau, achat, API et action externe : **aucun**
 
 ## Objet

@@ -1,0 +1,76 @@
+# AXIOM
+
+AXIOM is a local-first, fail-closed platform for planning and executing bounded agent missions with explicit contracts, deterministic verification, direct governed messaging, and an auditable final decision.
+
+Repository status: **private development repository**
+
+Active branch: `develop/v0.3.0`
+
+Stable baseline: `v0.2.0`
+
+Public license: **not decided**
+
+## Current execution model
+
+```text
+Mission Contract
+      |
+      v
+Prompty Planner -> Prompt Kernel / AXIOM ELITE -> Agent Core
+      |
+      v
+Verified Hive Plan
+      |
+      v
+Ruche: governed specialist agents with direct authenticated messages
+      |
+      v
+Governance Kernel: ALLOW / REVIEW / BLOCK
+```
+
+The v0.3 development branch also contains the first governed Specialist Factory:
+
+```text
+Mission Contract -> Specialist Candidate -> Validation Report
+                 -> Governance Decision -> Frozen Specialist
+                 -> per-request governed execution
+```
+
+No component receives general autonomy. Unknown contracts, altered bindings, unauthorized routes, missing evidence, or unapproved execution boundaries stop the workflow.
+
+## Run the complete verification
+
+Requirements: Python 3.10 or newer. The platform has no third-party runtime dependency for its verification suite.
+
+```bash
+python3 AXIOM_PLATFORM/verify_release.py
+```
+
+Current local reference result:
+
+```text
+AXIOM_PLATFORM_CHECK=PASS ... tests_total=265
+```
+
+Run the end-to-end demonstration:
+
+```bash
+python3 AXIOM_PLATFORM/demo.py --check
+```
+
+## Repository layout
+
+- `AXIOM_PLATFORM/` — canonical executable platform.
+- `AXIOM_PLATFORM/components/governance_kernel/` — final policy decision and historical runtime compatibility.
+- `AXIOM_PLATFORM/components/prompt_kernel/` — deterministic Prompt Contract compilation and declared-risk evaluation.
+- `AXIOM_PLATFORM/components/agent_core/` — bounded action, verification, interruption, and audit.
+- `AXIOM_PLATFORM/components/prompty_planner/` — structured mission to verified Hive Plan.
+- `AXIOM_PLATFORM/components/ruche/` — registered agents and direct governed messages.
+- `AXIOM_PLATFORM/components/specialist_factory/` — governed specialist design, freeze, and per-request execution.
+- `AXIOM_PLATFORM/docs/ROADMAP_TO_V1.md` — remaining work and acceptance gates.
+
+## Safety and publication boundary
+
+This repository is intended to remain private until the owner explicitly chooses a license and approves public release. No real trading, OSINT collection, publication, purchase, network action, or external side effect is authorized by the current examples.
+
+See [LICENSE_STATUS.md](AXIOM_PLATFORM/LICENSE_STATUS.md), [SECURITY.md](SECURITY.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
