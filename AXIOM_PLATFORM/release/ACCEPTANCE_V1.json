@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "release": "AXIOM_PLATFORM_v1.0.0",
+  "release_scope": "PRIVATE_OWNER_CONTROLLED",
+  "publication_authorized": false,
+  "license_decided": false,
+  "runtime_dependencies": "PYTHON_STANDARD_LIBRARY_ONLY",
+  "python_matrix": [
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14"
+  ],
+  "verification": {
+    "expected_tests": 370,
+    "emblematic_profiles": 4,
+    "emblematic_scenarios": 16,
+    "clean_room_required": true,
+    "mission_control_visual_recipe_required": true,
+    "sha256_manifest_required": true
+  },
+  "security_invariants": [
+    "FAIL_CLOSED",
+    "LOOPBACK_ONLY_MISSION_CONTROL",
+    "EXPLICIT_HUMAN_PLAN_APPROVAL",
+    "AUTHENTICATED_PERSISTENCE",
+    "CLOSED_AGENT_AND_MISSION_REGISTRIES",
+    "NO_IMPLICIT_EXTERNAL_ACTION",
+    "NO_SECRET_IN_RUN_DIRECTORY"
+  ],
+  "evidence": [
+    "MANIFEST_SHA256.txt",
+    "verify_release.py",
+    "demo.py",
+    "docs/WHITE_PAPER.md",
+    "docs/OPERATING_GUIDE.md",
+    "docs/SECURITY_MODEL.md",
+    "docs/RELEASE_ACCEPTANCE.md",
+    "examples/emblematic_missions/proofs_v0_1/proof_suite.json"
+  ]
+}

@@ -1,18 +1,18 @@
 {
   "schema_version": "0.1",
-  "generated_date": "2026-08-21",
-  "platform": "AXIOM_PLATFORM_v0.7.0",
+  "generated_date": "2026-11-06",
+  "platform": "AXIOM_PLATFORM_v1.0.0",
   "sources": [
     {
       "id": "HISTORICAL_RUNTIME_DOCUMENTS",
-      "path": "/Users/franckmelka/Documents/03_IA_ET_RECHERCHE/Mes_GPTs/01_AXIOM/runtime/AXIOM_VALIDATION_RUNTIME_v1.0",
+      "path": "external://owner-local/historical-runtime-documents",
       "tree_sha256_excluding_logs_manifest_caches": "b2b98175ba82be49e5581c89307c36c471b412bdde87b4614f12d0f13ce57a5f",
       "file_count": 38,
       "status": "HISTORICAL_REFERENCE"
     },
     {
       "id": "HISTORICAL_RUNTIME_DEV_MIRROR",
-      "path": "/Users/franckmelka/dev/axiom/AXIOM_VALIDATION_RUNTIME_v1.0",
+      "path": "external://owner-local/historical-runtime-dev-mirror",
       "tree_sha256_excluding_logs_manifest_caches": "b2b98175ba82be49e5581c89307c36c471b412bdde87b4614f12d0f13ce57a5f",
       "file_count": 38,
       "status": "LEGACY_MIRROR_WITH_LOCAL_LOGS"

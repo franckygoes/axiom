@@ -6,7 +6,7 @@ Repository status: **private development repository**
 
 Canonical release branch: `main`
 
-Stable baseline: `v0.7.0`
+Stable baseline: `v1.0.0`
 
 Public license: **not decided**
 
@@ -58,7 +58,7 @@ python3 AXIOM_PLATFORM/verify_release.py
 Current local reference result:
 
 ```text
-AXIOM_PLATFORM_CHECK=PASS ... tests_total=365
+AXIOM_PLATFORM_CHECK=PASS ... tests_total=370
 ```
 
 Run the end-to-end demonstration:
@@ -82,6 +82,8 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/components/ruche/` — registered agents and direct governed messages.
 - `AXIOM_PLATFORM/components/specialist_factory/` — governed specialist design, freeze, and per-request execution.
 - `AXIOM_PLATFORM/docs/ROADMAP_TO_V1.md` — remaining work and acceptance gates.
+- `AXIOM_PLATFORM/docs/WHITE_PAPER.md` — doctrine, architecture, preuves et limites de la plateforme.
+- `AXIOM_PLATFORM/docs/OPERATING_GUIDE.md` — mode opératoire de Mission Control.
 
 ## Safety and publication boundary
 

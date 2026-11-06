@@ -1,7 +1,7 @@
 # AXIOM — Architecture actuelle
 
 Date : 6 novembre 2026
-Plateforme : `AXIOM_PLATFORM_v0.7.0`
+Plateforme : `AXIOM_PLATFORM_v1.0.0`
 Périmètre : local, sans publication, réseau, achat ou licence décidée
 
 ## Le repère le plus simple
@@ -72,7 +72,7 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Prompty Planificateur | 0.1.0 | Mission structurée vers Hive Plan vérifié | Exécutable sur registre fermé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
 | Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
-| Plateforme active | 0.7.0 | Release v0.6.0 + application opérateur locale | Release privée gelée |
+| Plateforme active | 1.0.0 | Socle v0.7.0 + documentation, lancement et acceptation v1 | Release privée gelée |
 
 ## Où se trouve quoi
 
