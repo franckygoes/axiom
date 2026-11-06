@@ -1,7 +1,7 @@
 # AXIOM — Architecture actuelle
 
 Date : 6 novembre 2026
-Plateforme : `AXIOM_PLATFORM_v0.6.0`
+Plateforme : `AXIOM_PLATFORM_v0.7.0`
 Périmètre : local, sans publication, réseau, achat ou licence décidée
 
 ## Le repère le plus simple
@@ -46,9 +46,12 @@ ADAPTATEUR DE GOUVERNANCE FERMÉ
 GOVERNANCE KERNEL 1.0
 ALLOW / REVIEW / BLOCK + PASS / FAIL / ERROR + audit
 
-RUN JOURNAL 0.1
+RUN JOURNAL 0.2
 mission + plan + agents/messages + décision + interruptions
 état et chaîne authentifiés, reprise liée aux versions exactes
+
+MISSION CONTROL 0.1 — 127.0.0.1
+contrat -> revue ELITE/Prompty -> approbation humaine -> Ruche -> gouvernance -> preuves
 ```
 
 Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans leur raisonnement métier. Chaque agent possède un Blueprint, passe par Prompt Kernel et Agent Core, puis envoie directement son message à l’agent autorisé suivant.
@@ -60,7 +63,8 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Governance Kernel | 1.0.0 | Décision finale, règles, rapports, audit et Runtime historique | Exécutable et figé |
 | AXIOM ELITE Agent | 0.1.0 | Évalue mission et dossier avant planification ; expose omissions, contradictions, hypothèses et risques sous-déclarés | Exécutable, déterministe |
 | Mission Registry | 0.1.0 | Ferme les profils cyber, OSINT autorisé, marché historique et fraude synthétique | Registre et corpus exécutables |
-| Run Journal | 0.1.0 | Persiste les cinq artefacts, interruptions, chaîne d'événements et versions | Exécutable, reprise fail-closed |
+| Run Journal | 0.2.0 | Persiste artefacts, interruptions, approbation humaine, chaîne d'événements et versions | Exécutable, reprise fail-closed |
+| Mission Control | 0.1.0 | Interface locale de lancement, revue, approbation, exécution, reprise et audit | Exécutable sur loopback |
 | Prompt Kernel | 0.1.0 | Compile un Prompt Contract et évalue six facteurs déclarés | Exécutable, déterministe |
 | Agent Core | 0.1.0 | Exécute une action autorisée, la vérifie et journalise | Exécutable et borné |
 | Local Stack | 0.1.0 | Banc d’intégration des trois kernels | Exécutable |
@@ -68,7 +72,7 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Prompty Planificateur | 0.1.0 | Mission structurée vers Hive Plan vérifié | Exécutable sur registre fermé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
 | Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
-| Plateforme active | 0.6.0 | Release v0.5.0 + persistance et reprise authentifiées | Release privée vérifiée |
+| Plateforme active | 0.7.0 | Release v0.6.0 + application opérateur locale | Release privée gelée |
 
 ## Où se trouve quoi
 
@@ -81,6 +85,7 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 |   |   |-- elite_agent/               mission + cas -> évaluation sémantique
 |   |   |-- mission_registry/           profils autorisés et frontières de domaine
 |   |   |-- run_journal/                état durable, audit, interruption et reprise
+|   |   |-- mission_control/             application opérateur locale
 |   |   |-- ruche/                     plan -> agents -> briefing
 |   |   |-- prompt_kernel/             compilation et risque déclaré
 |   |   |-- agent_core/                action -> vérification -> audit
@@ -120,7 +125,7 @@ Le parcours de compatibilité rejoue les enveloppes historiques : `PROMPTY → A
 
 ## Ce qui n’est pas encore revendiqué
 
-La v0.6 n’est ni une Ruche générale, ni un système autonome de production. Elle possède quatre missions fermées et une reprise durable authentifiée, mais pas encore de mémoire experte apprenante, identité cryptographique de production, connecteurs externes ou console Mission Control. Ces éléments restent des chantiers futurs et ne sont pas simulés.
+La v0.7 n’est ni une Ruche générale, ni un système autonome de production. Elle possède quatre missions fermées, une reprise durable et une console locale mono-opérateur, mais pas encore de mémoire experte apprenante, identité cryptographique de production ou connecteurs externes. Ces éléments ne sont pas simulés.
 
 ## Premier incrément v0.3.0
 

@@ -14,6 +14,7 @@ from axiom_platform import (
     start_persistent_mission,
     resume_persistent_mission,
 )
+from axiom_mission_control import MissionControlService
 
 
 ROOT = Path(__file__).resolve().parent
@@ -55,6 +56,17 @@ def main() -> int:
             persistent_directory,
             b"axiom-local-demo-persistence-key-0001",
         )
+    with tempfile.TemporaryDirectory() as holder:
+        control = MissionControlService(
+            Path(holder), b"axiom-mission-control-platform-demo-key"
+        )
+        controlled_plan = control.start(mission, case_file)
+        controlled_hive = control.approve(
+            controlled_plan["run_id"],
+            "LOCAL-PLATFORM-DEMO-REVIEWER",
+            "Exact local plan reviewed for the platform demonstration.",
+        )
+        controlled_final = control.resume(controlled_plan["run_id"])
     legacy_payload = (legacy.get("decision") or {}).get("payload") or {}
     hive = governed_hive.get("hive") or {}
     governance = governed_hive.get("governance") or {}
@@ -94,6 +106,11 @@ def main() -> int:
         and persistent_final.get("stage") == "GOVERNANCE_COMPLETED"
         and persistent_final.get("journal_verification", {}).get("artifact_count") == 5
         and persistent_final.get("journal_verification", {}).get("event_count") == 6
+        and controlled_plan.get("stage") == "PLAN_READY"
+        and controlled_hive.get("stage") == "HIVE_COMPLETED"
+        and controlled_final.get("stage") == "GOVERNANCE_COMPLETED"
+        and controlled_final.get("human_approval", {}).get("reviewer_id")
+        == "LOCAL-PLATFORM-DEMO-REVIEWER"
     )
     if args.check:
         print(
@@ -102,7 +119,7 @@ def main() -> int:
             "hive_decision=%s governance=%s specialist=%s specialist_validation=%s "
             "specialist_governance=%s specialist_execution=%s audit_chain=%s "
             "bounded_execution=%s emblematic=%s emblematic_profiles=%s emblematic_scenarios=%s "
-            "persistence=%s resume_stage=%s resume_events=%s"
+            "persistence=%s resume_stage=%s resume_events=%s mission_control=%s approval_bound=%s"
             % (
                 "PASS" if valid else "FAIL",
                 legacy.get("runtime_status"),
@@ -128,6 +145,11 @@ def main() -> int:
                 persistent_final.get("status"),
                 persistent_final.get("stage"),
                 persistent_final.get("journal_verification", {}).get("event_count"),
+                controlled_final.get("stage"),
+                str(
+                    controlled_final.get("human_approval", {}).get("plan_id")
+                    == controlled_final.get("planner", {}).get("plan_id")
+                ).lower(),
             )
         )
     else:
@@ -140,6 +162,11 @@ def main() -> int:
                 "emblematic_mission_proof": emblematic_proof,
                 "persistent_interruption": persistent_interrupted,
                 "persistent_resume": persistent_final,
+                "mission_control": {
+                    "planned": controlled_plan,
+                    "hive": controlled_hive,
+                    "final": controlled_final,
+                },
             },
             ensure_ascii=False, indent=2, sort_keys=True,
         ))

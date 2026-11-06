@@ -74,6 +74,52 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(resumed["stage"], "PLAN_READY")
         self.assertEqual(resumed["status"], "ACTIVE")
 
+    def test_human_approval_is_bound_to_exact_plan(self):
+        _, journal = self.journal()
+        self.plan(journal)
+        journal.interrupt("human gate", "2026-11-06T17:02:00Z")
+        plan_id = journal.read_artifact("planner_result.json")["hive_plan"]["plan_id"]
+        state = journal.record_human_approval({
+            "schema_version": "0.1",
+            "decision": "APPROVE",
+            "reviewer_id": "LOCAL-OPERATOR-001",
+            "rationale": "The bounded local plan matches the supplied mission.",
+            "approved_at_utc": "2026-11-06T17:03:00Z",
+            "plan_id": plan_id,
+        }, "2026-11-06T17:03:00Z")
+        self.assertEqual(state["status"], "INTERRUPTED")
+        self.assertEqual(journal.verify()["artifact_count"], 4)
+
+    def test_human_approval_requires_reviewer_and_rationale(self):
+        _, journal = self.journal()
+        self.plan(journal)
+        journal.interrupt("human gate", "2026-11-06T17:02:00Z")
+        plan_id = journal.read_artifact("planner_result.json")["hive_plan"]["plan_id"]
+        with self.assertRaises(JournalError) as caught:
+            journal.record_human_approval({
+                "schema_version": "0.1", "decision": "APPROVE", "reviewer_id": "",
+                "rationale": "", "approved_at_utc": "2026-11-06T17:03:00Z", "plan_id": plan_id,
+            }, "2026-11-06T17:03:00Z")
+        self.assertEqual(caught.exception.code, "HUMAN_APPROVAL_CONTRACT_ERROR")
+
+    def test_human_approval_is_rejected_outside_plan_gate(self):
+        _, journal = self.journal()
+        with self.assertRaises(JournalError) as caught:
+            journal.record_human_approval({}, "2026-11-06T17:01:00Z")
+        self.assertEqual(caught.exception.code, "HUMAN_APPROVAL_STAGE_ERROR")
+
+    def test_human_approval_cannot_bind_another_plan(self):
+        _, journal = self.journal()
+        self.plan(journal)
+        journal.interrupt("human gate", "2026-11-06T17:02:00Z")
+        with self.assertRaises(JournalError) as caught:
+            journal.record_human_approval({
+                "schema_version": "0.1", "decision": "APPROVE", "reviewer_id": "LOCAL-OPERATOR-001",
+                "rationale": "Reviewed.", "approved_at_utc": "2026-11-06T17:03:00Z",
+                "plan_id": "sha256:" + "9" * 64,
+            }, "2026-11-06T17:03:00Z")
+        self.assertEqual(caught.exception.code, "HUMAN_APPROVAL_BINDING_ERROR")
+
     def test_record_while_interrupted_is_blocked(self):
         _, journal = self.journal()
         self.plan(journal)

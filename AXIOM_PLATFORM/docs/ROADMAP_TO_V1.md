@@ -63,6 +63,8 @@ Journaliser durablement mission, plan, agents, messages, décisions, interruptio
 
 Interface locale permettant de créer/importer une mission, consulter ELITE, approuver une porte humaine, exécuter, interrompre, reprendre et exporter le dossier de preuve.
 
+État : **gelé en release privée `v0.7.0`** ; loopback exclusif, jeton de mutation, revue du plan, approbation humaine liée, double frontière d'interruption, consultation des artefacts, recette visuelle, clean-room et CI multi-Python validés.
+
 ### v1.0 — Gel public potentiel
 
 Avant toute publication publique : décision de licence, revue de sécurité, suppression des chemins locaux et métadonnées personnelles, documentation d’installation, clean-room, CI verte, manifeste final et validation explicite du propriétaire.
