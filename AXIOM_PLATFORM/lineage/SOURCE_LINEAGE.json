@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "generated_date": "2026-08-21",
-  "platform": "AXIOM_PLATFORM_v0.5.0",
+  "platform": "AXIOM_PLATFORM_v0.6.0",
   "sources": [
     {
       "id": "HISTORICAL_RUNTIME_DOCUMENTS",
@@ -59,6 +59,11 @@
       "id": "MISSION_REGISTRY",
       "version": "0.1.0",
       "relationship": "CLOSED_EMBLEMATIC_MISSION_PROFILE_AUTHORITY_WITH_16_SCENARIO_PROOF_SUITE"
+    },
+    {
+      "id": "RUN_JOURNAL",
+      "version": "0.1.0",
+      "relationship": "AUTHENTICATED_LOCAL_PERSISTENCE_INTERRUPTION_AND_VERSION_BOUND_RESUME"
     },
     {
       "id": "SPECIALIST_FACTORY",

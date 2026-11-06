@@ -57,6 +57,8 @@ Preuve actuelle : les quatre profils passent `NOMINAL`, s'arrêtent sur `AMBIGUO
 
 Journaliser durablement mission, plan, agents, messages, décisions, interruptions et reprise. Une reprise doit refuser tout état dont la chaîne ou les versions ont changé.
 
+État : **gelé en release privée `v0.6.0`** après reprise vérifiée aux deux frontières, recette locale, clean-room et CI GitHub multi-Python.
+
 ### v0.7 — Mission Control locale
 
 Interface locale permettant de créer/importer une mission, consulter ELITE, approuver une porte humaine, exécuter, interrompre, reprendre et exporter le dossier de preuve.
