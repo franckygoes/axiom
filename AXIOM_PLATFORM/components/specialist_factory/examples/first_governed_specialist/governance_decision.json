@@ -4,7 +4,7 @@
   "decision": "PASS",
   "freeze_authorized": true,
   "governance_authority": "AXIOM_GOVERNANCE_KERNEL_1_0",
-  "governance_decision_id": "sha256:4e50f3d1b8d3ae834fb1f569656e10bbed9a1684257fbdbe5be9038f792d0cfd",
+  "governance_decision_id": "sha256:c43daf345625225e8c1174785478b3ebf9bd7dbf11e87ae813bce82d22f25843",
   "governance_kernel_report": {
     "components": {
       "RC-001": {
@@ -179,21 +179,14 @@
         "policy_loader_trace": [
           {
             "details": {
-              "input_type": "PosixPath"
+              "input_type": "dict"
             },
             "event": "policy_source_received",
             "status": "SUCCESS"
           },
           {
-            "details": {
-              "file_path": "/Users/franckmelka/dev/axiom/AXIOM_PLATFORM/components/governance_kernel/data/policies.json"
-            },
-            "event": "policy_file_detected",
-            "status": "SUCCESS"
-          },
-          {
             "details": {},
-            "event": "policy_json_loaded",
+            "event": "policy_object_loaded",
             "status": "SUCCESS"
           },
           {

@@ -237,7 +237,7 @@ class SpecialistFactory:
         }
         kernel_report = execute_runtime(
             governance_case,
-            ROOT.parent / "governance_kernel" / "data" / "policies.json",
+            load_json(ROOT.parent / "governance_kernel" / "data" / "policies.json"),
         )
         kernel_decision = kernel_report.get("decision")
         kernel_valid = (

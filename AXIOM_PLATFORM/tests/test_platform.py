@@ -171,6 +171,13 @@ class SpecialistFactoryTests(unittest.TestCase):
             ["ANALYZE_SYNTHETIC_DOCUMENT_COHERENCE"],
         )
 
+    def test_governance_provenance_is_location_independent(self):
+        result = run_specialist_factory(specialist_mission())
+        governance = result["artifacts"]["governance_decision"]
+        serialized = json.dumps(governance, sort_keys=True)
+        self.assertNotIn(str(ROOT), serialized)
+        self.assertNotIn('"file_path"', serialized)
+
     def test_artifact_bindings_are_exact(self):
         result = run_specialist_factory(specialist_mission())
         artifacts = result["artifacts"]
@@ -302,6 +309,12 @@ class BoundedSpecialistExecutionTests(unittest.TestCase):
             item["execution"]["execution_authorization"]["decision"] == "ALLOW"
             for item in proof["executions"]
         ))
+
+    def test_execution_proof_is_location_independent(self):
+        proof = run_bounded_specialist_proof(self.frozen(), self.corpus())
+        serialized = json.dumps(proof, sort_keys=True)
+        self.assertNotIn(str(ROOT), serialized)
+        self.assertNotIn('"file_path"', serialized)
 
     def test_each_execution_is_local_audited_and_evidence_bound(self):
         proof = run_bounded_specialist_proof(self.frozen(), self.corpus())

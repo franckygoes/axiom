@@ -16,6 +16,14 @@ OPERATION = "ANALYZE_SYNTHETIC_DOCUMENT_COHERENCE"
 GENESIS_HASH = "sha256:" + ("0" * 64)
 
 
+def _governance_policy() -> Dict[str, Any]:
+    return json.loads(
+        (ROOT.parent / "governance_kernel" / "data" / "policies.json").read_text(
+            encoding="utf-8"
+        )
+    )
+
+
 def build_execution_request(
     frozen_specialist: Dict[str, Any], corpus: Dict[str, Any], case_id: str, request_id: str
 ) -> Dict[str, Any]:
@@ -207,7 +215,7 @@ def _govern_execution(request: Dict[str, Any], category: str) -> Dict[str, Any]:
     }
     return execute_runtime(
         governance_case,
-        ROOT.parent / "governance_kernel" / "data" / "policies.json",
+        _governance_policy(),
     )
 
 
@@ -234,7 +242,7 @@ def _govern_result(
     }
     return execute_runtime(
         governance_case,
-        ROOT.parent / "governance_kernel" / "data" / "policies.json",
+        _governance_policy(),
     )
 
 
