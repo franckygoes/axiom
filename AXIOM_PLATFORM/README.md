@@ -1,6 +1,6 @@
-# AXIOM Platform v0.4.0
+# AXIOM Platform v0.5.0-dev.1
 
-Statut : **release privée expérimentale vérifiée**
+Statut : **incrément de développement privé vérifiable**
 
 Publication publique : **non autorisée**
 
@@ -83,6 +83,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `axiom_platform/` : API d’orchestration canonique.
 - `components/prompty_planner/` : mission vers Hive Plan.
 - `components/elite_agent/` : évaluation sémantique avant planification.
+- `components/mission_registry/` : profils de missions emblématiques fermés.
 - `components/specialist_factory/` : mission vers spécialiste gouverné figé, puis exécution locale bornée par requête.
 - `components/ruche/` : exécution directe par agents gouvernés.
 - `components/prompt_kernel/` : compilation déterministe du Prompt Contract et risque déclaré.

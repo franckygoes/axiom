@@ -52,7 +52,7 @@ class ManifestTests(unittest.TestCase):
 
 class StructureTests(unittest.TestCase):
     def test_versions_are_explicit(self):
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.0")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.5.0-dev.1")
         self.assertEqual((ROOT / "components" / "governance_kernel" / "VERSION").read_text().strip(), "1.0.0")
         self.assertEqual((ROOT / "components" / "prompt_kernel" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "agent_core" / "VERSION").read_text().strip(), "0.1.0")
@@ -60,6 +60,7 @@ class StructureTests(unittest.TestCase):
         self.assertEqual((ROOT / "components" / "prompty_planner" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "specialist_factory" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "elite_agent" / "VERSION").read_text().strip(), "0.1.0")
+        self.assertEqual((ROOT / "components" / "mission_registry" / "VERSION").read_text().strip(), "0.1.0")
 
     def test_ruche_uses_shared_kernels(self):
         self.assertFalse((ROOT / "components" / "ruche" / "components").exists())
@@ -68,7 +69,7 @@ class StructureTests(unittest.TestCase):
 
     def test_lineage_is_structured_and_local_only(self):
         lineage = json.loads((ROOT / "lineage" / "SOURCE_LINEAGE.json").read_text(encoding="utf-8"))
-        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v0.4.0")
+        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v0.5.0-dev.1")
         self.assertFalse(lineage["constraints"]["publication"])
         self.assertFalse(lineage["constraints"]["network"])
         self.assertFalse(lineage["constraints"]["source_deletion"])

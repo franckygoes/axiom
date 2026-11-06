@@ -40,6 +40,8 @@ Porte de sortie : aucun Hive Plan n’est produit lorsque l’évaluation vaut `
 
 ### v0.5 — Registre de missions et démonstrations emblématiques
 
+État : **registre fermé v0.1 implémenté sur `develop/v0.5.0` ; corpus et preuves exécutables en cours.**
+
 Ajouter des profils versionnés sans topologie improvisée :
 
 - OSINT sur corpus figé, sourcé et légalement réutilisable ;
