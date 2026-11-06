@@ -44,12 +44,21 @@ class AxiomHive:
     def __init__(self, registry=None, policy=None, clock=None) -> None:
         self.registry = registry or build_registry()
         self.policy = copy.deepcopy(policy or load_json(ROOT / "policies" / "hive_policy_v0_1.json"))
+        if (
+            isinstance(self.policy, dict)
+            and "mission_profile" in self.policy
+            and "default_mission_profile" not in self.policy
+            and "mission_profiles" not in self.policy
+        ):
+            legacy_profile = self.policy.pop("mission_profile")
+            self.policy["default_mission_profile"] = legacy_profile
+            self.policy["mission_profiles"] = [legacy_profile]
         self.clock = clock or (lambda: "2026-08-21T00:00:00Z")
         self._validate_policy()
 
     def _validate_policy(self):
         required = {
-            "policy_id", "policy_version", "hive_id", "mission_profile",
+            "policy_id", "policy_version", "hive_id", "default_mission_profile", "mission_profiles",
             "input_contract", "input_message_type", "pipeline", "routes",
             "maximum_messages", "external_routes_allowed",
             "direct_agent_messages_required", "message_authentication", "message_integrity",
@@ -72,9 +81,16 @@ class AxiomHive:
             raise HiveError("HIVE_POLICY_ERROR", "Route topology or message budget is invalid")
         if self.policy.get("maximum_messages") != len(pipeline) + 1:
             raise HiveError("HIVE_POLICY_ERROR", "Message budget must match the fixed pipeline")
-        for field in ("hive_id", "mission_profile", "input_contract", "input_message_type"):
+        for field in ("hive_id", "default_mission_profile", "input_contract", "input_message_type"):
             if not isinstance(self.policy.get(field), str) or not self.policy[field].strip():
                 raise HiveError("HIVE_POLICY_ERROR", "%s is required" % field)
+        profiles = self.policy.get("mission_profiles")
+        if (
+            not isinstance(profiles, list) or not profiles or len(profiles) != len(set(profiles))
+            or any(not isinstance(item, str) or not item.strip() for item in profiles)
+            or self.policy["default_mission_profile"] not in profiles
+        ):
+            raise HiveError("HIVE_POLICY_ERROR", "Mission profile allow-list is invalid")
         if self.policy.get("message_authentication") != "HMAC-SHA256" or self.policy.get("message_integrity") != "SHA-256":
             raise HiveError("HIVE_POLICY_ERROR", "Message security policy is invalid")
 
@@ -85,9 +101,15 @@ class AxiomHive:
         )
         agent_runs = []
         active_plan_id = None
+        active_mission_profile = self.policy["default_mission_profile"]
         try:
             if hive_plan is not None:
-                active_plan_id = validate_hive_plan(hive_plan, case_file, self.policy, self.registry)["plan_id"]
+                candidate_profile = hive_plan.get("mission_profile") if isinstance(hive_plan, dict) else None
+                if candidate_profile in self.policy["mission_profiles"]:
+                    active_mission_profile = candidate_profile
+                validated_plan = validate_hive_plan(hive_plan, case_file, self.policy, self.registry)
+                active_plan_id = validated_plan["plan_id"]
+                active_mission_profile = validated_plan["mission_profile"]
             current = ledger.issue(
                 "HIVE_SYSTEM", self.policy["pipeline"][0], self.policy["input_message_type"],
                 copy.deepcopy(case_file),
@@ -106,7 +128,7 @@ class AxiomHive:
                     "agent_core_result": core_result,
                 })
                 if core_result["status"] != "COMPLETED" or not core_result["verified_steps"]:
-                    return self._result("SAFE_STOP", run_id, ledger, agent_runs, None, core_result["reason"], hive_plan_id=active_plan_id)
+                    return self._result("SAFE_STOP", run_id, ledger, agent_runs, None, core_result["reason"], hive_plan_id=active_plan_id, mission_profile=active_mission_profile)
                 output = core_result["verified_steps"][-1]["output"]
                 blueprint = self.registry.blueprint(agent_id)
                 current = ledger.issue(
@@ -114,24 +136,24 @@ class AxiomHive:
                 )
                 if len(ledger.messages()) > self.policy["maximum_messages"]:
                     raise HiveError("MESSAGE_BUDGET_EXCEEDED", "Hive message budget exceeded")
-            return self._result("COMPLETED", run_id, ledger, agent_runs, current["payload"], "PIPELINE_COMPLETED", hive_plan_id=active_plan_id)
+            return self._result("COMPLETED", run_id, ledger, agent_runs, current["payload"], "PIPELINE_COMPLETED", hive_plan_id=active_plan_id, mission_profile=active_mission_profile)
         except CoreError as error:
             status = "INTERRUPTED" if error.code == "EXECUTION_INTERRUPTED" else "SAFE_STOP"
             wrapped = HiveError(error.code, error.message, error.path or "")
-            return self._result(status, run_id, ledger, agent_runs, None, error.code, wrapped, active_plan_id)
+            return self._result(status, run_id, ledger, agent_runs, None, error.code, wrapped, active_plan_id, active_mission_profile)
         except HiveError as error:
-            return self._result("BLOCKED", run_id, ledger, agent_runs, None, error.code, error, active_plan_id)
+            return self._result("BLOCKED", run_id, ledger, agent_runs, None, error.code, error, active_plan_id, active_mission_profile)
         except Exception as error:
             wrapped = HiveError("HIVE_RUNTIME_ERROR", "%s: %s" % (type(error).__name__, error))
-            return self._result("FAILED", run_id, ledger, agent_runs, None, wrapped.code, wrapped, active_plan_id)
+            return self._result("FAILED", run_id, ledger, agent_runs, None, wrapped.code, wrapped, active_plan_id, active_mission_profile)
 
-    def _result(self, status, run_id, ledger, agent_runs, briefing, reason, error=None, hive_plan_id=None):
+    def _result(self, status, run_id, ledger, agent_runs, briefing, reason, error=None, hive_plan_id=None, mission_profile=None):
         messages = ledger.messages()
         return {
             "schema_version": "0.1",
             "hive_version": "0.1.0",
             "hive_id": self.policy["hive_id"],
-            "mission_profile": self.policy["mission_profile"],
+            "mission_profile": mission_profile or self.policy["default_mission_profile"],
             "run_id": run_id,
             "hive_plan_id": hive_plan_id,
             "status": status,

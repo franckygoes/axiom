@@ -1,7 +1,7 @@
 # AXIOM — Architecture actuelle
 
 Date : 6 novembre 2026
-Plateforme : `AXIOM_PLATFORM_v0.4.0`
+Plateforme : `AXIOM_PLATFORM_v0.5.0`
 Périmètre : local, sans publication, réseau, achat ou licence décidée
 
 ## Le repère le plus simple
@@ -55,14 +55,15 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 |---|---:|---|---|
 | Governance Kernel | 1.0.0 | Décision finale, règles, rapports, audit et Runtime historique | Exécutable et figé |
 | AXIOM ELITE Agent | 0.1.0 | Évalue mission et dossier avant planification ; expose omissions, contradictions, hypothèses et risques sous-déclarés | Exécutable, déterministe |
+| Mission Registry | 0.1.0 | Ferme les profils cyber, OSINT autorisé, marché historique et fraude synthétique | Registre et corpus exécutables |
 | Prompt Kernel | 0.1.0 | Compile un Prompt Contract et évalue six facteurs déclarés | Exécutable, déterministe |
 | Agent Core | 0.1.0 | Exécute une action autorisée, la vérifie et journalise | Exécutable et borné |
 | Local Stack | 0.1.0 | Banc d’intégration des trois kernels | Exécutable |
-| Ruche | 0.1.0 | Quatre agents spécialisés et messagerie directe gouvernée | Exécutable, profil fictif |
-| Prompty Planificateur | 0.1.0 | Mission structurée vers Hive Plan vérifié | Exécutable, un profil approuvé |
+| Ruche | 0.1.0 | Quatre agents spécialisés et messagerie directe gouvernée | Exécutable sur cinq profils fermés |
+| Prompty Planificateur | 0.1.0 | Mission structurée vers Hive Plan vérifié | Exécutable sur registre fermé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
 | Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
-| Plateforme active | 0.4.0 | Socle v0.3.0 + porte sémantique AXIOM ELITE avant Prompty | Release privée expérimentale vérifiée |
+| Plateforme active | 0.5.0 | Socle v0.4.0 + 4 profils et 16 scénarios de preuve | Release privée vérifiée |
 
 ## Où se trouve quoi
 
@@ -73,12 +74,14 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 |   |-- components/
 |   |   |-- prompty_planner/           mission -> plan
 |   |   |-- elite_agent/               mission + cas -> évaluation sémantique
+|   |   |-- mission_registry/           profils autorisés et frontières de domaine
 |   |   |-- ruche/                     plan -> agents -> briefing
 |   |   |-- prompt_kernel/             compilation et risque déclaré
 |   |   |-- agent_core/                action -> vérification -> audit
 |   |   |-- governance_kernel/         décision et Runtime historique
 |   |   `-- specialist_factory/        conception, gel et exécution locale bornée
 |   |-- integrations/local_stack/      banc d’intégration
+|   |-- examples/emblematic_missions/  4 corpus, 16 scénarios et preuves manifestées
 |   |-- docs/                           architecture et autorité
 |   |-- lineage/                        filiation des sources
 |   `-- tests/                          recettes plateforme
@@ -111,7 +114,7 @@ Le parcours de compatibilité rejoue les enveloppes historiques : `PROMPTY → A
 
 ## Ce qui n’est pas encore revendiqué
 
-La v0.3.0 n’est ni une Ruche générale, ni un système autonome de production. Elle ne possède pas encore de catalogue étendu de missions, mémoire experte persistante, reprise durable, identité cryptographique de production, connecteurs externes ou console Mission Control. Ces éléments restent des chantiers futurs et ne sont pas simulés dans la démonstration actuelle.
+La v0.5 n’est ni une Ruche générale, ni un système autonome de production. Elle possède quatre missions fermées et démontrées, mais pas encore de mémoire experte persistante, reprise durable, identité cryptographique de production, connecteurs externes ou console Mission Control. Ces éléments restent des chantiers futurs et ne sont pas simulés.
 
 ## Premier incrément v0.3.0
 

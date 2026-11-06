@@ -64,7 +64,8 @@ def run(command, cwd, extra_path=None, capture=False):
 def main():
     count = verify_manifest()
     for component in (
-        "governance_kernel", "prompt_kernel", "agent_core", "elite_agent", "prompty_planner"
+        "governance_kernel", "prompt_kernel", "agent_core", "elite_agent",
+        "mission_registry", "prompty_planner"
     ):
         folder = ROOT / "components" / component
         run([sys.executable, "verify_release.py"], folder)
@@ -79,8 +80,9 @@ def main():
         raise SystemExit(1)
     print(
         "AXIOM_PLATFORM_CHECK=PASS manifest_files=%d governance_tests=41 "
-        "prompt_tests=50 agent_tests=53 elite_tests=16 prompty_tests=31 hive_tests=28 "
-        "stack_tests=16 platform_tests=49 release_tests=8 tests_total=292"
+        "prompt_tests=50 agent_tests=53 elite_tests=16 mission_registry_tests=12 "
+        "prompty_tests=33 hive_tests=28 stack_tests=16 platform_tests=57 "
+        "release_tests=8 tests_total=314"
         % count
     )
 

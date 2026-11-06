@@ -40,6 +40,8 @@ Porte de sortie : aucun Hive Plan n’est produit lorsque l’évaluation vaut `
 
 ### v0.5 — Registre de missions et démonstrations emblématiques
 
+État : **gelé en release privée `v0.5.0`** après recette locale, clean-room, 16 scénarios de preuve et CI GitHub vertes.
+
 Ajouter des profils versionnés sans topologie improvisée :
 
 - OSINT sur corpus figé, sourcé et légalement réutilisable ;
@@ -48,6 +50,8 @@ Ajouter des profils versionnés sans topologie improvisée :
 - cohérence documentaire et fraude synthétique.
 
 Chaque démonstration doit inclure un cas nominal, un cas ambigu, une contradiction et une tentative d’altération.
+
+Preuve actuelle : les quatre profils passent `NOMINAL`, s'arrêtent sur `AMBIGUOUS`, conservent `CONTRADICTION` en `REVIEW` et bloquent `TAMPER` avant le premier message.
 
 ### v0.6 — Persistance et reprise
 

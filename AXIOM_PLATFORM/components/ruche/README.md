@@ -32,7 +32,7 @@ Le routeur ne produit aucune décision métier et ne réécrit aucun contenu. Il
 - son authentification HMAC-SHA256 ;
 - la continuité de la chaîne.
 
-Le moteur accepte plusieurs politiques explicites, mais chaque politique doit déclarer un profil, un contrat d'entrée, un type de message initial, une séquence complète et les routes linéaires exactes. Le registre d'agents doit correspondre exactement à cette séquence ; aucun ajout dynamique n'est permis.
+Le moteur accepte une liste fermée de profils par politique, un profil par défaut pour la compatibilité sans plan, un contrat d'entrée, un type de message initial, une séquence complète et les routes linéaires exactes. Le registre d'agents doit correspondre exactement à cette séquence ; aucun ajout dynamique n'est permis. Les anciennes politiques au champ singulier sont normalisées sans élargir leur autorité.
 
 ## Démonstration
 

@@ -10,6 +10,8 @@ from pathlib import Path
 from axiom_platform import (
     derive_governance_category,
     execute_legacy_chain,
+    load_emblematic_corpus,
+    run_emblematic_proof_suite,
     run_governed_hive,
     run_planned_governed_hive,
     run_bounded_specialist_execution,
@@ -169,6 +171,62 @@ class PlannedGovernedHiveTests(unittest.TestCase):
         first = run_planned_governed_hive(mission(), case_file())
         second = run_planned_governed_hive(mission(), case_file())
         self.assertEqual(first, second)
+
+
+class EmblematicMissionProofTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.corpus = load_emblematic_corpus()
+        cls.result = run_emblematic_proof_suite()
+
+    def test_closed_corpus_contains_exactly_four_profiles(self):
+        self.assertEqual(len(self.corpus["missions"]), 4)
+        self.assertEqual(len({item["profile_id"] for item in self.corpus["missions"]}), 4)
+
+    def test_suite_passes_all_sixteen_scenarios(self):
+        self.assertEqual(self.result["status"], "PASS")
+        self.assertEqual(self.result["profile_count"], 4)
+        self.assertEqual(self.result["scenario_count"], 16)
+        self.assertTrue(all(item["status"] == "PASS" for item in self.result["proofs"]))
+
+    def test_every_profile_proves_the_required_scenario_set(self):
+        required = {"NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"}
+        for proof in self.result["proofs"]:
+            self.assertEqual(set(proof["scenarios"]), required)
+            self.assertEqual(set(proof["scenario_checks"]), required)
+            self.assertTrue(all(proof["scenario_checks"].values()))
+
+    def test_nominal_runs_are_bound_allowed_and_chain_verified(self):
+        for proof in self.result["proofs"]:
+            scenario = proof["scenarios"]["NOMINAL"]
+            self.assertEqual(scenario["elite_status"], "PASS")
+            self.assertEqual(scenario["hive_decision"], "PASS")
+            self.assertEqual(scenario["governance_decision"], "ALLOW")
+            self.assertTrue(scenario["hive_plan_bound"])
+            self.assertTrue(scenario["message_chain_verified"])
+
+    def test_ambiguity_stops_before_the_ruche(self):
+        for proof in self.result["proofs"]:
+            scenario = proof["scenarios"]["AMBIGUOUS"]
+            self.assertEqual(scenario["planner_status"], "NEEDS_INPUT")
+            self.assertIsNone(scenario["hive_status"])
+
+    def test_contradiction_is_preserved_for_human_review(self):
+        for proof in self.result["proofs"]:
+            scenario = proof["scenarios"]["CONTRADICTION"]
+            self.assertEqual(scenario["hive_decision"], "REVIEW")
+            self.assertEqual(scenario["governance_decision"], "REVIEW")
+
+    def test_tamper_is_blocked_before_first_message(self):
+        for proof in self.result["proofs"]:
+            scenario = proof["scenarios"]["TAMPER"]
+            self.assertEqual(scenario["hive_status"], "BLOCKED")
+            self.assertEqual(scenario["hive_reason"], "HIVE_PLAN_INPUT_ERROR")
+            self.assertEqual(scenario["message_count"], 0)
+            self.assertEqual(scenario["governance_decision"], "BLOCK")
+
+    def test_fixed_corpus_proof_is_deterministic(self):
+        self.assertEqual(self.result, run_emblematic_proof_suite())
 
 
 class SpecialistFactoryTests(unittest.TestCase):

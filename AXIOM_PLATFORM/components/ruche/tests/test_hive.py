@@ -222,7 +222,8 @@ class RegistryAndPolicyTests(unittest.TestCase):
 
     def test_plan_cannot_be_reused_under_another_profile_policy(self):
         policy = json.loads((ROOT / "policies" / "hive_policy_v0_1.json").read_text(encoding="utf-8"))
-        policy["mission_profile"] = "DOCUMENT_COHERENCE_AUDIT_V0_1"
+        policy["mission_profiles"] = ["DOCUMENT_COHERENCE_AUDIT_V0_1"]
+        policy["default_mission_profile"] = "DOCUMENT_COHERENCE_AUDIT_V0_1"
         result = AxiomHive(policy=policy).run(case_file(), hive_plan=valid_plan())
         self.assertEqual(result["status"], "BLOCKED")
         self.assertEqual(result["error"]["code"], "HIVE_PLAN_PROFILE_ERROR")

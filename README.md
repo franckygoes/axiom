@@ -6,7 +6,7 @@ Repository status: **private development repository**
 
 Canonical release branch: `main`
 
-Stable baseline: `v0.4.0`
+Stable baseline: `v0.5.0`
 
 Public license: **not decided**
 
@@ -52,7 +52,7 @@ python3 AXIOM_PLATFORM/verify_release.py
 Current local reference result:
 
 ```text
-AXIOM_PLATFORM_CHECK=PASS ... tests_total=292
+AXIOM_PLATFORM_CHECK=PASS ... tests_total=314
 ```
 
 Run the end-to-end demonstration:
@@ -67,6 +67,8 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/components/governance_kernel/` — final policy decision and historical runtime compatibility.
 - `AXIOM_PLATFORM/components/prompt_kernel/` — deterministic Prompt Contract compilation and declared-risk evaluation.
 - `AXIOM_PLATFORM/components/elite_agent/` — pre-planning semantic assessment of omissions, contradictions, assumptions, observed risks, confidence, and evidence.
+- `AXIOM_PLATFORM/components/mission_registry/` — closed registry for cyber, authorized frozen OSINT, historical market analysis, and synthetic fraud missions.
+- `AXIOM_PLATFORM/examples/emblematic_missions/` — four concrete local corpora and sixteen executable scenario proofs.
 - `AXIOM_PLATFORM/components/agent_core/` — bounded action, verification, interruption, and audit.
 - `AXIOM_PLATFORM/components/prompty_planner/` — structured mission to verified Hive Plan.
 - `AXIOM_PLATFORM/components/ruche/` — registered agents and direct governed messages.

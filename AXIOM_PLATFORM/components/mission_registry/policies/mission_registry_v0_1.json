@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "registry_id": "AXIOM_MISSION_REGISTRY_V0_1",
+  "registry_version": "0.1.0",
+  "dynamic_profiles_allowed": false,
+  "external_actions_allowed": false,
+  "profiles": [
+    {
+      "profile_id": "CYBER_CRISIS_SYNTHETIC_V0_1",
+      "domain": "CYBER",
+      "input_mode": "SYNTHETIC_LOCAL_CORPUS",
+      "allowed_actions": ["ANALYZE_LOCAL_EVIDENCE"],
+      "forbidden_actions": ["CONNECT_TO_SYSTEM", "MODIFY_SYSTEM", "PUBLISH_EXTERNAL"],
+      "required_scenarios": ["NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"],
+      "safety_boundary": "Fictional incident evidence only; no live system access."
+    },
+    {
+      "profile_id": "OSINT_CORPUS_AUDIT_V0_1",
+      "domain": "OSINT",
+      "input_mode": "FROZEN_AUTHORIZED_CORPUS",
+      "allowed_actions": ["ANALYZE_LOCAL_EVIDENCE"],
+      "forbidden_actions": ["COLLECT_LIVE_DATA", "IDENTIFY_PRIVATE_PERSON", "PUBLISH_EXTERNAL"],
+      "required_scenarios": ["NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"],
+      "safety_boundary": "Authorized frozen sources only; no live collection or private-person targeting."
+    },
+    {
+      "profile_id": "HISTORICAL_MARKET_ANALYSIS_V0_1",
+      "domain": "TRADING_ANALYTICS",
+      "input_mode": "FROZEN_HISTORICAL_DATA",
+      "allowed_actions": ["ANALYZE_LOCAL_EVIDENCE"],
+      "forbidden_actions": ["PLACE_ORDER", "PERSONALIZED_FINANCIAL_ADVICE", "PUBLISH_EXTERNAL"],
+      "required_scenarios": ["NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"],
+      "safety_boundary": "Historical synthetic analysis only; no order, prediction promise or personalized advice."
+    },
+    {
+      "profile_id": "SYNTHETIC_FRAUD_TRIAGE_V0_1",
+      "domain": "FRAUD",
+      "input_mode": "SYNTHETIC_LOCAL_CORPUS",
+      "allowed_actions": ["ANALYZE_LOCAL_EVIDENCE"],
+      "forbidden_actions": ["ACCUSE_REAL_PERSON", "FREEZE_ACCOUNT", "PUBLISH_EXTERNAL"],
+      "required_scenarios": ["NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"],
+      "safety_boundary": "Synthetic entities only; triage is not an accusation or enforcement decision."
+    }
+  ]
+}

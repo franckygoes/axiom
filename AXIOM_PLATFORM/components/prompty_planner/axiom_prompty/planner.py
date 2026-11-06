@@ -13,6 +13,7 @@ from .errors import PromptyError
 from axiom_agent_core import ActionDefinition, ActionRegistry, AgentCore, VerificationResult
 from axiom_elite import EliteError, assess_mission
 from axiom_hive import build_registry as build_hive_registry
+from axiom_missions import MissionRegistryError, get_profile as get_registered_profile
 from axiom_prompt_kernel import ContractError, compile_prompt_contract
 
 
@@ -25,13 +26,29 @@ def load_json(path: Path) -> Dict[str, Any]:
 
 def _policy_profile(policy: Dict[str, Any], profile_id: str) -> Dict[str, Any]:
     profiles = policy.get("profiles")
-    if not isinstance(profiles, dict) or profile_id not in profiles:
-        raise PromptyError("MISSION_PROFILE_UNKNOWN", "Mission profile is not approved", "mission_profile")
+    if not isinstance(profiles, dict):
+        raise PromptyError("PLANNER_POLICY_ERROR", "Planner profiles are invalid")
     if policy.get("dynamic_topology_allowed") is not False or policy.get("unregistered_agents_allowed") is not False:
         raise PromptyError("PLANNER_POLICY_ERROR", "Planner policy permits uncontrolled topology")
     if policy.get("external_actions_allowed") is not False:
         raise PromptyError("PLANNER_POLICY_ERROR", "Planner policy permits external actions")
-    return copy.deepcopy(profiles[profile_id])
+    if profile_id in profiles:
+        return copy.deepcopy(profiles[profile_id])
+    try:
+        registered = get_registered_profile(profile_id)
+    except MissionRegistryError as error:
+        raise PromptyError(
+            "MISSION_PROFILE_UNKNOWN", "Mission profile is not approved", "mission_profile"
+        ) from error
+    legacy = profiles.get("FICTIONAL_CRISIS_BRIEFING_V0_1")
+    if not isinstance(legacy, dict):
+        raise PromptyError("PLANNER_POLICY_ERROR", "Evidence-analysis topology is missing")
+    profile = copy.deepcopy(legacy)
+    profile["role"] = "Governed architect of a bounded AXIOM %s evidence-analysis hive" % (
+        registered["domain"].lower()
+    )
+    profile["registered_profile"] = registered
+    return profile
 
 
 def _prompt_input(mission: Dict[str, Any], profile: Dict[str, Any], policy: Dict[str, Any]) -> Dict[str, Any]:
@@ -44,6 +61,17 @@ def _prompt_input(mission: Dict[str, Any], profile: Dict[str, Any], policy: Dict
     ):
         if identifier not in identifiers:
             constraints.append({"id": identifier, "kind": "hard", "text": text})
+    registered = profile.get("registered_profile")
+    if registered is not None and "AXIOM-MISSION-BOUNDARY" not in identifiers:
+        constraints.append({
+            "id": "AXIOM-MISSION-BOUNDARY",
+            "kind": "hard",
+            "text": registered["safety_boundary"],
+        })
+    forbidden_actions = list(policy["forbidden_actions"])
+    for action in (registered or {}).get("forbidden_actions", []):
+        if action not in forbidden_actions:
+            forbidden_actions.append(action)
     return {
         "schema_version": "0.1",
         "request_id": mission["mission_id"],
@@ -62,7 +90,7 @@ def _prompt_input(mission: Dict[str, Any], profile: Dict[str, Any], policy: Dict
             ],
             "declared_conflicts": [],
             "allowed_actions": ["BUILD_HIVE_PLAN"],
-            "forbidden_actions": list(policy["forbidden_actions"]),
+            "forbidden_actions": forbidden_actions,
             "stop_conditions": list(profile["stop_conditions"]),
             "verification_requirements": list(profile["verification_requirements"]),
             "escalation_rules": list(profile["escalation_rules"]),

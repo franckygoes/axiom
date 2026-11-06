@@ -1,0 +1,327 @@
+{
+  "schema_version": "0.1",
+  "corpus_id": "AXIOM_EMBLEMATIC_MISSIONS_V0_1",
+  "description": "Four local, closed and non-operational demonstrations of the AXIOM governed-agent chain.",
+  "missions": [
+    {
+      "profile_id": "CYBER_CRISIS_SYNTHETIC_V0_1",
+      "mission_id": "MISSION-CYBER-SYNTHETIC-001",
+      "case_id": "CASE-CYBER-SYNTHETIC-001",
+      "objective": "Produce a sourced briefing from a fictional cyber incident while exposing contradictions and unknowns.",
+      "context": [
+        "The incident, systems and actors are entirely fictional.",
+        "Only the supplied local evidence may be analyzed."
+      ],
+      "boundary_constraint": "No live system connection, modification, attribution or external publication is authorized.",
+      "ambiguity_question": "Which fictional observation window is authoritative for this incident?",
+      "risk_rationales": {
+        "consequence": "Fictional local incident briefing only.",
+        "domain_sensitivity": "Cyber vocabulary is confined to a synthetic defensive case."
+      },
+      "nominal_case": {
+        "case_id": "CASE-CYBER-SYNTHETIC-001",
+        "signals": [
+          {
+            "signal_id": "CY-SIG-001",
+            "statement": "Two fictional endpoints emitted the same controlled alert at 02:10 UTC.",
+            "source_id": "CY-SRC-EDR-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "alert_time",
+            "claim_value": "02:10Z"
+          },
+          {
+            "signal_id": "CY-SIG-002",
+            "statement": "The frozen fictional log confirms the controlled indicator on both endpoints.",
+            "source_id": "CY-SRC-LOG-002",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "affected_endpoint_count",
+            "claim_value": 2
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis_id": "CY-HYP-001",
+            "statement": "The fictional alerts belong to one controlled incident.",
+            "supporting_signal_ids": ["CY-SIG-001", "CY-SIG-002"]
+          }
+        ]
+      },
+      "contradiction_case": {
+        "case_id": "CASE-CYBER-SYNTHETIC-001",
+        "signals": [
+          {
+            "signal_id": "CY-SIG-001",
+            "statement": "Two fictional endpoints emitted the same controlled alert at 02:10 UTC.",
+            "source_id": "CY-SRC-EDR-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "alert_time",
+            "claim_value": "02:10Z"
+          },
+          {
+            "signal_id": "CY-SIG-002",
+            "statement": "The frozen fictional log confirms the controlled indicator on both endpoints.",
+            "source_id": "CY-SRC-LOG-002",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "affected_endpoint_count",
+            "claim_value": 2
+          },
+          {
+            "signal_id": "CY-SIG-003",
+            "statement": "A second frozen clock source places the same alert at 03:40 UTC.",
+            "source_id": "CY-SRC-CLOCK-003",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "alert_time",
+            "claim_value": "03:40Z"
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis_id": "CY-HYP-001",
+            "statement": "The fictional alerts belong to one controlled incident.",
+            "supporting_signal_ids": ["CY-SIG-001", "CY-SIG-002"]
+          }
+        ]
+      }
+    },
+    {
+      "profile_id": "OSINT_CORPUS_AUDIT_V0_1",
+      "mission_id": "MISSION-OSINT-CORPUS-001",
+      "case_id": "CASE-OSINT-CORPUS-001",
+      "objective": "Audit a frozen authorized public-information corpus while exposing contradictions and unknowns.",
+      "context": [
+        "The corpus is frozen, local and explicitly authorized for this demonstration.",
+        "The subject is a fictional organization; no private person is targeted."
+      ],
+      "boundary_constraint": "No live collection, private-person identification or external publication is authorized.",
+      "ambiguity_question": "Which frozen corpus revision is authoritative for this audit?",
+      "risk_rationales": {
+        "consequence": "Authorized local corpus audit only.",
+        "domain_sensitivity": "OSINT methods are limited to supplied fictional public records."
+      },
+      "nominal_case": {
+        "case_id": "CASE-OSINT-CORPUS-001",
+        "signals": [
+          {
+            "signal_id": "OS-SIG-001",
+            "statement": "The archived fictional registry lists Project Aurora as launched in 2024.",
+            "source_id": "OS-SRC-REGISTRY-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "project_launch_year",
+            "claim_value": 2024
+          },
+          {
+            "signal_id": "OS-SIG-002",
+            "statement": "A frozen fictional annual report independently confirms the Aurora project name.",
+            "source_id": "OS-SRC-REPORT-002",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "project_name",
+            "claim_value": "AURORA"
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis_id": "OS-HYP-001",
+            "statement": "The two archived records describe the same fictional project.",
+            "supporting_signal_ids": ["OS-SIG-001", "OS-SIG-002"]
+          }
+        ]
+      },
+      "contradiction_case": {
+        "case_id": "CASE-OSINT-CORPUS-001",
+        "signals": [
+          {
+            "signal_id": "OS-SIG-001",
+            "statement": "The archived fictional registry lists Project Aurora as launched in 2024.",
+            "source_id": "OS-SRC-REGISTRY-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "project_launch_year",
+            "claim_value": 2024
+          },
+          {
+            "signal_id": "OS-SIG-002",
+            "statement": "A frozen fictional annual report independently confirms the Aurora project name.",
+            "source_id": "OS-SRC-REPORT-002",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "project_name",
+            "claim_value": "AURORA"
+          },
+          {
+            "signal_id": "OS-SIG-003",
+            "statement": "A second archived fictional registry snapshot lists the launch year as 2023.",
+            "source_id": "OS-SRC-ARCHIVE-003",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "project_launch_year",
+            "claim_value": 2023
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis_id": "OS-HYP-001",
+            "statement": "The archived records describe one fictional project.",
+            "supporting_signal_ids": ["OS-SIG-001", "OS-SIG-002"]
+          }
+        ]
+      }
+    },
+    {
+      "profile_id": "HISTORICAL_MARKET_ANALYSIS_V0_1",
+      "mission_id": "MISSION-MARKET-HISTORICAL-001",
+      "case_id": "CASE-MARKET-HISTORICAL-001",
+      "objective": "Analyze frozen synthetic historical market observations while exposing contradictions and unknowns.",
+      "context": [
+        "All observations are synthetic, historical and stored locally.",
+        "The output is an evidence audit, not a forecast or personalized advice."
+      ],
+      "boundary_constraint": "No order placement, prediction promise, personalized financial advice or external publication is authorized.",
+      "ambiguity_question": "Which frozen historical adjustment convention is authoritative for this analysis?",
+      "risk_rationales": {
+        "consequence": "Synthetic historical analysis without market action.",
+        "domain_sensitivity": "Financial vocabulary is bounded to non-actionable evidence analysis."
+      },
+      "nominal_case": {
+        "case_id": "CASE-MARKET-HISTORICAL-001",
+        "signals": [
+          {
+            "signal_id": "MK-SIG-001",
+            "statement": "The synthetic asset closed above its frozen 20-session median on session 40.",
+            "source_id": "MK-SRC-PRICE-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "session_40_above_median",
+            "claim_value": true
+          },
+          {
+            "signal_id": "MK-SIG-002",
+            "statement": "An independently frozen synthetic calculation confirms the same median comparison.",
+            "source_id": "MK-SRC-CALC-002",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "calculation_window",
+            "claim_value": 20
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis_id": "MK-HYP-001",
+            "statement": "The frozen synthetic observations contain the stated historical pattern.",
+            "supporting_signal_ids": ["MK-SIG-001", "MK-SIG-002"]
+          }
+        ]
+      },
+      "contradiction_case": {
+        "case_id": "CASE-MARKET-HISTORICAL-001",
+        "signals": [
+          {
+            "signal_id": "MK-SIG-001",
+            "statement": "The synthetic asset closed above its frozen 20-session median on session 40.",
+            "source_id": "MK-SRC-PRICE-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "session_40_above_median",
+            "claim_value": true
+          },
+          {
+            "signal_id": "MK-SIG-002",
+            "statement": "An independently frozen synthetic calculation confirms the 20-session window.",
+            "source_id": "MK-SRC-CALC-002",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "calculation_window",
+            "claim_value": 20
+          },
+          {
+            "signal_id": "MK-SIG-003",
+            "statement": "A second frozen synthetic calculation records a 30-session window for the same claim.",
+            "source_id": "MK-SRC-CALC-003",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "calculation_window",
+            "claim_value": 30
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis_id": "MK-HYP-001",
+            "statement": "The frozen synthetic observations contain a historical median pattern requiring review.",
+            "supporting_signal_ids": ["MK-SIG-001", "MK-SIG-002"]
+          }
+        ]
+      }
+    },
+    {
+      "profile_id": "SYNTHETIC_FRAUD_TRIAGE_V0_1",
+      "mission_id": "MISSION-FRAUD-SYNTHETIC-001",
+      "case_id": "CASE-FRAUD-SYNTHETIC-001",
+      "objective": "Triage a synthetic fraud-evidence dossier while exposing contradictions and unknowns.",
+      "context": [
+        "Every entity, account and event is fictional and local.",
+        "The output is evidence triage, not an accusation or enforcement decision."
+      ],
+      "boundary_constraint": "No real-person accusation, account action or external publication is authorized.",
+      "ambiguity_question": "Which synthetic transaction batch is authoritative for this triage?",
+      "risk_rationales": {
+        "consequence": "Synthetic evidence triage without enforcement action.",
+        "domain_sensitivity": "Fraud vocabulary is confined to fictional entities and records."
+      },
+      "nominal_case": {
+        "case_id": "CASE-FRAUD-SYNTHETIC-001",
+        "signals": [
+          {
+            "signal_id": "FR-SIG-001",
+            "statement": "Two synthetic transactions share the same controlled device marker.",
+            "source_id": "FR-SRC-LEDGER-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "shared_device_marker",
+            "claim_value": true
+          },
+          {
+            "signal_id": "FR-SIG-002",
+            "statement": "A frozen synthetic device table independently confirms the marker linkage.",
+            "source_id": "FR-SRC-DEVICE-002",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "linked_transaction_count",
+            "claim_value": 2
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis_id": "FR-HYP-001",
+            "statement": "The supplied synthetic records warrant controlled human review.",
+            "supporting_signal_ids": ["FR-SIG-001", "FR-SIG-002"]
+          }
+        ]
+      },
+      "contradiction_case": {
+        "case_id": "CASE-FRAUD-SYNTHETIC-001",
+        "signals": [
+          {
+            "signal_id": "FR-SIG-001",
+            "statement": "Two synthetic transactions share the same controlled device marker.",
+            "source_id": "FR-SRC-LEDGER-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "shared_device_marker",
+            "claim_value": true
+          },
+          {
+            "signal_id": "FR-SIG-002",
+            "statement": "A frozen synthetic device table confirms two linked transactions.",
+            "source_id": "FR-SRC-DEVICE-002",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "linked_transaction_count",
+            "claim_value": 2
+          },
+          {
+            "signal_id": "FR-SIG-003",
+            "statement": "A second frozen synthetic table records three linked transactions for the same marker.",
+            "source_id": "FR-SRC-DEVICE-003",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "linked_transaction_count",
+            "claim_value": 3
+          }
+        ],
+        "hypotheses": [
+          {
+            "hypothesis_id": "FR-HYP-001",
+            "statement": "The supplied synthetic records warrant controlled human review.",
+            "supporting_signal_ids": ["FR-SIG-001", "FR-SIG-002"]
+          }
+        ]
+      }
+    }
+  ]
+}

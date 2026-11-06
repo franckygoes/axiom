@@ -30,7 +30,7 @@ def validate_hive_plan(
     expected_id = digest({key: value for key, value in plan.items() if key != "plan_id"})
     if plan.get("plan_id") != expected_id:
         raise HiveError("HIVE_PLAN_INTEGRITY_ERROR", "Hive Plan digest is invalid", "plan_id")
-    if plan.get("mission_profile") != policy["mission_profile"]:
+    if plan.get("mission_profile") not in policy["mission_profiles"]:
         raise HiveError("HIVE_PLAN_PROFILE_ERROR", "Hive Plan profile is not supported", "mission_profile")
     if not isinstance(plan.get("mission_id"), str) or not plan["mission_id"].strip():
         raise HiveError("HIVE_PLAN_CONTRACT_ERROR", "mission_id is required", "mission_id")
