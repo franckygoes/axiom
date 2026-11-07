@@ -1,9 +1,9 @@
 {
   "corpus_id": "AXIOM_EMBLEMATIC_MISSIONS_V0_2",
   "corpus_manifest_digest": "sha256:2e2b938a027515b6396eeee0b3d5c47e53022205402cf0b0007a968c980936dd",
-  "platform_version": "1.0.0",
+  "platform_version": "1.1.0",
   "profile_count": 4,
-  "proof_suite_digest": "sha256:20f246b36cc44d9d4f4e45f3206e1a5c2909c1b1831550c0f6101d4fefd6cbf1",
+  "proof_suite_digest": "sha256:5926d3c57528792766845c534a74b142b4999250de7ce60b9ba73b3348beac5c",
   "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_2",
   "proofs": [
     {

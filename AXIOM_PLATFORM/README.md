@@ -1,6 +1,6 @@
-# AXIOM Platform v1.0.0
+# AXIOM Platform v1.1.0
 
-Statut : **release privée v1.0 gelée**
+Statut : **release privée v1.1 gelée**
 
 Publication publique : **non autorisée**
 
@@ -11,7 +11,10 @@ Réseau, achat, API et action externe : **aucun**
 
 ## Objet
 
-Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. L’incrément v0.5 préserve les releases privées précédentes et ajoute quatre missions emblématiques exécutables sur des corpus locaux fermés.
+Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. La v1.1
+préserve la release privée v1.0 et renforce trois preuves : dossiers métier liés
+à leurs sources, reprise inter-processus sans rejeu silencieux et inspection
+opérateur complète dans Mission Control v0.2.
 
 Le nouvel incrément exécute :
 
@@ -116,7 +119,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `docs/INSTALLATION.md` : installation sans dépendance tierce.
 - `docs/OPERATING_GUIDE.md` : parcours opérateur complet.
 - `docs/SECURITY_MODEL.md` : frontières, menaces couvertes et hors périmètre.
-- `release/ACCEPTANCE_V1.json` : contrat structuré d'acceptation v1.0.
+- `release/ACCEPTANCE_V1.json` : contrat structuré d'acceptation v1.1.
 
 ## Limites assumées
 

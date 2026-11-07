@@ -4,7 +4,7 @@
 
 Date de référence : 7 novembre 2026
 
-Statut : candidat privé `v1.1.0` sur branche de développement. Ce document ne
+Statut : release privée `v1.1.0`. Ce document ne
 constitue ni une publication publique, ni une décision de licence, ni une
 autorisation d'usage opérationnel.
 
@@ -22,7 +22,7 @@ Un agent peut analyser, contredire ou synthétiser sans recevoir le droit de
 modifier sa mission, d'inventer une route, d'élargir ses permissions ou de
 déclencher une action externe.
 
-Le candidat v1.1 transforme cette doctrine en mode opératoire vérifiable :
+La release v1.1 transforme cette doctrine en mode opératoire vérifiable :
 
 - quatre dossiers locaux matérialisent des cas cyber, OSINT, marché historique
   et fraude synthétique ;
@@ -340,7 +340,7 @@ Un agent peut donc terminer avec succès tandis que Governance Kernel répond
 - action réelle de marché, collecte OSINT en direct, remédiation cyber,
   accusation de fraude, publication ou contact de tiers.
 
-## 10. Vérification du candidat v1.1
+## 10. Vérification de la release v1.1
 
 La recette canonique exécute 406 tests :
 
@@ -362,7 +362,7 @@ La recette canonique exécute 406 tests :
 
 La recette vérifie aussi :
 
-- 319 fichiers couverts par le manifeste de plateforme ;
+- 320 fichiers couverts par le manifeste de plateforme ;
 - quatorze sources, quatre dossiers et seize scénarios métier ;
 - dix scénarios de résilience inter-processus ;
 - la démonstration de bout en bout ;
@@ -387,7 +387,7 @@ revendication afin d'éviter quatre confusions :
 
 ## 12. Ce qu'AXIOM v1.1 n'est pas
 
-Le candidat v1.1 n'est pas :
+La release v1.1 n'est pas :
 
 - un système d'identité ou d'autorisation de production ;
 - une plateforme SaaS ou multi-utilisateur ;
@@ -425,8 +425,8 @@ Le dépôt reste privé et contrôlé par son propriétaire. Aucune licence publ
 n'est décidée. Le stockage privé sur GitHub n'est ni une publication ni une
 autorisation de redistribution.
 
-La v1.1 ne sera une release qu'après la porte 5 : recette finale, alignement
-branche-commit-manifestes, tag annoté et CI verte. Une éventuelle ouverture
+La v1.1 a franchi la porte 5 par recette finale, alignement des manifestes,
+clean-room, tag annoté et CI privée multi-Python. Une éventuelle ouverture
 publique exigera séparément une décision de licence et une revue de sécurité.
 
 ## Conclusion

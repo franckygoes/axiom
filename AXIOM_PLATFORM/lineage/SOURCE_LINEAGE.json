@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
-  "generated_date": "2026-11-06",
-  "platform": "AXIOM_PLATFORM_v1.0.0",
+  "generated_date": "2026-11-07",
+  "platform": "AXIOM_PLATFORM_v1.1.0",
   "sources": [
     {
       "id": "HISTORICAL_RUNTIME_DOCUMENTS",
@@ -62,13 +62,13 @@
     },
     {
       "id": "RUN_JOURNAL",
-      "version": "0.2.0",
-      "relationship": "AUTHENTICATED_LOCAL_PERSISTENCE_INTERRUPTION_HUMAN_APPROVAL_AND_VERSION_BOUND_RESUME"
+      "version": "0.3.0",
+      "relationship": "AUTHENTICATED_LOCAL_PERSISTENCE_CROSS_PROCESS_RECOVERY_AND_ANTI_REPLAY"
     },
     {
       "id": "MISSION_CONTROL",
-      "version": "0.1.0",
-      "relationship": "LOOPBACK_ONLY_OPERATOR_APPLICATION_OVER_CANONICAL_PERSISTENT_RUNTIME"
+      "version": "0.2.0",
+      "relationship": "LOOPBACK_ONLY_OPERATOR_APPLICATION_WITH_EXACT_RECOVERY_AND_VERIFIED_PROOF_EXPORT"
     },
     {
       "id": "SPECIALIST_FACTORY",

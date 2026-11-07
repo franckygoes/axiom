@@ -2,7 +2,7 @@
 
 Date de référence : 7 novembre 2026
 
-Statut : candidat privé sur `develop/v1.1.0`, sans publication ni licence
+Statut : release privée `v1.1.0`, sans publication ni licence
 publique.
 
 ## Règle de lecture
@@ -37,7 +37,7 @@ d'implémentation.
 | AX-17 | Mission Control écoute exclusivement sur loopback et protège les mutations. | serveur `components/mission_control/axiom_mission_control/server.py` | `test_external_bind_address_is_rejected`, `test_nonlocal_host_header_is_forbidden`, `test_mutation_without_session_token_is_forbidden` | Le jeton local n'est ni une identité forte ni un contrôle multi-utilisateur. |
 | AX-18 | Mission Control rend visibles dossier, empreintes, agents, messages, portes et anti-rejeu. | API `inspect` et interface locale v0.2 | `test_inspection_exposes_dossier_hashes_and_authenticated_timeline`, `test_hive_agents_and_direct_messages_remain_auditable`, contrôle visuel | L'interface est un poste mono-opérateur local, pas un service distant. |
 | AX-19 | L'export de preuve est vérifié, autonome, sans clé et sans chemin propriétaire. | route `/api/runs/:id/export` et `bundle_digest` | `test_verified_export_is_self_contained_and_key_free` et `test_http_export_has_download_contract_and_verified_bundle` | Sans la clé conservée séparément, un tiers ne peut pas ré-authentifier les HMAC du journal. |
-| AX-20 | Le candidat courant passe 406 tests sous Python 3.10 à 3.14, une clean-room et la CI privée. | `verify_release.py`, manifestes, workflow `.github/workflows/ci.yml` | recette locale, `git archive` et matrice CI du commit candidat | La recette ne certifie ni l'OS hôte, ni un usage réglementé, ni une future modification. |
+| AX-20 | La release passe 406 tests sous Python 3.10 à 3.14, une clean-room et la CI privée. | `verify_release.py`, manifestes, workflow `.github/workflows/ci.yml` | recette locale, `git archive` et matrice CI du commit de release | La recette ne certifie ni l'OS hôte, ni un usage réglementé, ni une future modification. |
 
 ## Artefacts d'autorité
 

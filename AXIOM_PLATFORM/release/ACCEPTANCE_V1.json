@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "release": "AXIOM_PLATFORM_v1.0.0",
+  "schema_version": "1.1",
+  "release": "AXIOM_PLATFORM_v1.1.0",
   "release_scope": "PRIVATE_OWNER_CONTROLLED",
   "publication_authorized": false,
   "license_decided": false,
@@ -13,12 +13,20 @@
     "3.14"
   ],
   "verification": {
-    "expected_tests": 370,
+    "expected_tests": 406,
+    "platform_manifest_files": 320,
     "emblematic_profiles": 4,
+    "evidence_dossiers": 4,
+    "evidence_source_files": 14,
     "emblematic_scenarios": 16,
+    "resilience_scenarios": 10,
+    "claim_evidence_entries": 20,
+    "mission_control_version": "0.2.0",
+    "run_journal_version": "0.3.0",
     "clean_room_required": true,
     "mission_control_visual_recipe_required": true,
-    "sha256_manifest_required": true
+    "sha256_manifest_required": true,
+    "private_ci_required": true
   },
   "security_invariants": [
     "FAIL_CLOSED",
@@ -27,16 +35,23 @@
     "AUTHENTICATED_PERSISTENCE",
     "CLOSED_AGENT_AND_MISSION_REGISTRIES",
     "NO_IMPLICIT_EXTERNAL_ACTION",
-    "NO_SECRET_IN_RUN_DIRECTORY"
+    "NO_SECRET_IN_RUN_DIRECTORY",
+    "EXACT_RECOVERY_BINDING",
+    "NO_COMPLETED_STAGE_REEXECUTION",
+    "VERIFIED_KEY_FREE_PROOF_EXPORT"
   ],
   "evidence": [
     "MANIFEST_SHA256.txt",
     "verify_release.py",
     "demo.py",
     "docs/WHITE_PAPER.md",
+    "docs/CLAIM_EVIDENCE_MATRIX_V1_1.md",
     "docs/OPERATING_GUIDE.md",
     "docs/SECURITY_MODEL.md",
     "docs/RELEASE_ACCEPTANCE.md",
-    "examples/emblematic_missions/proofs_v0_1/proof_suite.json"
+    "examples/emblematic_missions/corpus_v0_2/MANIFEST_SHA256.txt",
+    "examples/emblematic_missions/proofs_v0_2/proof_suite.json",
+    "examples/persistence_recovery/proofs_v0_2/proof_suite.json",
+    "components/mission_control/VERSION"
   ]
 }

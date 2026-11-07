@@ -4,14 +4,16 @@ Dernière mise à jour : 7 novembre 2026
 
 ## État courant
 
-- branche : `develop/v1.1.0` ;
+- release privée : `v1.1.0`, gelée et vérifiée ;
+- branches : `main` et `develop/v1.1.0` alignées sur le commit de release ;
+- tag : `v1.1.0` annoté et aligné sur ce même commit ;
 - base : `v1.0.0` au commit `cc40be635b9eda882a06e2d5f3a65903a2633eb7` ;
 - audit de base : terminé, `APPROVED` ;
 - porte 1 : corpus et preuves v0.2 fermée et validée ;
 - porte 2 : persistance, interruption et reprise vérifiable fermée et validée ;
-- porte 3 : Mission Control v0.2 fermée et validée localement ;
-- porte 4 : White Paper v1.1 et matrice affirmation-preuve fermée localement ;
-- prochaine porte : recette finale et gel privé v1.1.0 ;
+- porte 3 : Mission Control v0.2 fermée et validée ;
+- porte 4 : White Paper v1.1 et matrice affirmation-preuve fermée et validée ;
+- porte 5 : recette finale, clean-room, CI privée et gel fermés et validés ;
 - publication : interdite ;
 - licence : non décidée ;
 - réseau métier et actions externes : interdits.
@@ -20,7 +22,7 @@ Dernière mise à jour : 7 novembre 2026
 
 - identité locale et distante de la release vérifiée ;
 - dépôt GitHub confirmé privé ;
-- 370 tests passés sous Python 3.10, 3.11, 3.12, 3.13 et 3.14 ;
+- base v1.0 : 370 tests passés sous Python 3.10, 3.11, 3.12, 3.13 et 3.14 ;
 - démonstration de bout en bout passée ;
 - 16 preuves régénérées sans différence ;
 - recette clean-room passée ;
@@ -47,17 +49,17 @@ Dernière mise à jour : 7 novembre 2026
 - vingt-deux tests fonctionnels et HTTP de Mission Control passés localement.
 - contrôle visuel du parcours complet passé : plan, approbation, Ruche,
   gouvernance `REVIEW`, attestation anti-rejeu et accès à l'export.
-- White Paper réécrit pour le candidat v1.1 avec quatre études de cas, résultats
+- White Paper réécrit pour la release v1.1 avec quatre études de cas, résultats
   de résilience, menaces couvertes, hypothèses de confiance et hors-périmètre ;
 - matrice v1.1 de vingt affirmations, chacune liée à une preuve, un test et une
   limite explicite ;
 
-## Prochaine reprise autonome
+## État de gel
 
-1. vérifier la porte 4 sous Python 3.10 à 3.14 et en CI privée ;
-2. arrêter la session du 7 novembre sur ce jalon documentaire propre ;
-3. à la prochaine session seulement, ouvrir la porte 5 : recette finale,
-   contrat d'acceptation v1.1, gel et tag privé.
+Aucune porte technique de la roadmap v1.1 ne reste ouverte. Toute évolution
+ultérieure doit repartir d'une nouvelle branche et d'un objectif explicitement
+borné. La publication publique, le choix d'une licence et toute intégration
+opérationnelle externe restent des décisions professionnelles séparées.
 
 ## Commande de référence
 

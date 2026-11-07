@@ -54,7 +54,7 @@ class ManifestTests(unittest.TestCase):
 
 class StructureTests(unittest.TestCase):
     def test_versions_are_explicit(self):
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.0.0")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.1.0")
         self.assertEqual((ROOT / "components" / "governance_kernel" / "VERSION").read_text().strip(), "1.0.0")
         self.assertEqual((ROOT / "components" / "prompt_kernel" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "agent_core" / "VERSION").read_text().strip(), "0.1.0")
@@ -73,7 +73,10 @@ class StructureTests(unittest.TestCase):
 
     def test_lineage_is_structured_and_local_only(self):
         lineage = json.loads((ROOT / "lineage" / "SOURCE_LINEAGE.json").read_text(encoding="utf-8"))
-        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v1.0.0")
+        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v1.1.0")
+        versions = {item["id"]: item.get("version") for item in lineage["sources"]}
+        self.assertEqual(versions["RUN_JOURNAL"], "0.3.0")
+        self.assertEqual(versions["MISSION_CONTROL"], "0.2.0")
         self.assertFalse(lineage["constraints"]["publication"])
         self.assertFalse(lineage["constraints"]["network"])
         self.assertFalse(lineage["constraints"]["source_deletion"])
@@ -89,12 +92,30 @@ class StructureTests(unittest.TestCase):
 
     def test_v1_acceptance_contract_is_explicit(self):
         acceptance = json.loads((ROOT / "release" / "ACCEPTANCE_V1.json").read_text(encoding="utf-8"))
-        self.assertEqual(acceptance["release"], "AXIOM_PLATFORM_v1.0.0")
-        self.assertEqual(acceptance["verification"]["expected_tests"], 370)
+        self.assertEqual(acceptance["schema_version"], "1.1")
+        self.assertEqual(acceptance["release"], "AXIOM_PLATFORM_v1.1.0")
+        self.assertEqual(acceptance["verification"]["expected_tests"], 406)
+        self.assertEqual(acceptance["verification"]["platform_manifest_files"], 320)
+        self.assertEqual(acceptance["verification"]["evidence_dossiers"], 4)
+        self.assertEqual(acceptance["verification"]["evidence_source_files"], 14)
         self.assertEqual(acceptance["verification"]["emblematic_scenarios"], 16)
+        self.assertEqual(acceptance["verification"]["resilience_scenarios"], 10)
+        self.assertEqual(acceptance["verification"]["claim_evidence_entries"], 20)
+        self.assertEqual(acceptance["verification"]["mission_control_version"], "0.2.0")
+        self.assertEqual(acceptance["verification"]["run_journal_version"], "0.3.0")
+        self.assertTrue(acceptance["verification"]["private_ci_required"])
         self.assertEqual(acceptance["python_matrix"], ["3.10", "3.11", "3.12", "3.13", "3.14"])
         self.assertFalse(acceptance["publication_authorized"])
         self.assertFalse(acceptance["license_decided"])
+        self.assertTrue(
+            {
+                "EXACT_RECOVERY_BINDING",
+                "NO_COMPLETED_STAGE_REEXECUTION",
+                "VERIFIED_KEY_FREE_PROOF_EXPORT",
+            }.issubset(set(acceptance["security_invariants"]))
+        )
+        for relative_path in acceptance["evidence"]:
+            self.assertTrue((ROOT / relative_path).is_file(), relative_path)
 
     def test_v1_documentation_set_is_complete(self):
         required = {

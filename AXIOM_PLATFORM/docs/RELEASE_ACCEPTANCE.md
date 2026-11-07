@@ -1,4 +1,4 @@
-# Acceptation de release AXIOM v1.0
+# Acceptation de release AXIOM v1.1
 
 ## Portée
 
@@ -13,14 +13,18 @@ Une release est acceptée seulement si toutes les portes suivantes passent :
 2. `MANIFEST_SHA256.txt` couvre tous les fichiers distribués et chaque empreinte
    est exacte.
 3. `python3 AXIOM_PLATFORM/verify_release.py` passe sans dépendance tierce.
-4. Les 370 tests passent, dont les refus, altérations et reprises invalides.
+4. Les 406 tests passent, dont les refus, altérations et reprises invalides.
 5. Les 16 scénarios emblématiques passent sur quatre profils fermés.
-6. `python3 AXIOM_PLATFORM/demo.py --check` termine le parcours complet.
-7. Mission Control est vérifiée visuellement sur le parcours plan, approbation,
+6. Les 10 scénarios de résilience inter-processus passent, y compris arrêt
+   brutal, liaison exacte, confirmation et preuve anti-rejeu.
+7. Les 20 affirmations du White Paper possèdent une preuve, un test et une
+   limite explicite.
+8. `python3 AXIOM_PLATFORM/demo.py --check` termine le parcours complet.
+9. Mission Control est vérifiée visuellement sur le parcours plan, approbation,
    Ruche et gouvernance.
-8. Une archive Git neuve passe la même recette dans un dossier temporaire.
-9. La CI privée passe sous Python 3.10, 3.11, 3.12, 3.13 et 3.14.
-10. Le dépôt GitHub reste privé et aucun fichier `LICENSE` public n'est ajouté.
+10. Une archive Git neuve passe la même recette dans un dossier temporaire.
+11. La CI privée passe sous Python 3.10, 3.11, 3.12, 3.13 et 3.14.
+12. Le dépôt GitHub reste privé et aucun fichier `LICENSE` public n'est ajouté.
 
 ## Protocole clean-room
 
@@ -39,7 +43,8 @@ ni du chemin du dépôt d'origine.
 
 Le contrat structuré se trouve dans `release/ACCEPTANCE_V1.json`. Les preuves
 techniques principales sont le manifeste de plateforme, les manifestes des
-composants, la suite de preuve emblématique et les journaux de CI GitHub privés.
+composants, les suites de preuves métier et de résilience, la matrice
+affirmation-preuve, l'export Mission Control et les journaux de CI GitHub privés.
 
 ## Décisions différées
 

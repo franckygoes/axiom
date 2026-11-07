@@ -62,7 +62,7 @@ complet et sur les principaux refus.
 
 ## Porte 4 — White Paper v1.1
 
-État : `VALIDÉE`. Le White Paper décrit le candidat réel, les quatre études de
+État : `VALIDÉE`. Le White Paper décrit la release réelle, les quatre études de
 cas, les dix scénarios de résilience, Mission Control v0.2, le modèle de menace
 et les limites. Vingt affirmations sont liées à un artefact, un contrôle
 exécutable et une limite dans la matrice v1.1.
@@ -73,6 +73,11 @@ résilience, le modèle de menace, les limites et la matrice affirmation-preuve.
 Porte de sortie : aucune revendication sans test, artefact ou limite explicite.
 
 ## Porte 5 — Release privée v1.1.0
+
+État : `VALIDÉE`. La suite complète, la matrice Python 3.10 à 3.14, la
+démonstration, la recette clean-room, le contrôle visuel et la CI GitHub privée
+passent sur le commit de release. Les branches `main` et `develop/v1.1.0` ainsi
+que le tag annoté `v1.1.0` désignent ce même contenu manifesté.
 
 Exécuter la suite complète, la matrice Python 3.10 à 3.14, la démonstration, la
 recette clean-room, le contrôle visuel et la CI GitHub privée. Vérifier ensuite

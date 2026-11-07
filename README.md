@@ -6,9 +6,9 @@ Repository status: **private development repository**
 
 Canonical release branch: `main`
 
-Stable baseline: `v1.0.0`
+Stable private release: `v1.1.0`
 
-Active development branch: `develop/v1.1.0`
+Release source branch: `develop/v1.1.0`
 
 Public license: **not decided**
 

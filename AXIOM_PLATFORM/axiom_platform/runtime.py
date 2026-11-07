@@ -1,4 +1,4 @@
-"""Reconciled local execution surface for AXIOM Platform v1.0.0."""
+"""Reconciled local execution surface for AXIOM Platform v1.1.0."""
 
 from __future__ import annotations
 
