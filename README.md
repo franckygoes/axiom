@@ -91,6 +91,7 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/docs/WHITE_PAPER.md` — doctrine, architecture, preuves et limites de la plateforme.
 - `AXIOM_PLATFORM/docs/CLAIM_EVIDENCE_MATRIX_V1_1.md` — vingt affirmations bornées par leurs preuves, tests et limites.
 - `AXIOM_PLATFORM/docs/OPERATING_GUIDE.md` — mode opératoire de Mission Control.
+- `MANUEL_UTILISATION_AXIOM.md` — manuel utilisateur en français avec les exemples cyber, trading/turbo et OSINT.
 
 ## Safety and publication boundary
 
