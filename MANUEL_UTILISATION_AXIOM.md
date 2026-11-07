@@ -1,6 +1,6 @@
-# Manuel d'utilisation AXIOM v1.1
+# Manuel d'utilisation AXIOM v1.2
 
-Statut : manuel de la release privée `v1.1.0`
+Statut : manuel de la release privée `v1.2.0`
 
 ## 1. À quoi sert AXIOM ?
 
@@ -52,9 +52,15 @@ dans AXIOM comme une proposition non fiable qui doit être structurée, liée au
 preuves, contrôlée, approuvée lorsque nécessaire, exécutée par la Ruche puis
 soumise au Governance Kernel.
 
+Dans ChatGPT, le plugin privé canonique s'appelle **AXIOM Governance**. Pour un
+usage critique, saisir `@AXIOM Governance`, sélectionner le plugin, puis nommer
+le Skill attendu : Prompty, ELITE, Validation, Scoring ou Decision. La sélection
+implicite est pratique mais non déterministe ; elle ne prouve pas que le contrat
+AXIOM strict a été appliqué.
+
 Les configurations GPT privées originales restent intactes dans leur emplacement
-documentaire historique. Aucune migration n'a encore été déclenchée dans
-l'interface ChatGPT, afin de ne pas rendre prématurément les originaux en lecture
+documentaire historique. Les cinq GPT ont été migrés dans ChatGPT le 7 novembre
+2026 : leurs remplacements sont privés et les originaux sont désormais en lecture
 seule. Le détail et la filiation se trouvent dans `GPT_TO_SKILLS_MIGRATION.md`.
 
 ## 3. Prérequis
@@ -64,7 +70,19 @@ seule. Le détail et la filiation se trouvent dans `GPT_TO_SKILLS_MIGRATION.md`.
 - aucune dépendance Python tierce pour la recette et les exemples ;
 - un terminal ouvert à la racine du dépôt.
 
-Vérifier la plateforme avant utilisation :
+Vérifier toute la suite v1.2 avant utilisation :
+
+```bash
+python3 verify_release.py
+```
+
+Le résultat de référence se termine par :
+
+```text
+AXIOM_SUITE_CHECK=PASS ... platform_tests=406 skills=5 plugin=PASS migrations=5
+```
+
+Vérifier uniquement la plateforme exécutable si nécessaire :
 
 ```bash
 python3 AXIOM_PLATFORM/verify_release.py
@@ -357,7 +375,8 @@ ne pas forcer la reprise.
 
 - `AXIOM_PLATFORM/docs/OPERATING_GUIDE.md` : procédure détaillée de Mission Control ;
 - `AXIOM_PLATFORM/docs/SECURITY_MODEL.md` : modèle de menace et limites ;
-- `AXIOM_PLATFORM/docs/WHITE_PAPER.md` : doctrine et architecture ;
+- `WHITE_PAPER_AXIOM_v1.2.md` : White Paper actuel de la suite ;
+- `AXIOM_PLATFORM/docs/WHITE_PAPER.md` : White Paper technique historique du moteur v1.1 ;
 - `AXIOM_PLATFORM/docs/CLAIM_EVIDENCE_MATRIX_V1_1.md` : liens entre affirmations et preuves ;
 - `AXIOM_PLATFORM/examples/emblematic_missions/corpus_v0_2/` : dossiers et sources ;
 - `AXIOM_PLATFORM/examples/emblematic_missions/proofs_v0_2/proof_suite.json` : preuves gelées.

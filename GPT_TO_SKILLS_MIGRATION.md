@@ -2,7 +2,10 @@
 
 ## Statut
 
-Migration locale préparée sur la branche documentaire, sans migration dans l'interface ChatGPT, sans publication et sans modification du tag `v1.1.0`.
+Migration terminée le 7 novembre 2026. Les cinq GPT historiques ont été
+transformés en plugins privés dans ChatGPT et sont désormais en lecture seule.
+Le plugin canonique `AXIOM Governance` regroupe en plus les cinq Skills dans un
+seul paquet privé. Aucune publication ni aucun partage n'a été effectué.
 
 ## Pourquoi cette migration
 
@@ -47,21 +50,33 @@ Le corpus historique privé a été contrôlé avant migration : `AXIOM_RELEASE_
 - Aucune sortie de Skill ne peut, seule, publier, trader, envoyer ou modifier un système.
 - Les exemples LinkedIn historiques restent des cas de régression, pas un profil universel.
 
-## Validation exigée
+## Validation réalisée
 
-1. contrôle structurel officiel de chacun des cinq Skills;
-2. vérification locale `python3 .agents/skills/verify_axiom_skills.py`;
-3. tests complets du release AXIOM pour garantir l'absence de régression;
-4. essais de sélection explicite et implicite sur un cas familier et un cas difficile avant toute migration UI.
+1. contrôle structurel officiel de chacun des cinq Skills : `PASS` ;
+2. vérification locale `python3 .agents/skills/verify_axiom_skills.py` : `PASS` ;
+3. 406 tests de la plateforme : `PASS` ;
+4. cinq essais explicites et deux essais implicites dans ChatGPT : réalisés ;
+5. inventaire du plugin canonique et des cinq remplacements : vérifié privé.
 
-## Étapes différées volontairement
+## Résultats de la migration
 
-- migration des GPT dans l'interface ChatGPT, car elle rend les originaux en lecture seule;
-- empaquetage dans un plugin AXIOM privé;
-- ajout éventuel d'outils MCP;
-- publication publique, licence ou commercialisation.
+- plugin canonique : `AXIOM Governance` v1.0.0, cinq Skills, privé ;
+- Prompty : plugin privé, GPT original en lecture seule ;
+- AXIOM ELITE : plugin privé, GPT original en lecture seule ;
+- Validation Blueprint : plugin privé, GPT original en lecture seule ;
+- Scorer Blueprint : plugin privé, GPT original en lecture seule ;
+- Decision Engine Blueprint : plugin privé, GPT original en lecture seule ;
+- recette explicite des cinq Skills : réussie ;
+- sélection implicite : non déterministe, donc non autoritative.
 
-Ces décisions seront prises seulement après validation fonctionnelle des Skills et de leurs évaluations.
+## Décisions toujours différées
+
+- ajout éventuel d'outils MCP ;
+- partage avec d'autres utilisateurs ;
+- publication publique ;
+- choix de licence ou commercialisation.
+
+Ces décisions ne font pas partie de la release privée v1.2.0.
 
 ## Références OpenAI
 

@@ -6,13 +6,18 @@ Repository status: **private development repository**
 
 Canonical release branch: `main`
 
-Stable private release: `v1.1.0`
+Stable private release: `v1.2.0`
 
-Release source branch: `develop/v1.1.0`
+Release source branch: `develop/v1.2.0`
 
 Public license: **not decided**
 
 ## Current execution model
+
+AXIOM Suite v1.2 adds five repo-scoped Skills and the private
+`AXIOM Governance` plugin around the frozen AXIOM Platform v1.1.0 engine. The
+Skills are workflow interfaces; the local runtime, policies and human gates
+remain authoritative.
 
 ```text
 Mission Contract + Case File
@@ -51,6 +56,21 @@ No component receives general autonomy. Unknown contracts, altered bindings, una
 
 ## Run the complete verification
 
+Verify the full v1.2 suite, including the Skills, plugin package and the 406
+platform tests:
+
+```bash
+python3 verify_release.py
+```
+
+Expected final line:
+
+```text
+AXIOM_SUITE_CHECK=PASS ... platform_tests=406 skills=5 plugin=PASS migrations=5
+```
+
+Verify only the frozen executable platform when needed:
+
 Requirements: Python 3.10 or newer. The platform has no third-party runtime dependency for its verification suite.
 
 ```bash
@@ -85,7 +105,11 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/components/ruche/` — registered agents and direct governed messages.
 - `AXIOM_PLATFORM/components/specialist_factory/` — governed specialist design, freeze, and per-request execution.
 - `.agents/skills/` — five private repo-scoped Skills migrated from the historical AXIOM GPTs, with contracts and regression checks.
-- `GPT_TO_SKILLS_MIGRATION.md` — migration map, authority boundaries, preserved-source evidence, and deferred UI migration.
+- `GPT_TO_SKILLS_MIGRATION.md` — completed migration map, authority boundaries and preserved-source evidence.
+- `plugin/axiom-governance/` — reproducible source package for the private five-Skill plugin.
+- `AXIOM_SKILLS_FUNCTIONAL_ACCEPTANCE.md` — explicit and implicit selection test results.
+- `WHITE_PAPER_AXIOM_v1.2.md` — current suite doctrine, architecture, proofs and limits.
+- `release/AXIOM_SUITE_ACCEPTANCE_v1.2.0.json` — structured private-release acceptance.
 - `AXIOM_PLATFORM/docs/ROADMAP_TO_V1.md` — historical v1.0 acceptance roadmap.
 - `AXIOM_PLATFORM/docs/BASELINE_AUDIT_V1_0_0.md` — verified v1.0.0 baseline.
 - `AXIOM_PLATFORM/docs/ROADMAP_V1_1.md` — v1.1.0 reinforcement gates.
@@ -97,6 +121,6 @@ python3 AXIOM_PLATFORM/demo.py --check
 
 ## Safety and publication boundary
 
-This repository is intended to remain private until the owner explicitly chooses a license and approves public release. No real trading, OSINT collection, publication, purchase, network action, or external side effect is authorized by the current examples.
+This repository and all AXIOM plugins remain private until the owner explicitly chooses a license and approves public release. No real trading, OSINT collection, publication, purchase, network action, or external side effect is authorized by the current examples.
 
 See [LICENSE_STATUS.md](AXIOM_PLATFORM/LICENSE_STATUS.md), [SECURITY.md](SECURITY.md), and [CONTRIBUTING.md](CONTRIBUTING.md).

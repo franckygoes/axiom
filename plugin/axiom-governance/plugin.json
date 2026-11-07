@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "axiom-governance",
+  "version": "1.0.0",
+  "description": "Les cinq workflows privés AXIOM pour structurer, produire, valider, noter et gouverner une mission sans accorder d'autorité autonome.",
+  "author": {
+    "name": "Franck Melka"
+  },
+  "repository": "https://github.com/franckygoes/axiom",
+  "keywords": [
+    "axiom",
+    "governance",
+    "agents",
+    "validation",
+    "audit"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AXIOM Governance",
+        "shortDescription": "Gouvernance multi-agents",
+        "longDescription": "Structure une mission avec Prompty, produit un candidat borné avec AXIOM ELITE, puis applique les workflows séparés de validation, scoring et décision. Les Skills ne publient, ne tradent et n'exécutent aucune action externe.",
+        "developerName": "Franck Melka",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Structure cette mission et prépare un AXIOM Prompt Contract.",
+          "Produis un candidat AXIOM gouverné avec risques et trace d'audit.",
+          "Évalue ces rapports avec les politiques AXIOM fournies, sans déclencher d'action externe."
+        ]
+      }
+    }
+  }
+}

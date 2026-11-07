@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "release": "AXIOM_SUITE_v1.2.0",
+  "status": "APPROVED_PRIVATE",
+  "publication": "NOT_AUTHORIZED",
+  "license": "NOT_DECIDED",
+  "components": {
+    "platform_engine": {
+      "version": "1.1.0",
+      "tests": 406,
+      "status": "PASS"
+    },
+    "skills": {
+      "count": 5,
+      "structural_validation": "PASS",
+      "functional_explicit_validation": "PASS",
+      "implicit_selection": "NON_DETERMINISTIC_USE_EXPLICIT_FOR_CRITICAL_WORK"
+    },
+    "canonical_plugin": {
+      "name": "axiom-governance",
+      "display_name": "AXIOM Governance",
+      "version": "1.0.0",
+      "plugin_id": "plugins_6aef43fe41f881919273c4b0b0a0cadd",
+      "release_id": "pluginrel_6aef43ff9aa081919137f622e1549059",
+      "url": "https://chatgpt.com/plugins/plugins_6aef43fe41f881919273c4b0b0a0cadd",
+      "scope": "USER",
+      "discoverability": "PRIVATE",
+      "skills": 5,
+      "mcp_servers": 0,
+      "connected_apps": 0
+    },
+    "migrated_gpts": [
+      {
+        "name": "Prompty",
+        "plugin_url": "https://chatgpt.com/plugins/plugin_39c5e00edc5081918c99043057e098b1",
+        "visibility": "PRIVATE"
+      },
+      {
+        "name": "AXIOM ELITE - AI Governance Architecture",
+        "plugin_url": "https://chatgpt.com/plugins/plugin_07b5711e502c8191a37a0ddf2686f4c8",
+        "visibility": "PRIVATE"
+      },
+      {
+        "name": "1. Validation Blueprint",
+        "plugin_url": "https://chatgpt.com/plugins/plugin_cdb8b9d5a2e88191a31437249b7b5e34",
+        "visibility": "PRIVATE"
+      },
+      {
+        "name": "2. Scorer Blueprint",
+        "plugin_url": "https://chatgpt.com/plugins/plugin_76c00a5700248191b4cbd53be337a6ee",
+        "visibility": "PRIVATE"
+      },
+      {
+        "name": "3. Decision Engine Blueprint",
+        "plugin_url": "https://chatgpt.com/plugins/plugin_9da482c274348191bfddb52742812547",
+        "visibility": "PRIVATE"
+      }
+    ]
+  },
+  "source_preservation": {
+    "historical_gpt_corpus_unchanged_before_migration": true,
+    "historical_gpts_read_only_after_migration": true,
+    "source_digest": "f6293ca27c24c3ad6d57fb3c2f7f63a58bf7844db79943ba419aa3d5ec9d094e"
+  },
+  "external_actions": {
+    "publication": false,
+    "sharing": false,
+    "purchase": false,
+    "trading": false,
+    "osint_collection": false,
+    "cyber_remediation": false
+  }
+}
