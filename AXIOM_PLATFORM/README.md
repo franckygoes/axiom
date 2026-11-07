@@ -107,6 +107,9 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `docs/AXIOM_V0.4.0_ELITE_SPEC.md` : contrat et portes de sortie d’AXIOM ELITE.
 - `lineage/SOURCE_LINEAGE.json` : filiation et contraintes locales.
 - `docs/WHITE_PAPER.md` : doctrine, architecture, preuves et limites.
+- `docs/BASELINE_AUDIT_V1_0_0.md` : audit reproductible de la base gelée.
+- `docs/ROADMAP_V1_1.md` : portes de renforcement vers la release privée v1.1.0.
+- `docs/DEVELOPMENT_STATUS_V1_1.md` : point de reprise compact entre sessions autonomes.
 - `docs/INSTALLATION.md` : installation sans dépendance tierce.
 - `docs/OPERATING_GUIDE.md` : parcours opérateur complet.
 - `docs/SECURITY_MODEL.md` : frontières, menaces couvertes et hors périmètre.

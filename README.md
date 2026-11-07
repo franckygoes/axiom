@@ -8,6 +8,8 @@ Canonical release branch: `main`
 
 Stable baseline: `v1.0.0`
 
+Active development branch: `develop/v1.1.0`
+
 Public license: **not decided**
 
 ## Current execution model
@@ -81,7 +83,10 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/components/prompty_planner/` — structured mission to verified Hive Plan.
 - `AXIOM_PLATFORM/components/ruche/` — registered agents and direct governed messages.
 - `AXIOM_PLATFORM/components/specialist_factory/` — governed specialist design, freeze, and per-request execution.
-- `AXIOM_PLATFORM/docs/ROADMAP_TO_V1.md` — remaining work and acceptance gates.
+- `AXIOM_PLATFORM/docs/ROADMAP_TO_V1.md` — historical v1.0 acceptance roadmap.
+- `AXIOM_PLATFORM/docs/BASELINE_AUDIT_V1_0_0.md` — verified v1.0.0 baseline.
+- `AXIOM_PLATFORM/docs/ROADMAP_V1_1.md` — v1.1.0 reinforcement gates.
+- `AXIOM_PLATFORM/docs/DEVELOPMENT_STATUS_V1_1.md` — compact autonomous-session handoff.
 - `AXIOM_PLATFORM/docs/WHITE_PAPER.md` — doctrine, architecture, preuves et limites de la plateforme.
 - `AXIOM_PLATFORM/docs/OPERATING_GUIDE.md` — mode opératoire de Mission Control.
 
