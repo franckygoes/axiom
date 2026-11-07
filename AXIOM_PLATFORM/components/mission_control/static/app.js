@@ -11,7 +11,7 @@ let selectedRun = null;
 function showNotice(message, isError = false) {
   notice.textContent = message;
   notice.className = `notice visible${isError ? " error" : ""}`;
-  window.setTimeout(() => { notice.className = "notice"; }, 4500);
+  window.setTimeout(() => { notice.className = "notice"; }, 5000);
 }
 
 async function api(path, options = {}) {
@@ -22,9 +22,7 @@ async function api(path, options = {}) {
   }
   const response = await fetch(path, { ...options, headers });
   const body = await response.json();
-  if (!response.ok) {
-    throw new Error(body.error?.message || `Erreur ${response.status}`);
-  }
+  if (!response.ok) throw new Error(body.error?.message || `Erreur ${response.status}`);
   return body;
 }
 
@@ -35,8 +33,42 @@ function el(tag, className, text) {
   return node;
 }
 
-function badge(text, kind = "") {
-  return el("span", `badge ${kind}`, text);
+function badge(text, kind = "") { return el("span", `badge ${kind}`, text); }
+
+function shortDigest(value) {
+  if (!value || typeof value !== "string") return "—";
+  return value.length > 28 ? `${value.slice(0, 15)}…${value.slice(-10)}` : value;
+}
+
+function proofValue(value) {
+  const code = el("code", "proof-value", shortDigest(value));
+  code.title = value || "";
+  return code;
+}
+
+function metric(label, value) {
+  const box = el("div", "metric");
+  box.append(el("span", "", label), el("strong", "", String(value ?? "—")));
+  return box;
+}
+
+function section(title, rows, className = "") {
+  const box = el("section", `section ${className}`.trim());
+  box.append(el("h3", "", title));
+  rows.forEach(([label, value]) => {
+    const row = el("div", "detail-row");
+    row.append(el("span", "row-label", label));
+    if (value instanceof Node) row.append(value);
+    else row.append(el("span", "row-value", String(value ?? "—")));
+    box.append(row);
+  });
+  return box;
+}
+
+function groupTitle(kicker, title) {
+  const heading = el("div", "group-heading");
+  heading.append(el("p", "step", kicker), el("h3", "", title));
+  return heading;
 }
 
 async function loadExample() {
@@ -69,120 +101,231 @@ async function refreshRuns() {
   });
 }
 
-function metric(label, value) {
-  const box = el("div", "metric");
-  box.append(el("span", "", label), el("strong", "", String(value ?? "—")));
-  return box;
-}
-
-function section(title, rows) {
-  const box = el("div", "section");
-  box.append(el("h3", "", title));
-  rows.forEach(([label, value]) => box.append(el("p", "", `${label} : ${value ?? "—"}`)));
-  return box;
-}
-
 async function showArtifact(runId, name) {
   const data = await api(`/api/runs/${runId}/artifacts/${name}`);
-  let output = detail.querySelector("pre");
+  let output = detail.querySelector("pre.artifact-preview");
   if (!output) {
-    output = el("pre");
+    output = el("pre", "artifact-preview");
     detail.append(output);
   }
   output.textContent = JSON.stringify(data, null, 2);
+  output.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function dossierSection(run) {
+  const dossier = run.dossier;
+  const box = section("Dossier de mission", [
+    ["Mission", dossier.mission_id], ["Profil fermé", dossier.mission_profile],
+    ["Dossier", dossier.case_id], ["Objectif", dossier.objective],
+    ["Pièces", `${dossier.signal_count} signaux · ${dossier.hypothesis_count} hypothèses`],
+    ["Sources", dossier.source_ids.join(", ") || "Aucune"],
+    ["Empreinte mission", proofValue(dossier.mission_digest)],
+    ["Empreinte dossier", proofValue(dossier.case_digest)]
+  ], "accent-section");
+  if (dossier.constraints.length) {
+    const constraints = el("ul", "compact-list");
+    dossier.constraints.forEach((item) => constraints.append(el("li", "", `${item.id} · ${item.text}`)));
+    box.append(el("h4", "", "Contraintes déclarées"), constraints);
+  }
+  return box;
+}
+
+function proofSection(run) {
+  const box = section("Chaîne de preuve authentifiée", [
+    ["État", proofValue(run.proofs.state_digest)], ["Manifeste", proofValue(run.proofs.manifest_digest)],
+    ["Journal", proofValue(run.proofs.audit_digest)], ["Pointe du journal", proofValue(run.proofs.event_tip)]
+  ]);
+  const grid = el("div", "proof-grid");
+  run.proofs.artifacts.forEach((item) => {
+    const card = el("div", "proof-card");
+    card.append(el("strong", "", item.name), proofValue(item.sha256));
+    grid.append(card);
+  });
+  box.append(grid);
+  return box;
+}
+
+function timelineSection(run) {
+  const box = el("section", "section");
+  box.append(el("h3", "", "Portes et journal authentifié"));
+  const timeline = el("ol", "timeline");
+  run.timeline.forEach((event) => {
+    const item = el("li", "timeline-item");
+    const head = el("div", "timeline-head");
+    head.append(
+      badge(String(event.sequence), "sequence"), el("strong", "", event.event_type),
+      badge(event.status, event.status === "COMPLETED" ? "pass" : event.status === "INTERRUPTED" ? "wait" : "")
+    );
+    item.append(head, el("p", "", `${event.stage} · ${event.timestamp_utc}`), proofValue(event.event_digest));
+    timeline.append(item);
+  });
+  box.append(timeline);
+  return box;
+}
+
+function agentsSection(run) {
+  const box = el("section", "section");
+  box.append(el("h3", "", "Agents façonnés et audits"));
+  const grid = el("div", "agent-grid");
+  (run.agents || []).forEach((agent) => {
+    const card = el("div", "agent-card");
+    card.append(
+      el("strong", "", agent.agent_id), badge(agent.status, agent.status === "COMPLETED" ? "pass" : "wait"),
+      el("p", "", `${agent.audit_event_count} événements · chaîne ${agent.audit_chain_verified ? "vérifiée" : "non vérifiée"}`),
+      proofValue(agent.blueprint_digest)
+    );
+    grid.append(card);
+  });
+  box.append(grid);
+  return box;
+}
+
+function messagesSection(run) {
+  const box = el("section", "section");
+  box.append(el("h3", "", "Messages directs de la Ruche"));
+  const list = el("div", "message-list");
+  (run.messages || []).forEach((message) => {
+    const card = el("div", "message-card");
+    const route = el("div", "message-route");
+    route.append(el("strong", "", message.sender), el("span", "arrow", "→"), el("strong", "", message.recipient));
+    card.append(
+      route, el("p", "", `${message.message_id} · ${message.message_type}`),
+      proofValue(message.message_hash), proofValue(message.payload_digest)
+    );
+    list.append(card);
+  });
+  box.append(list);
+  return box;
+}
+
+function antiReplaySection(run) {
+  const proof = run.anti_replay;
+  const attested = proof.final_attestation_available;
+  const box = section("Preuve anti-rejeu", [
+    ["Plan exécuté", `${proof.plan_event_count} fois`], ["Ruche exécutée", `${proof.hive_event_count} fois`],
+    ["Reprises journalisées", proof.resume_event_count],
+    ["Aucune réexécution d’étape", proof.no_completed_stage_reexecution ? "PASS" : "FAIL"],
+    ["Attestation finale", attested ? "DISPONIBLE" : "EN ATTENTE"],
+    ["Reprise sans réexécution d’agent", attested ? (proof.resumed_without_agent_reexecution ? "PASS" : "FAIL") : "EN ATTENTE"]
+  ], "anti-replay");
+  box.prepend(badge(attested ? "ATTESTÉ" : "PROVISOIRE", attested ? "pass" : "wait"));
+  return box;
+}
+
+function recoveryAction(run) {
+  const box = el("section", "section recovery-box");
+  box.append(el("h3", "", "Checkpoint actif détecté"));
+  box.append(el("p", "warning", "Utilisez cette action uniquement après avoir confirmé que le processus d’origine est terminé."));
+  const label = el("label", "confirmation");
+  const checkbox = el("input"); checkbox.type = "checkbox";
+  label.append(checkbox, el("span", "", "Je confirme l’arrêt du processus d’origine."));
+  const button = el("button", "button danger", "Adopter ce checkpoint sans rejouer les agents");
+  button.type = "button"; button.disabled = true;
+  checkbox.addEventListener("change", () => { button.disabled = !checkbox.checked; });
+  button.addEventListener("click", async () => {
+    try {
+      await api(`/api/runs/${run.run_id}/recover`, {
+        method: "POST",
+        body: JSON.stringify({ expected_stage: run.stage, expected_event_tip: run.proofs.event_tip, termination_confirmed: checkbox.checked })
+      });
+      showNotice("Checkpoint adopté et interruption authentifiée. La prochaine porte reste explicite.");
+      await inspectRun(run.run_id); await refreshRuns();
+    } catch (error) { showNotice(error.message, true); }
+  });
+  box.append(label, button);
+  return box;
+}
+
+function approvalAction(run) {
+  const approval = el("section", "section approval-grid");
+  approval.append(el("h3", "", "Porte humaine · autoriser la Ruche"));
+  const reviewer = el("input"); reviewer.placeholder = "Identifiant réel du réviseur";
+  const rationale = el("input"); rationale.placeholder = "Motif explicite lié au plan exact";
+  const button = el("button", "button primary", "Approuver ce plan et exécuter la Ruche");
+  button.type = "button";
+  button.addEventListener("click", async () => {
+    try {
+      await api(`/api/runs/${run.run_id}/approve`, {
+        method: "POST", body: JSON.stringify({ reviewer_id: reviewer.value, rationale: rationale.value })
+      });
+      showNotice("Plan approuvé. La Ruche a été exécutée puis arrêtée avant la gouvernance.");
+      await inspectRun(run.run_id); await refreshRuns();
+    } catch (error) { showNotice(error.message, true); }
+  });
+  approval.append(reviewer, rationale, button);
+  return approval;
+}
+
+function resumeAction(run) {
+  const box = el("section", "section");
+  box.append(el("h3", "", "Porte finale · gouvernance"));
+  const button = el("button", "button primary", "Soumettre le résultat à la gouvernance");
+  button.type = "button";
+  button.addEventListener("click", async () => {
+    try {
+      await api(`/api/runs/${run.run_id}/resume`, { method: "POST", body: "{}" });
+      showNotice("Mission terminée. La décision et la preuve anti-rejeu sont persistées.");
+      await inspectRun(run.run_id); await refreshRuns();
+    } catch (error) { showNotice(error.message, true); }
+  });
+  box.append(button);
+  return box;
+}
+
+function artifactSection(run) {
+  const box = el("section", "section");
+  const heading = el("div", "section-title-row");
+  heading.append(el("h3", "", "Artefacts et paquet de preuves"));
+  const exportButton = el("a", "button export", "Exporter la preuve vérifiée");
+  exportButton.href = `/api/runs/${run.run_id}/export`;
+  exportButton.download = `${run.run_id}-proof-bundle.json`;
+  heading.append(exportButton); box.append(heading);
+  const row = el("div", "artifact-row");
+  run.available_artifacts.forEach((name) => {
+    const button = el("button", "button secondary", name); button.type = "button";
+    button.addEventListener("click", () => showArtifact(run.run_id, name).catch((error) => showNotice(error.message, true)));
+    row.append(button);
+  });
+  box.append(row);
+  return box;
 }
 
 async function inspectRun(runId) {
   selectedRun = runId;
   const run = await api(`/api/runs/${runId}`);
-  detail.className = "";
-  detail.replaceChildren();
+  detail.className = ""; detail.replaceChildren();
+  const header = el("div", "run-detail-header");
+  header.append(groupTitle("MISSION AUTHENTIFIÉE", run.run_id)); detail.append(header);
   const metrics = el("div", "metric-grid");
   metrics.append(
-    metric("État", run.status),
-    metric("Étape", run.stage),
-    metric("Intégrité", run.integrity),
-    metric("Événements", run.event_count)
+    metric("État", run.status), metric("Étape", run.stage),
+    metric("Intégrité", run.integrity), metric("Événements", run.event_count)
   );
-  detail.append(metrics);
-  if (run.planner) {
-    detail.append(section("AXIOM ELITE & Prompty", [
-      ["ELITE", run.planner.elite_status],
-      ["Planificateur", run.planner.status],
-      ["Agents", run.planner.agents.join(" → ")],
-      ["Plan", run.planner.plan_id]
-    ]));
-  }
-  if (run.human_approval) {
-    detail.append(section("Approbation humaine", [
-      ["Réviseur", run.human_approval.reviewer_id],
-      ["Motif", run.human_approval.rationale],
-      ["Plan lié", run.human_approval.plan_id]
-    ]));
-  }
+  detail.append(metrics, dossierSection(run), proofSection(run));
+  if (run.planner) detail.append(section("AXIOM ELITE & Prompty", [
+    ["ELITE", run.planner.elite_status], ["Planificateur", run.planner.status],
+    ["Agents", run.planner.agents.join(" → ")], ["Plan", run.planner.plan_id]
+  ]));
+  if (run.human_approval) detail.append(section("Approbation humaine persistée", [
+    ["Réviseur", run.human_approval.reviewer_id], ["Motif", run.human_approval.rationale],
+    ["Plan lié", run.human_approval.plan_id]
+  ], "approved"));
   if (run.hive) {
     detail.append(section("Ruche", [
-      ["État", run.hive.status],
-      ["Décision", run.hive.decision],
-      ["Messages", run.hive.message_count],
-      ["Chaîne vérifiée", run.hive.message_chain_verified]
+      ["État", run.hive.status], ["Décision", run.hive.decision],
+      ["Messages", run.hive.message_count], ["Chaîne vérifiée", run.hive.message_chain_verified ? "PASS" : "FAIL"]
     ]));
+    detail.append(agentsSection(run), messagesSection(run));
   }
-  if (run.final) {
-    detail.append(section("Gouvernance finale", [
-      ["Plateforme", run.final.platform_status],
-      ["Décision", run.final.governance_decision],
-      ["Plan lié", run.final.hive_plan_bound]
-    ]));
-  }
-  if (run.actions.can_approve) {
-    const approval = el("div", "section approval-grid");
-    approval.append(el("h3", "", "Porte humaine"));
-    const reviewer = el("input");
-    reviewer.placeholder = "Identifiant du réviseur";
-    const rationale = el("input");
-    rationale.placeholder = "Motif explicite de l’approbation";
-    const button = el("button", "button primary", "Approuver le plan et exécuter la Ruche");
-    button.type = "button";
-    button.addEventListener("click", async () => {
-      try {
-        await api(`/api/runs/${runId}/approve`, {
-          method: "POST",
-          body: JSON.stringify({ reviewer_id: reviewer.value, rationale: rationale.value })
-        });
-        showNotice("Plan approuvé. La Ruche a été exécutée puis interrompue avant la décision finale.");
-        await inspectRun(runId); await refreshRuns();
-      } catch (error) { showNotice(error.message, true); }
-    });
-    approval.append(reviewer, rationale, button);
-    detail.append(approval);
-  }
-  if (run.actions.can_resume) {
-    const finalBox = el("div", "section");
-    finalBox.append(el("h3", "", "Décision finale"));
-    const button = el("button", "button primary", "Soumettre le résultat à la gouvernance");
-    button.type = "button";
-    button.addEventListener("click", async () => {
-      try {
-        await api(`/api/runs/${runId}/resume`, { method: "POST", body: "{}" });
-        showNotice("Mission terminée et décision finale persistée.");
-        await inspectRun(runId); await refreshRuns();
-      } catch (error) { showNotice(error.message, true); }
-    });
-    finalBox.append(button);
-    detail.append(finalBox);
-  }
-  const artifacts = el("div", "section");
-  artifacts.append(el("h3", "", "Artefacts vérifiés"));
-  const row = el("div", "artifact-row");
-  run.available_artifacts.forEach((name) => {
-    const button = el("button", "button secondary", name);
-    button.type = "button";
-    button.addEventListener("click", () => showArtifact(runId, name).catch((error) => showNotice(error.message, true)));
-    row.append(button);
-  });
-  artifacts.append(row);
-  detail.append(artifacts);
+  detail.append(timelineSection(run), antiReplaySection(run));
+  if (run.final) detail.append(section("Gouvernance finale", [
+    ["Plateforme", run.final.platform_status], ["Décision", run.final.governance_decision],
+    ["Plan lié", run.final.hive_plan_bound ? "PASS" : "FAIL"]
+  ], "final-decision"));
+  if (run.actions.can_recover) detail.append(recoveryAction(run));
+  if (run.actions.can_approve) detail.append(approvalAction(run));
+  if (run.actions.can_resume) detail.append(resumeAction(run));
+  detail.append(artifactSection(run));
   await refreshRuns();
 }
 
@@ -190,14 +333,9 @@ document.getElementById("load-example").addEventListener("click", () => loadExam
 document.getElementById("refresh-runs").addEventListener("click", () => refreshRuns().catch((e) => showNotice(e.message, true)));
 document.getElementById("start-run").addEventListener("click", async () => {
   try {
-    const mission = JSON.parse(missionBox.value);
-    const caseFile = JSON.parse(caseBox.value);
-    const run = await api("/api/runs", {
-      method: "POST",
-      body: JSON.stringify({ mission, case_file: caseFile })
-    });
-    showNotice("Mission évaluée et interrompue avant la Ruche.");
-    await inspectRun(run.run_id);
+    const mission = JSON.parse(missionBox.value); const caseFile = JSON.parse(caseBox.value);
+    const run = await api("/api/runs", { method: "POST", body: JSON.stringify({ mission, case_file: caseFile }) });
+    showNotice("Mission évaluée et interrompue avant la Ruche."); await inspectRun(run.run_id);
   } catch (error) { showNotice(error.message, true); }
 });
 

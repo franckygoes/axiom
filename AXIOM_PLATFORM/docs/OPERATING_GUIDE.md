@@ -21,10 +21,12 @@ invente jamais.
 5. Si le plan est acceptable, saisir un identifiant de réviseur et un motif
    explicite, puis approuver. La Ruche s'exécute et s'arrête avant la décision
    finale.
-6. Examiner l'état de la Ruche, sa décision, la chaîne des messages et les
-   artefacts persistés.
+6. Examiner l'état de la Ruche, ses agents, la chaîne directe de ses messages,
+   les empreintes et la chronologie authentifiée.
 7. Soumettre le résultat à la gouvernance. La mission se termine par une
    décision `ALLOW`, `REVIEW` ou `BLOCK` traduite dans le dossier final.
+8. Vérifier l'attestation anti-rejeu puis utiliser **Exporter la preuve vérifiée**
+   pour obtenir un paquet JSON autonome. Ce paquet ne contient jamais la clé.
 
 ## Signification des états
 
@@ -51,6 +53,13 @@ invente jamais.
 Une reprise revalide l'état, les artefacts, la chaîne d'événements, la clé locale
 et les versions des composants. Elle refuse une étape sautée, une empreinte
 altérée, une mauvaise clé ou une dérive de version.
+
+Après un arrêt brutal, Mission Control peut afficher un checkpoint `ACTIVE`.
+N'adopter ce checkpoint qu'après avoir vérifié que l'ancien processus est bien
+terminé et coché la confirmation. La demande est liée au stade et à la pointe
+exacte du journal. L'adoption persiste l'interruption puis laisse l'opérateur
+devant la porte normale : approbation du plan ou gouvernance finale. Elle ne
+réexécute donc aucun agent et n'invente aucune autorisation.
 
 Pour archiver une preuve, conserver ensemble le dossier de mission et la version
 exacte d'AXIOM utilisée. Conserver la clé séparément. Ne pas versionner les

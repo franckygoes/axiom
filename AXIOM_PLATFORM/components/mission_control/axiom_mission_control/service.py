@@ -37,6 +37,10 @@ def _digest(value: Any) -> str:
     return "sha256:" + hashlib.sha256(encoded).hexdigest()
 
 
+def _load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 class MissionControlService:
     """Local application service over the exact persistent AXIOM runtime."""
 
@@ -127,6 +131,8 @@ class MissionControlService:
         journal = self._journal(run_id)
         state = journal.state()
         verification = journal.verify(self._platform_version(), current_runtime_versions())
+        manifest = _load_json(journal.manifest_path)
+        audit = _load_json(journal.audit_path)
         available = [
             name for name in sorted(ARTIFACTS)
             if (journal.artifacts / name).is_file()
@@ -142,10 +148,74 @@ class MissionControlService:
             "actions": {
                 "can_approve": state["status"] == "INTERRUPTED" and state["stage"] == "PLAN_READY",
                 "can_resume": state["status"] == "INTERRUPTED" and state["stage"] == "HIVE_COMPLETED",
+                "can_recover": state["status"] == "ACTIVE" and state["stage"] in {
+                    "PLAN_READY", "HIVE_COMPLETED",
+                },
             },
         }
         if not include_detail:
             return result
+        mission = journal.read_artifact("mission.json")
+        case_file = journal.read_artifact("case_file.json")
+        signals = list(case_file.get("signals") or [])
+        hypotheses = list(case_file.get("hypotheses") or [])
+        result["dossier"] = {
+            "mission_id": mission.get("mission_id"),
+            "mission_profile": mission.get("mission_profile"),
+            "case_id": mission.get("case_id"),
+            "objective": mission.get("objective"),
+            "constraints": copy.deepcopy(list(mission.get("constraints") or [])),
+            "expected_evidence": copy.deepcopy(list(mission.get("expected_evidence") or [])),
+            "signal_count": len(signals),
+            "hypothesis_count": len(hypotheses),
+            "source_ids": sorted({
+                item.get("source_id") for item in signals
+                if isinstance(item, dict) and isinstance(item.get("source_id"), str)
+            }),
+            "mission_digest": state["bindings"]["mission_digest"],
+            "case_digest": state["bindings"]["case_digest"],
+        }
+        result["proofs"] = {
+            "platform_version": state["platform_version"],
+            "component_versions": copy.deepcopy(state["component_versions"]),
+            "state_digest": state["record_digest"],
+            "manifest_digest": manifest["record_digest"],
+            "audit_digest": audit["record_digest"],
+            "event_tip": state["event_tip"],
+            "event_type_counts": copy.deepcopy(verification["event_type_counts"]),
+            "artifacts": [
+                {"name": entry["path"].split("/", 1)[1], "sha256": entry["sha256"]}
+                for entry in manifest["entries"]
+            ],
+        }
+        result["timeline"] = [
+            {
+                "sequence": event["sequence"],
+                "event_type": event["event_type"],
+                "stage": event["stage"],
+                "status": event["status"],
+                "timestamp_utc": event["timestamp_utc"],
+                "event_digest": event["record_digest"],
+                "previous_event_digest": event["previous_event_digest"],
+                "payload": copy.deepcopy(event["payload"]),
+            }
+            for event in audit["events"]
+        ]
+        result["interruptions_and_recovery"] = [
+            item for item in result["timeline"]
+            if item["event_type"] in {"RUN_INTERRUPTED", "RUN_RESUMED"}
+        ]
+        counts = verification["event_type_counts"]
+        result["anti_replay"] = {
+            "plan_event_count": counts.get("PLAN_READY", 0),
+            "hive_event_count": counts.get("HIVE_COMPLETED", 0),
+            "resume_event_count": counts.get("RUN_RESUMED", 0),
+            "no_completed_stage_reexecution": (
+                counts.get("PLAN_READY", 0) <= 1 and counts.get("HIVE_COMPLETED", 0) <= 1
+            ),
+            "final_attestation_available": False,
+            "resumed_without_agent_reexecution": None,
+        }
         if "planner_result.json" in available:
             planner = journal.read_artifact("planner_result.json")
             result["planner"] = {
@@ -165,14 +235,77 @@ class MissionControlService:
                 "message_count": hive.get("message_count"),
                 "message_chain_verified": hive.get("message_chain_verified"),
             }
+            result["agents"] = [
+                {
+                    "agent_id": item.get("agent_id"),
+                    "status": (item.get("agent_core_result") or {}).get("status"),
+                    "execution_id": (item.get("agent_core_result") or {}).get("execution_id"),
+                    "blueprint_digest": item.get("blueprint_digest"),
+                    "input_message_id": item.get("input_message_id"),
+                    "audit_chain_verified": (
+                        ((item.get("agent_core_result") or {}).get("audit") or {}).get("chain_verified")
+                    ),
+                    "audit_event_count": (
+                        ((item.get("agent_core_result") or {}).get("audit") or {}).get("event_count")
+                    ),
+                }
+                for item in list(hive.get("agent_runs") or [])
+            ]
+            result["messages"] = [
+                {
+                    "sequence": message.get("sequence"),
+                    "message_id": message.get("message_id"),
+                    "message_type": message.get("message_type"),
+                    "sender": message.get("sender"),
+                    "recipient": message.get("recipient"),
+                    "message_hash": message.get("message_hash"),
+                    "previous_message_hash": message.get("previous_message_hash"),
+                    "payload_digest": _digest(message.get("payload")),
+                    "timestamp_utc": message.get("timestamp_utc"),
+                }
+                for message in list(hive.get("messages") or [])
+            ]
         if "final_result.json" in available:
             final = journal.read_artifact("final_result.json")
+            replay = ((final.get("integrity") or {}).get("replay_verification") or {})
             result["final"] = {
                 "platform_status": final.get("status"),
                 "governance_decision": (final.get("governance") or {}).get("decision"),
                 "hive_plan_bound": (final.get("integrity") or {}).get("hive_plan_bound"),
             }
+            result["anti_replay"] = {
+                **copy.deepcopy(replay),
+                "final_attestation_available": True,
+                "resumed_without_agent_reexecution": (
+                    (final.get("integrity") or {}).get("resumed_without_agent_reexecution")
+                ),
+            }
         return result
+
+    def export_proof_bundle(self, run_id: str) -> Dict[str, Any]:
+        """Return a self-contained local proof package after full journal verification."""
+        journal = self._journal(run_id)
+        verification = journal.verify(self._platform_version(), current_runtime_versions())
+        state = journal.state()
+        manifest = _load_json(journal.manifest_path)
+        audit = _load_json(journal.audit_path)
+        artifacts = {
+            entry["path"].split("/", 1)[1]: journal.read_artifact(entry["path"].split("/", 1)[1])
+            for entry in manifest["entries"]
+        }
+        bundle = {
+            "schema_version": "0.2",
+            "export_type": "AXIOM_LOCAL_VERIFIED_PROOF_BUNDLE",
+            "exported_at_utc": self.clock(),
+            "run_id": run_id,
+            "verification": copy.deepcopy(verification),
+            "state": state,
+            "artifact_manifest": manifest,
+            "audit_chain": audit,
+            "artifacts": artifacts,
+        }
+        bundle["bundle_digest"] = _digest(bundle)
+        return bundle
 
     def artifact(self, run_id: str, name: str) -> Any:
         if name not in ARTIFACTS:
@@ -221,6 +354,35 @@ class MissionControlService:
             resume_persistent_mission(
                 self._directory(run_id), self.journal_key, timestamp_utc=self.clock()
             )
+        except JournalError as error:
+            raise MissionControlError(error.code, error.message, 409) from error
+        return self.inspect(run_id)
+
+    def recover_checkpoint(
+        self,
+        run_id: str,
+        expected_stage: Any,
+        expected_event_tip: Any,
+        termination_confirmed: Any,
+    ) -> Dict[str, Any]:
+        """Adopt an abrupt durable checkpoint without crossing the next human gate."""
+        if termination_confirmed is not True:
+            raise MissionControlError(
+                "RECOVERY_CONFIRMATION_ERROR",
+                "Recovery requires explicit confirmation that the original process ended",
+            )
+        journal = self._journal(run_id)
+        state = journal.state()
+        if state["status"] != "ACTIVE" or state["stage"] not in {"PLAN_READY", "HIVE_COMPLETED"}:
+            raise MissionControlError(
+                "RECOVERY_STATE_ERROR", "Run is not an active durable checkpoint", 409
+            )
+        if expected_stage != state["stage"] or expected_event_tip != state["event_tip"]:
+            raise MissionControlError(
+                "RECOVERY_BINDING_ERROR", "Recovery is not bound to the exact checkpoint", 409
+            )
+        try:
+            journal.interrupt("ABRUPT_PROCESS_TERMINATION_CONFIRMED", self.clock())
         except JournalError as error:
             raise MissionControlError(error.code, error.message, 409) from error
         return self.inspect(run_id)

@@ -9,7 +9,8 @@ Dernière mise à jour : 7 novembre 2026
 - audit de base : terminé, `APPROVED` ;
 - porte 1 : corpus et preuves v0.2 fermée et validée ;
 - porte 2 : persistance, interruption et reprise vérifiable fermée et validée ;
-- prochaine porte : Mission Control v0.2 ;
+- porte 3 : Mission Control v0.2 fermée et validée localement ;
+- prochaine porte après clôture : White Paper v1.1 ;
 - publication : interdite ;
 - licence : non décidée ;
 - réseau métier et actions externes : interdits.
@@ -32,18 +33,25 @@ Dernière mise à jour : 7 novembre 2026
 - arrêts brutaux réels validés après les deux frontières durables ;
 - dix preuves de résilience couvrant reprise, récupération confirmée, mauvaise clé, altération, fichier inattendu, dérive de version et liaison de récupération ;
 - chaque plan et chaque exécution de la Ruche sont prouvés exactement une fois ;
-- recette globale passée avec 398 tests et 319 fichiers sous manifeste ;
-- matrice Python 3.10, 3.11, 3.12, 3.13 et 3.14 passée ;
+- recette globale actuelle passée avec 405 tests et 319 fichiers sous manifeste ;
+- matrice actuelle Python 3.10, 3.11, 3.12, 3.13 et 3.14 passée ;
 - démonstration globale passée avec `evidence_v0_2=PASS`.
 - démonstration globale passée avec `resilience=PASS` et dix scénarios.
+- Mission Control v0.2 expose dossier, sources, empreintes, chronologie, agents,
+  messages directs et preuve anti-rejeu ;
+- reprise d'un checkpoint brutal liée au stade et à la pointe exacte, avec
+  confirmation humaine et sans franchissement automatique de la porte suivante ;
+- export local autonome du journal, du manifeste, des artefacts et de leur
+  vérification, avec empreinte globale et sans clé ni chemin absolu ;
+- vingt-deux tests fonctionnels et HTTP de Mission Control passés localement.
+- contrôle visuel du parcours complet passé : plan, approbation, Ruche,
+  gouvernance `REVIEW`, attestation anti-rejeu et accès à l'export.
 
 ## Prochaine reprise autonome
 
-1. rendre visibles le dossier, les pièces et les portes de gouvernance ;
-2. afficher interruptions, récupération, agents, messages et preuves anti-rejeu ;
-3. ajouter l'export local du paquet de preuves ;
-4. éprouver le parcours opérateur complet et ses principaux refus ;
-5. conserver loopback exclusif, jeton de mutation et absence d'actifs distants.
+1. exécuter la clean-room depuis le commit de la porte 3 ;
+2. confirmer la CI privée sur `develop/v1.1.0` ;
+3. ouvrir la porte 4 : White Paper v1.1 et matrice affirmation-preuve.
 
 ## Commande de référence
 

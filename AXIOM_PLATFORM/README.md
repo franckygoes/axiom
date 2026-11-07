@@ -53,7 +53,7 @@ Le Planificateur ne crée pas librement d’agents. Il choisit un profil approuv
 
 Run Journal v0.3 persiste les entrées, le résultat du planificateur, les agents et messages de la Ruche, l'approbation humaine, la décision finale, les interruptions et la reprise. Il vérifie aussi les comptes d'événements anti-rejeu et permet une récupération après arrêt brutal, liée au stade et au dernier événement authentifié. La clé locale n’est jamais écrite dans le dossier ; toute altération, étape manquante ou dérive de version est refusée.
 
-Mission Control v0.1 fournit l'application opérateur locale. Elle présente ELITE, Prompty, la Ruche et les preuves persistées ; elle exige une approbation humaine explicite liée au plan, puis une reprise séparée avant la gouvernance finale. Son serveur standard-library écoute uniquement sur `127.0.0.1`, sans actif ni appel externe.
+Mission Control v0.2 fournit l'application opérateur locale. Elle présente le dossier et ses empreintes, ELITE, Prompty, les agents et messages directs de la Ruche, la chronologie authentifiée et la preuve anti-rejeu. Elle exige une approbation humaine explicite liée au plan, puis une reprise séparée avant la gouvernance finale ; elle peut adopter un checkpoint brutal uniquement après confirmation et liaison exacte, sans franchir la porte suivante. Son export JSON est local et vérifié. Le serveur standard-library écoute uniquement sur `127.0.0.1`, sans actif ni appel externe.
 
 Le Runtime historique v1.0 reste couvert par le parcours de compatibilité :
 

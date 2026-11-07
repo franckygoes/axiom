@@ -45,7 +45,7 @@ def main():
     )
     if demo.returncode or "AXIOM_MISSION_CONTROL_DEMO=PASS" not in demo.stdout:
         raise SystemExit(demo.returncode or 1)
-    print("AXIOM_MISSION_CONTROL_CHECK=PASS manifest_files=%d release_tests=4 control_tests=15 tests_total=19" % count)
+    print("AXIOM_MISSION_CONTROL_CHECK=PASS manifest_files=%d release_tests=4 control_tests=22 tests_total=26" % count)
 
 
 if __name__ == "__main__":

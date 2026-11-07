@@ -30,7 +30,7 @@ class MissionControlHTTPServer(ThreadingHTTPServer):
 
 
 class MissionControlHandler(BaseHTTPRequestHandler):
-    server_version = "AXIOM-Mission-Control/0.1"
+    server_version = "AXIOM-Mission-Control/0.2"
     sys_version = ""
 
     @property
@@ -56,17 +56,32 @@ class MissionControlHandler(BaseHTTPRequestHandler):
         host = value.rsplit(":", 1)[0] if value.count(":") == 1 else value
         return host in {"127.0.0.1", "localhost"}
 
-    def _send(self, status: int, body: bytes, content_type: str) -> None:
+    def _send(
+        self, status: int, body: bytes, content_type: str,
+        extra_headers: dict[str, str] | None = None,
+    ) -> None:
         self.send_response(status)
         self._security_headers()
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
+        for name, value in (extra_headers or {}).items():
+            self.send_header(name, value)
         self.end_headers()
         self.wfile.write(body)
 
     def _json(self, status: int, document: Any) -> None:
         body = (json.dumps(document, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
         self._send(status, body, "application/json; charset=utf-8")
+
+    def _proof_download(self, run_id: str) -> None:
+        document = self.app.service.export_proof_bundle(run_id)
+        body = (json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
+        self._send(
+            200,
+            body,
+            "application/json; charset=utf-8",
+            {"Content-Disposition": 'attachment; filename="%s-proof-bundle.json"' % run_id},
+        )
 
     def _error(self, error: MissionControlError) -> None:
         self._json(error.http_status, {"status": "ERROR", "error": error.to_dict()})
@@ -129,6 +144,10 @@ class MissionControlHandler(BaseHTTPRequestHandler):
             if match:
                 self._json(200, self.app.service.inspect(match.group(1)))
                 return
+            match = re.fullmatch(r"/api/runs/(RUN-PERSIST-[0-9A-F]{16})/export", path)
+            if match:
+                self._proof_download(match.group(1))
+                return
             match = re.fullmatch(
                 r"/api/runs/(RUN-PERSIST-[0-9A-F]{16})/artifacts/([a-z][a-z0-9_]*\.json)", path
             )
@@ -166,6 +185,20 @@ class MissionControlHandler(BaseHTTPRequestHandler):
                 if document:
                     raise MissionControlError("INPUT_ERROR", "Resume body must be empty")
                 self._json(200, self.app.service.resume(resume.group(1)))
+                return
+            recover = re.fullmatch(r"/api/runs/(RUN-PERSIST-[0-9A-F]{16})/recover", path)
+            if recover:
+                if set(document) != {"expected_stage", "expected_event_tip", "termination_confirmed"}:
+                    raise MissionControlError(
+                        "RECOVERY_INPUT_ERROR",
+                        "expected_stage, expected_event_tip and termination_confirmed are required",
+                    )
+                self._json(200, self.app.service.recover_checkpoint(
+                    recover.group(1),
+                    document["expected_stage"],
+                    document["expected_event_tip"],
+                    document["termination_confirmed"],
+                ))
                 return
             raise MissionControlError("NOT_FOUND", "Route not found", 404)
         except MissionControlError as error:

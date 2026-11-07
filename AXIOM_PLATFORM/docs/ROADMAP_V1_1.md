@@ -46,6 +46,12 @@ invalide échoue fermé avec une preuve explicite.
 
 ## Porte 3 — Mission Control v0.2
 
+État : `VALIDÉE`. L'application expose le dossier, les empreintes,
+la chronologie authentifiée, les agents et messages, la reprise explicite et la
+preuve anti-rejeu. L'export JSON autonome est vérifié avant téléchargement.
+Le parcours visuel complet plan, approbation, Ruche, gouvernance et attestation
+finale a été contrôlé sur l'interface loopback.
+
 Rendre visibles le dossier de mission, les pièces, les portes, les
 interruptions, la reprise, les agents, les messages et l'export de preuves.
 Conserver le loopback exclusif, le jeton de mutation et l'absence d'actifs

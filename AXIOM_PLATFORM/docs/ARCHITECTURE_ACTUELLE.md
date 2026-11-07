@@ -46,11 +46,11 @@ ADAPTATEUR DE GOUVERNANCE FERMÉ
 GOVERNANCE KERNEL 1.0
 ALLOW / REVIEW / BLOCK + PASS / FAIL / ERROR + audit
 
-RUN JOURNAL 0.2
+RUN JOURNAL 0.3
 mission + plan + agents/messages + décision + interruptions
 état et chaîne authentifiés, reprise liée aux versions exactes
 
-MISSION CONTROL 0.1 — 127.0.0.1
+MISSION CONTROL 0.2 — 127.0.0.1
 contrat -> revue ELITE/Prompty -> approbation humaine -> Ruche -> gouvernance -> preuves
 ```
 
@@ -64,7 +64,7 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | AXIOM ELITE Agent | 0.1.0 | Évalue mission et dossier avant planification ; expose omissions, contradictions, hypothèses et risques sous-déclarés | Exécutable, déterministe |
 | Mission Registry | 0.1.0 | Ferme les profils cyber, OSINT autorisé, marché historique et fraude synthétique | Registre et corpus exécutables |
 | Run Journal | 0.3.0 | Persiste artefacts, interruptions, approbation, compteurs anti-rejeu et récupération liée au dernier événement | Exécutable, reprise et récupération fail-closed |
-| Mission Control | 0.1.0 | Interface locale de lancement, revue, approbation, exécution, reprise et audit | Exécutable sur loopback |
+| Mission Control | 0.2.0 | Dossier, empreintes, portes, agents/messages, reprise explicite, preuve anti-rejeu et export vérifié | Exécutable sur loopback |
 | Prompt Kernel | 0.1.0 | Compile un Prompt Contract et évalue six facteurs déclarés | Exécutable, déterministe |
 | Agent Core | 0.1.0 | Exécute une action autorisée, la vérifie et journalise | Exécutable et borné |
 | Local Stack | 0.1.0 | Banc d’intégration des trois kernels | Exécutable |

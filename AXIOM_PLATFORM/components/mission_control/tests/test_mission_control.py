@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import tempfile
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -104,6 +106,83 @@ class ServiceTests(unittest.TestCase):
         serialized = b"".join(path.read_bytes() for path in root.rglob("*") if path.is_file())
         self.assertNotIn(KEY, serialized)
 
+    def test_inspection_exposes_dossier_hashes_and_authenticated_timeline(self):
+        service, _ = self.service()
+        example = service.example()
+        run = service.start(example["mission"], example["case_file"])
+        self.assertEqual(run["dossier"]["signal_count"], 6)
+        self.assertEqual(run["dossier"]["hypothesis_count"], 2)
+        self.assertTrue(run["dossier"]["mission_digest"].startswith("sha256:"))
+        self.assertTrue(run["proofs"]["manifest_digest"].startswith("sha256:"))
+        self.assertEqual(run["timeline"][-1]["event_type"], "RUN_INTERRUPTED")
+        self.assertTrue(all(item["event_digest"].startswith("sha256:") for item in run["timeline"]))
+
+    def test_hive_agents_and_direct_messages_remain_auditable(self):
+        service, _ = self.service()
+        example = service.example()
+        run = service.start(example["mission"], example["case_file"])
+        run = service.approve(run["run_id"], "LOCAL-REVIEWER", "Exact plan reviewed.")
+        self.assertEqual([item["agent_id"] for item in run["agents"]], [
+            "SENTINEL", "ANALYST", "CONTRADICTOR", "BRIEFING",
+        ])
+        self.assertTrue(all(item["audit_chain_verified"] for item in run["agents"]))
+        self.assertEqual(len(run["messages"]), 5)
+        self.assertTrue(all(item["payload_digest"].startswith("sha256:") for item in run["messages"]))
+        self.assertEqual(run["messages"][1]["previous_message_hash"], run["messages"][0]["message_hash"])
+
+    def test_final_inspection_exposes_authenticated_anti_replay_proof(self):
+        service, _ = self.service()
+        example = service.example()
+        run = service.start(example["mission"], example["case_file"])
+        service.approve(run["run_id"], "LOCAL-REVIEWER", "Exact plan reviewed.")
+        final = service.resume(run["run_id"])
+        proof = final["anti_replay"]
+        self.assertTrue(proof["final_attestation_available"])
+        self.assertEqual(proof["plan_event_count"], 1)
+        self.assertEqual(proof["hive_event_count"], 1)
+        self.assertTrue(proof["no_completed_stage_reexecution"])
+        self.assertTrue(proof["resumed_without_agent_reexecution"])
+
+    def test_verified_export_is_self_contained_and_key_free(self):
+        service, root = self.service()
+        example = service.example()
+        run = service.start(example["mission"], example["case_file"])
+        bundle = service.export_proof_bundle(run["run_id"])
+        digest = bundle.pop("bundle_digest")
+        encoded = json.dumps(
+            bundle, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")
+        self.assertEqual(digest, "sha256:" + hashlib.sha256(encoded).hexdigest())
+        serialized = json.dumps(bundle, ensure_ascii=False)
+        self.assertNotIn(KEY.decode("utf-8"), serialized)
+        self.assertNotIn(str(root), serialized)
+        self.assertEqual(bundle["verification"]["status"], "PASS")
+        self.assertEqual(set(bundle["artifacts"]), {"mission.json", "case_file.json", "planner_result.json"})
+
+    def test_abrupt_checkpoint_recovery_is_exact_confirmed_and_does_not_cross_gate(self):
+        service, _ = self.service()
+        example = service.example()
+        with patch("axiom_mission_control.service.RunJournal.interrupt", side_effect=SystemExit(91)):
+            with self.assertRaises(SystemExit):
+                service.start(example["mission"], example["case_file"])
+        run_id = service._run_id(example["mission"], example["case_file"])
+        active = service.inspect(run_id)
+        self.assertTrue(active["actions"]["can_recover"])
+        with self.assertRaises(MissionControlError) as unconfirmed:
+            service.recover_checkpoint(run_id, active["stage"], active["proofs"]["event_tip"], False)
+        self.assertEqual(unconfirmed.exception.code, "RECOVERY_CONFIRMATION_ERROR")
+        with self.assertRaises(MissionControlError) as wrong_tip:
+            service.recover_checkpoint(run_id, active["stage"], "sha256:wrong", True)
+        self.assertEqual(wrong_tip.exception.code, "RECOVERY_BINDING_ERROR")
+        recovered = service.recover_checkpoint(
+            run_id, active["stage"], active["proofs"]["event_tip"], True
+        )
+        self.assertEqual(recovered["status"], "INTERRUPTED")
+        self.assertEqual(recovered["stage"], "PLAN_READY")
+        self.assertTrue(recovered["actions"]["can_approve"])
+        self.assertNotIn("hive", recovered)
+        self.assertEqual(recovered["timeline"][-1]["payload"]["reason"], "ABRUPT_PROCESS_TERMINATION_CONFIRMED")
+
 
 class HTTPTests(unittest.TestCase):
     def setUp(self):
@@ -189,6 +268,49 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(final["stage"], "GOVERNANCE_COMPLETED")
         self.assertEqual(final["final"]["governance_decision"], "REVIEW")
+
+    def test_http_export_has_download_contract_and_verified_bundle(self):
+        _, _, example_body = self.request("/api/example")
+        status, _, started_body = self.request(
+            "/api/runs", "POST", json.loads(example_body), token=TOKEN
+        )
+        self.assertEqual(status, 201)
+        run_id = json.loads(started_body)["run_id"]
+        status, headers, body = self.request("/api/runs/%s/export" % run_id)
+        self.assertEqual(status, 200)
+        self.assertEqual(
+            headers["Content-Disposition"],
+            'attachment; filename="%s-proof-bundle.json"' % run_id,
+        )
+        bundle = json.loads(body)
+        self.assertEqual(bundle["export_type"], "AXIOM_LOCAL_VERIFIED_PROOF_BUNDLE")
+        self.assertEqual(bundle["verification"]["status"], "PASS")
+        self.assertTrue(bundle["bundle_digest"].startswith("sha256:"))
+
+    def test_http_recovery_requires_token_exact_binding_and_confirmation(self):
+        example = self.server.service.example()
+        with patch("axiom_mission_control.service.RunJournal.interrupt", side_effect=SystemExit(91)):
+            with self.assertRaises(SystemExit):
+                self.server.service.start(example["mission"], example["case_file"])
+        run_id = self.server.service._run_id(example["mission"], example["case_file"])
+        active = self.server.service.inspect(run_id)
+        body = {
+            "expected_stage": active["stage"],
+            "expected_event_tip": active["proofs"]["event_tip"],
+            "termination_confirmed": True,
+        }
+        status, _, response = self.request(
+            "/api/runs/%s/recover" % run_id, "POST", body
+        )
+        self.assertEqual(status, 403)
+        self.assertEqual(json.loads(response)["error"]["code"], "SESSION_AUTH_ERROR")
+        status, _, response = self.request(
+            "/api/runs/%s/recover" % run_id, "POST", body, token=TOKEN
+        )
+        self.assertEqual(status, 200)
+        recovered = json.loads(response)
+        self.assertEqual(recovered["status"], "INTERRUPTED")
+        self.assertTrue(recovered["actions"]["can_approve"])
 
 
 if __name__ == "__main__":
