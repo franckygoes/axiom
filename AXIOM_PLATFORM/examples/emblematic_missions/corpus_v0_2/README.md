@@ -1,13 +1,17 @@
-# AXIOM Emblematic Evidence Corpus v0.2 — phase 1
+# AXIOM Emblematic Evidence Corpus v0.2
 
-This directory materializes the evidence behind the OSINT and cyber
+This directory materializes the evidence behind the OSINT, cyber, historical
+market and synthetic fraud
 demonstrations. Unlike the compact v0.1 corpus, each signal is derived from a
 frozen local source file whose SHA-256 digest is verified before planning.
 
-The two dossiers are deliberately non-operational:
+The four dossiers are deliberately non-operational:
 
 - the cyber incident, systems and telemetry are synthetic;
 - the OSINT organization and public records are fictional;
+- market observations are synthetic and historical, with no prediction,
+  personalized advice or order placement;
+- fraud entities and events are synthetic, with no accusation or account action;
 - no live collection, personal data, external publication or system action is
   authorized.
 

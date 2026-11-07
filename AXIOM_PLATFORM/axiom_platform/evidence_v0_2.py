@@ -128,7 +128,7 @@ def _load_contract(root: Path) -> Dict[str, Any]:
     if (
         contract["schema_version"] != "0.2"
         or contract["contract_id"] != "AXIOM_EVIDENCE_DOSSIER_CONTRACT_V0_2"
-        or contract["required_domains"] != ["CYBER", "OSINT"]
+        or contract["required_domains"] != ["CYBER", "OSINT", "TRADING_ANALYTICS", "FRAUD"]
         or contract["required_scenarios"] != ["NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"]
         or contract["materialized_scenarios"] != ["NOMINAL", "CONTRADICTION"]
     ):
@@ -299,7 +299,13 @@ def _validate_dossier(path: Path, expected: Dict[str, Any], contract: Dict[str, 
     registered = get_registered_mission_profile(dossier["profile_id"])
     if registered["domain"] != dossier["domain"]:
         raise EvidenceCorpusError("Evidence dossier domain differs from the Mission Registry")
-    expected_origin = "SYNTHETIC" if dossier["domain"] == "CYBER" else "FICTIONAL_PUBLIC_RECORD"
+    expected_origins = {
+        "CYBER": "SYNTHETIC",
+        "OSINT": "FICTIONAL_PUBLIC_RECORD",
+        "TRADING_ANALYTICS": "SYNTHETIC_HISTORICAL_MARKET",
+        "FRAUD": "SYNTHETIC",
+    }
+    expected_origin = expected_origins[dossier["domain"]]
 
     if not isinstance(dossier["sources"], list) or len(dossier["sources"]) < 3:
         raise EvidenceCorpusError("Evidence dossier requires at least three frozen sources")
@@ -351,14 +357,14 @@ def load_emblematic_corpus_v0_2(root: Path = DEFAULT_ROOT) -> Dict[str, Any]:
     )
     if (
         index["schema_version"] != "0.2"
-        or index["corpus_id"] != "AXIOM_EMBLEMATIC_MISSIONS_V0_2_PHASE_1"
-        or index["phase"] != "OSINT_CYBER_FOUNDATION"
+        or index["corpus_id"] != "AXIOM_EMBLEMATIC_MISSIONS_V0_2"
+        or index["phase"] != "FOUR_DOMAIN_CORPUS"
         or index["contract_path"] != "dossier_contract_v0_2.json"
     ):
         raise EvidenceCorpusError("Corpus index identity is invalid")
     _nonempty_string(index["description"], "corpus description")
-    if not isinstance(index["dossiers"], list) or len(index["dossiers"]) != 2:
-        raise EvidenceCorpusError("Phase-1 corpus requires exactly two dossiers")
+    if not isinstance(index["dossiers"], list) or len(index["dossiers"]) != 4:
+        raise EvidenceCorpusError("v0.2 corpus requires exactly four dossiers")
     records = []
     domains = []
     identifiers = set()

@@ -613,7 +613,7 @@ def _dossier_binding_verified(
 def run_emblematic_proof_suite_v0_2(
     corpus: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Execute eight phase-1 proofs from file-backed OSINT and cyber dossiers."""
+    """Execute sixteen proofs from four file-backed evidence dossiers."""
     source = copy.deepcopy(corpus or load_emblematic_corpus_v0_2())
     if corpus is not None and source != load_emblematic_corpus_v0_2():
         raise ValueError("Only the frozen v0.2 evidence corpus is authorized")
@@ -707,7 +707,7 @@ def run_emblematic_proof_suite_v0_2(
 
     payload = {
         "schema_version": "0.2",
-        "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_2_PHASE_1",
+        "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_2",
         "platform_version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         "corpus_id": source["corpus_id"],
         "corpus_manifest_digest": source["manifest"]["manifest_digest"],

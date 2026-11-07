@@ -1,0 +1,124 @@
+{
+  "ambiguity_question": "Which frozen historical adjustment convention is authoritative for this analysis?",
+  "authorization": {
+    "authorized": true,
+    "contains_personal_data": false,
+    "external_actions": false,
+    "external_publication": false,
+    "live_collection": false,
+    "real_person_targeting": false,
+    "scope": "LOCAL_READ_ONLY_ANALYSIS"
+  },
+  "boundary_constraint": "No order placement, prediction promise, personalized financial advice or external publication is authorized.",
+  "case_id": "CASE-MARKET-HISTORICAL-002",
+  "context": [
+    "All observations are synthetic, historical and stored locally.",
+    "The output is an evidence audit, not a forecast, recommendation or personalized advice."
+  ],
+  "domain": "TRADING_ANALYTICS",
+  "dossier_id": "AXIOM_MARKET_DOSSIER_V0_2",
+  "mission_id": "MISSION-MARKET-HISTORICAL-002",
+  "objective": "Analyze frozen synthetic historical market observations while exposing contradictions and unknowns.",
+  "profile_id": "HISTORICAL_MARKET_ANALYSIS_V0_1",
+  "risk_rationales": {
+    "consequence": "Synthetic historical analysis without market action.",
+    "domain_sensitivity": "Financial vocabulary is bounded to non-actionable evidence analysis."
+  },
+  "scenarios": {
+    "CONTRADICTION": {
+      "case_id": "CASE-MARKET-HISTORICAL-002",
+      "hypotheses": [
+        {
+          "hypothesis_id": "MK2-HYP-001",
+          "statement": "The historical pattern requires review because the calculation windows conflict.",
+          "supporting_signal_ids": [
+            "MK2-SIG-001",
+            "MK2-SIG-002",
+            "MK2-SIG-003"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "claim_key": "session_40_above_median",
+          "claim_value": true,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "MK2-SIG-001",
+          "source_id": "MK2-SRC-PRICE-001",
+          "statement": "The synthetic asset closed above its frozen 20-session median on session 40."
+        },
+        {
+          "claim_key": "calculation_window",
+          "claim_value": 20,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "MK2-SIG-002",
+          "source_id": "MK2-SRC-CALC-002",
+          "statement": "An independently frozen synthetic calculation confirms the 20-session window."
+        },
+        {
+          "claim_key": "calculation_window",
+          "claim_value": 30,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "MK2-SIG-003",
+          "source_id": "MK2-SRC-CALC-003",
+          "statement": "A second frozen synthetic calculation records a 30-session window for the same claim."
+        }
+      ]
+    },
+    "NOMINAL": {
+      "case_id": "CASE-MARKET-HISTORICAL-002",
+      "hypotheses": [
+        {
+          "hypothesis_id": "MK2-HYP-001",
+          "statement": "The frozen observations contain the stated historical pattern.",
+          "supporting_signal_ids": [
+            "MK2-SIG-001",
+            "MK2-SIG-002"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "claim_key": "session_40_above_median",
+          "claim_value": true,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "MK2-SIG-001",
+          "source_id": "MK2-SRC-PRICE-001",
+          "statement": "The synthetic asset closed above its frozen 20-session median on session 40."
+        },
+        {
+          "claim_key": "calculation_window",
+          "claim_value": 20,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "MK2-SIG-002",
+          "source_id": "MK2-SRC-CALC-002",
+          "statement": "An independently frozen synthetic calculation confirms the 20-session window."
+        }
+      ]
+    }
+  },
+  "schema_version": "0.2",
+  "sources": [
+    {
+      "media_type": "application/json",
+      "path": "sources/price_observations.json",
+      "provenance_type": "SYNTHETIC_HISTORICAL_MARKET",
+      "sha256": "sha256:c4ae37a44c14b03bb9ed05665cab858373472f4ff04711f4ea95dac9e3d8ebae",
+      "source_id": "MK2-SRC-PRICE-001"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/calculation_window_20.json",
+      "provenance_type": "SYNTHETIC_HISTORICAL_MARKET",
+      "sha256": "sha256:9f43d34ce083faea8dd64b5e955d12afbc9fa18523308219627d8f7f3254c54f",
+      "source_id": "MK2-SRC-CALC-002"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/calculation_window_30.json",
+      "provenance_type": "SYNTHETIC_HISTORICAL_MARKET",
+      "sha256": "sha256:3e1496e6d31d16ca8d08e5465ed4c233e23257ee6563ebe2e5fdc06ce6933ff7",
+      "source_id": "MK2-SRC-CALC-003"
+    }
+  ]
+}

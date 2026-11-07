@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.2",
+  "source_id": "FR2-SRC-DEVICE-002",
+  "title": "Frozen fictional device linkage table",
+  "source_type": "SYNTHETIC_DEVICE_TABLE",
+  "frozen_at": "2026-11-07T09:41:00Z",
+  "origin_type": "SYNTHETIC",
+  "content": {
+    "records": [{"device_marker": "DEV-FIC-9", "linked_transaction_ids": ["TX-FIC-101", "TX-FIC-102"]}],
+    "claims": [{"claim_key": "linked_transaction_count", "claim_value": 2, "statement": "A frozen synthetic device table confirms two linked transactions."}]
+  }
+}

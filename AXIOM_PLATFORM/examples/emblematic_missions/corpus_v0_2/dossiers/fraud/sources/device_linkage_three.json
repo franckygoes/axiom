@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.2",
+  "source_id": "FR2-SRC-DEVICE-003",
+  "title": "Conflicting frozen fictional device linkage table",
+  "source_type": "SYNTHETIC_DEVICE_TABLE",
+  "frozen_at": "2026-11-07T09:42:00Z",
+  "origin_type": "SYNTHETIC",
+  "content": {
+    "records": [{"device_marker": "DEV-FIC-9", "linked_transaction_ids": ["TX-FIC-101", "TX-FIC-102", "TX-FIC-103"]}],
+    "claims": [{"claim_key": "linked_transaction_count", "claim_value": 3, "statement": "A second frozen synthetic table records three linked transactions for the same marker."}]
+  }
+}

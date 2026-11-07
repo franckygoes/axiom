@@ -78,7 +78,7 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/components/mission_registry/` — closed registry for cyber, authorized frozen OSINT, historical market analysis, and synthetic fraud missions.
 - `AXIOM_PLATFORM/components/run_journal/` — authenticated local persistence, interruption, and version-bound resume.
 - `AXIOM_PLATFORM/components/mission_control/` — loopback-only operator application and explicit human gates.
-- `AXIOM_PLATFORM/examples/emblematic_missions/` — the four-domain v0.1 suite plus file-backed, SHA-256-bound OSINT and cyber v0.2 evidence dossiers.
+- `AXIOM_PLATFORM/examples/emblematic_missions/` — four file-backed, SHA-256-bound v0.2 evidence dossiers and sixteen governed scenario proofs.
 - `AXIOM_PLATFORM/components/agent_core/` — bounded action, verification, interruption, and audit.
 - `AXIOM_PLATFORM/components/prompty_planner/` — structured mission to verified Hive Plan.
 - `AXIOM_PLATFORM/components/ruche/` — registered agents and direct governed messages.

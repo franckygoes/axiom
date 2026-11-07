@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.2",
+  "source_id": "MK2-SRC-PRICE-001",
+  "title": "Frozen synthetic historical price observations",
+  "source_type": "SYNTHETIC_PRICE_SERIES",
+  "frozen_at": "2026-11-07T09:30:00Z",
+  "origin_type": "SYNTHETIC_HISTORICAL_MARKET",
+  "content": {
+    "records": [{"asset_id": "SYNTH-ASSET-7", "session": 40, "close": 108.0, "median_20": 104.0}],
+    "claims": [{"claim_key": "session_40_above_median", "claim_value": true, "statement": "The synthetic asset closed above its frozen 20-session median on session 40."}]
+  }
+}

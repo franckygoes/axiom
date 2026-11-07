@@ -66,24 +66,24 @@ class EvidenceCorpusV02Tests(unittest.TestCase):
                 entry["sha256"] = self.file_hash(root / dossier_path)
         self.write(index_path, index)
 
-    def test_contract_loads_exactly_osint_and_cyber(self):
+    def test_contract_loads_exactly_four_closed_domains(self):
         corpus = load_emblematic_corpus_v0_2()
-        self.assertEqual(corpus["phase"], "OSINT_CYBER_FOUNDATION")
+        self.assertEqual(corpus["phase"], "FOUR_DOMAIN_CORPUS")
         self.assertEqual(
             [item["dossier"]["domain"] for item in corpus["dossiers"]],
-            ["CYBER", "OSINT"],
+            ["CYBER", "OSINT", "TRADING_ANALYTICS", "FRAUD"],
         )
 
     def test_manifest_covers_every_corpus_file(self):
         result = verify_corpus_manifest()
-        self.assertEqual(result["file_count"], 13)
+        self.assertEqual(result["file_count"], 21)
         self.assertTrue(result["manifest_digest"].startswith("sha256:"))
 
     def test_every_dossier_and_source_has_a_sha256_binding(self):
         corpus = load_emblematic_corpus_v0_2()
         for item in corpus["dossiers"]:
             self.assertTrue(item["dossier_digest"].startswith("sha256:"))
-            self.assertGreaterEqual(len(item["source_digests"]), 4)
+            self.assertGreaterEqual(len(item["source_digests"]), 3)
             self.assertTrue(all(value.startswith("sha256:") for value in item["source_digests"].values()))
 
     def test_authority_is_local_read_only_and_contains_no_personal_data(self):
@@ -98,11 +98,11 @@ class EvidenceCorpusV02Tests(unittest.TestCase):
             self.assertFalse(authority["contains_personal_data"])
             self.assertFalse(authority["real_person_targeting"])
 
-    def test_phase_one_suite_passes_all_eight_scenarios(self):
+    def test_suite_passes_all_sixteen_scenarios(self):
         result = run_emblematic_proof_suite_v0_2()
         self.assertEqual(result["status"], "PASS")
-        self.assertEqual(result["profile_count"], 2)
-        self.assertEqual(result["scenario_count"], 8)
+        self.assertEqual(result["profile_count"], 4)
+        self.assertEqual(result["scenario_count"], 16)
         self.assertTrue(all(item["status"] == "PASS" for item in result["proofs"]))
 
     def test_plans_are_bound_to_verified_dossiers(self):

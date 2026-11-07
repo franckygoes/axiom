@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.2",
+  "source_id": "MK2-SRC-CALC-003",
+  "title": "Conflicting frozen synthetic 30-session calculation",
+  "source_type": "SYNTHETIC_CALCULATION",
+  "frozen_at": "2026-11-07T09:32:00Z",
+  "origin_type": "SYNTHETIC_HISTORICAL_MARKET",
+  "content": {
+    "records": [{"asset_id": "SYNTH-ASSET-7", "session": 40, "window": 30, "median": 101.0}],
+    "claims": [{"claim_key": "calculation_window", "claim_value": 30, "statement": "A second frozen synthetic calculation records a 30-session window for the same claim."}]
+  }
+}

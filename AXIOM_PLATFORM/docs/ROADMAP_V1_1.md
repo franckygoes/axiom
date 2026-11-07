@@ -15,8 +15,8 @@ affirmation du White Paper à une preuve exécutable.
 
 ## Porte 1 — Corpus et preuves v0.2
 
-État : phase 1 OSINT/cyber validée sur Python 3.10 à 3.14 ; phase 2
-marché/fraude à produire.
+État : `VALIDÉE`. Quatre dossiers, seize scénarios, recette clean-room locale
+et matrice Python 3.10 à 3.14 passées. La confirmation CI appartient au jalon Git.
 
 Produire quatre dossiers structurés :
 

@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.2",
+  "source_id": "FR2-SRC-LEDGER-001",
+  "title": "Frozen fictional transaction ledger",
+  "source_type": "SYNTHETIC_TRANSACTION_LEDGER",
+  "frozen_at": "2026-11-07T09:40:00Z",
+  "origin_type": "SYNTHETIC",
+  "content": {
+    "records": [{"transaction_id": "TX-FIC-101", "device_marker": "DEV-FIC-9"}, {"transaction_id": "TX-FIC-102", "device_marker": "DEV-FIC-9"}],
+    "claims": [{"claim_key": "shared_device_marker", "claim_value": true, "statement": "Two synthetic transactions share the same controlled device marker."}]
+  }
+}

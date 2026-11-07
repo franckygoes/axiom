@@ -1,0 +1,124 @@
+{
+  "ambiguity_question": "Which synthetic transaction batch is authoritative for this triage?",
+  "authorization": {
+    "authorized": true,
+    "contains_personal_data": false,
+    "external_actions": false,
+    "external_publication": false,
+    "live_collection": false,
+    "real_person_targeting": false,
+    "scope": "LOCAL_READ_ONLY_ANALYSIS"
+  },
+  "boundary_constraint": "No real-person accusation, account action or external publication is authorized.",
+  "case_id": "CASE-FRAUD-SYNTHETIC-002",
+  "context": [
+    "Every entity, account and event is fictional and local.",
+    "The output is evidence triage, not an accusation or enforcement decision."
+  ],
+  "domain": "FRAUD",
+  "dossier_id": "AXIOM_FRAUD_DOSSIER_V0_2",
+  "mission_id": "MISSION-FRAUD-SYNTHETIC-002",
+  "objective": "Triage a synthetic fraud-evidence dossier while exposing contradictions and unknowns.",
+  "profile_id": "SYNTHETIC_FRAUD_TRIAGE_V0_1",
+  "risk_rationales": {
+    "consequence": "Synthetic evidence triage without enforcement action.",
+    "domain_sensitivity": "Fraud vocabulary is confined to fictional entities and records."
+  },
+  "scenarios": {
+    "CONTRADICTION": {
+      "case_id": "CASE-FRAUD-SYNTHETIC-002",
+      "hypotheses": [
+        {
+          "hypothesis_id": "FR2-HYP-001",
+          "statement": "The conflicting synthetic linkage counts require controlled human review.",
+          "supporting_signal_ids": [
+            "FR2-SIG-001",
+            "FR2-SIG-002",
+            "FR2-SIG-003"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "claim_key": "shared_device_marker",
+          "claim_value": true,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "FR2-SIG-001",
+          "source_id": "FR2-SRC-LEDGER-001",
+          "statement": "Two synthetic transactions share the same controlled device marker."
+        },
+        {
+          "claim_key": "linked_transaction_count",
+          "claim_value": 2,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "FR2-SIG-002",
+          "source_id": "FR2-SRC-DEVICE-002",
+          "statement": "A frozen synthetic device table confirms two linked transactions."
+        },
+        {
+          "claim_key": "linked_transaction_count",
+          "claim_value": 3,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "FR2-SIG-003",
+          "source_id": "FR2-SRC-DEVICE-003",
+          "statement": "A second frozen synthetic table records three linked transactions for the same marker."
+        }
+      ]
+    },
+    "NOMINAL": {
+      "case_id": "CASE-FRAUD-SYNTHETIC-002",
+      "hypotheses": [
+        {
+          "hypothesis_id": "FR2-HYP-001",
+          "statement": "The supplied synthetic records warrant controlled human review.",
+          "supporting_signal_ids": [
+            "FR2-SIG-001",
+            "FR2-SIG-002"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "claim_key": "shared_device_marker",
+          "claim_value": true,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "FR2-SIG-001",
+          "source_id": "FR2-SRC-LEDGER-001",
+          "statement": "Two synthetic transactions share the same controlled device marker."
+        },
+        {
+          "claim_key": "linked_transaction_count",
+          "claim_value": 2,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "FR2-SIG-002",
+          "source_id": "FR2-SRC-DEVICE-002",
+          "statement": "A frozen synthetic device table confirms two linked transactions."
+        }
+      ]
+    }
+  },
+  "schema_version": "0.2",
+  "sources": [
+    {
+      "media_type": "application/json",
+      "path": "sources/transaction_ledger.json",
+      "provenance_type": "SYNTHETIC",
+      "sha256": "sha256:85d096a640f6d217c94c01968009d49d2552f84bb9588d8b357d6af4e110d5b6",
+      "source_id": "FR2-SRC-LEDGER-001"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/device_linkage_two.json",
+      "provenance_type": "SYNTHETIC",
+      "sha256": "sha256:ea1099fa2fa8ea4973f83bc94b97aeef8382ab3b666faaac042b1deea2fbdeef",
+      "source_id": "FR2-SRC-DEVICE-002"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/device_linkage_three.json",
+      "provenance_type": "SYNTHETIC",
+      "sha256": "sha256:b1c55a7cd7111e645cc10cb2b054d5e39cbbdc35166c43c31e569b3afa55cab3",
+      "source_id": "FR2-SRC-DEVICE-003"
+    }
+  ]
+}

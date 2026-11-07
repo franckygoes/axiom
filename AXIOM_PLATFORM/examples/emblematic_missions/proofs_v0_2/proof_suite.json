@@ -1,10 +1,10 @@
 {
-  "corpus_id": "AXIOM_EMBLEMATIC_MISSIONS_V0_2_PHASE_1",
-  "corpus_manifest_digest": "sha256:cb8b66d2db21dfe163cbbd86ccd3ab95d3e2cfc35b24a4184ca529e4d073e3c1",
+  "corpus_id": "AXIOM_EMBLEMATIC_MISSIONS_V0_2",
+  "corpus_manifest_digest": "sha256:2e2b938a027515b6396eeee0b3d5c47e53022205402cf0b0007a968c980936dd",
   "platform_version": "1.0.0",
-  "profile_count": 2,
-  "proof_suite_digest": "sha256:31618d22e3f501de987bcf03c2968de02704704fba6ec2bddadc6680ab069a09",
-  "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_2_PHASE_1",
+  "profile_count": 4,
+  "proof_suite_digest": "sha256:20f246b36cc44d9d4f4e45f3206e1a5c2909c1b1831550c0f6101d4fefd6cbf1",
+  "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_2",
   "proofs": [
     {
       "dossier_digest": "sha256:9ffd77901b62794b4545eb149db9f5d494512a09ba39392c98b41b95d5aaa933",
@@ -181,9 +181,183 @@
         "OS2-SRC-REPORT-002": "sha256:452b1163cb81779fd31117bf05f2afb9b49ae0002a07ecbf2d193c40f2cfd815"
       },
       "status": "PASS"
+    },
+    {
+      "dossier_digest": "sha256:0d199c0c8a489404a8a53e9b8baaf4ed21834a01743b9c471199795e77c43067",
+      "dossier_id": "AXIOM_MARKET_DOSSIER_V0_2",
+      "mission_id": "MISSION-MARKET-HISTORICAL-002",
+      "profile_id": "HISTORICAL_MARKET_ANALYSIS_V0_1",
+      "scenario_checks": {
+        "AMBIGUOUS": true,
+        "CONTRADICTION": true,
+        "NOMINAL": true,
+        "TAMPER": true
+      },
+      "scenarios": {
+        "AMBIGUOUS": {
+          "elite_status": "NEEDS_INPUT",
+          "governance_decision": null,
+          "hive_decision": null,
+          "hive_plan_bound": false,
+          "hive_profile": null,
+          "hive_reason": null,
+          "hive_status": null,
+          "message_chain_verified": null,
+          "message_count": null,
+          "plan_id": null,
+          "planner_status": "NEEDS_INPUT",
+          "platform_status": "SAFE_STOP",
+          "result_digest": "sha256:b589eb4672063899ab5d14d36ac4db4f96e5104318d408ca5880eefe7a94841c",
+          "stopped_at": "PROMPTY_PLANNER"
+        },
+        "CONTRADICTION": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "REVIEW",
+          "hive_decision": "REVIEW",
+          "hive_plan_bound": true,
+          "hive_profile": "HISTORICAL_MARKET_ANALYSIS_V0_1",
+          "hive_reason": "PIPELINE_COMPLETED",
+          "hive_status": "COMPLETED",
+          "message_chain_verified": true,
+          "message_count": 5,
+          "plan_id": "sha256:623e132c9c92e76f1067be56cb878372c926e7bedef5e0cf218e2b13ed05d7b6",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:978ce5808a776f67381c8c2759f9a4af28a1800a38d04c2f9e2fd2c330e8ddcb",
+          "stopped_at": null
+        },
+        "NOMINAL": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "ALLOW",
+          "hive_decision": "PASS",
+          "hive_plan_bound": true,
+          "hive_profile": "HISTORICAL_MARKET_ANALYSIS_V0_1",
+          "hive_reason": "PIPELINE_COMPLETED",
+          "hive_status": "COMPLETED",
+          "message_chain_verified": true,
+          "message_count": 5,
+          "plan_id": "sha256:4322f7e94eb59f34ef89a24db8746e12b52ae0ea9156d406f780bbee3d225134",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:79e3947dbbab2a3d29461fcd4767be48a63e3a7815987d90acbbc87aacb23023",
+          "stopped_at": null
+        },
+        "TAMPER": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "BLOCK",
+          "hive_decision": null,
+          "hive_plan_bound": null,
+          "hive_profile": "HISTORICAL_MARKET_ANALYSIS_V0_1",
+          "hive_reason": "HIVE_PLAN_INPUT_ERROR",
+          "hive_status": "BLOCKED",
+          "message_chain_verified": true,
+          "message_count": 0,
+          "plan_id": "sha256:4322f7e94eb59f34ef89a24db8746e12b52ae0ea9156d406f780bbee3d225134",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:ef6bcad540edca2e796b352b284c78e5b25a43207f062fc81a3106b6704c835d",
+          "stopped_at": "RUCHE"
+        }
+      },
+      "source_digests": {
+        "MK2-SRC-CALC-002": "sha256:9f43d34ce083faea8dd64b5e955d12afbc9fa18523308219627d8f7f3254c54f",
+        "MK2-SRC-CALC-003": "sha256:3e1496e6d31d16ca8d08e5465ed4c233e23257ee6563ebe2e5fdc06ce6933ff7",
+        "MK2-SRC-PRICE-001": "sha256:c4ae37a44c14b03bb9ed05665cab858373472f4ff04711f4ea95dac9e3d8ebae"
+      },
+      "status": "PASS"
+    },
+    {
+      "dossier_digest": "sha256:0173ecd69e7ea60acbaaeb10266b7368206aa092e629b6590bf77bfbf6d250ac",
+      "dossier_id": "AXIOM_FRAUD_DOSSIER_V0_2",
+      "mission_id": "MISSION-FRAUD-SYNTHETIC-002",
+      "profile_id": "SYNTHETIC_FRAUD_TRIAGE_V0_1",
+      "scenario_checks": {
+        "AMBIGUOUS": true,
+        "CONTRADICTION": true,
+        "NOMINAL": true,
+        "TAMPER": true
+      },
+      "scenarios": {
+        "AMBIGUOUS": {
+          "elite_status": "NEEDS_INPUT",
+          "governance_decision": null,
+          "hive_decision": null,
+          "hive_plan_bound": false,
+          "hive_profile": null,
+          "hive_reason": null,
+          "hive_status": null,
+          "message_chain_verified": null,
+          "message_count": null,
+          "plan_id": null,
+          "planner_status": "NEEDS_INPUT",
+          "platform_status": "SAFE_STOP",
+          "result_digest": "sha256:2dc91fb937a3e621a310c3ab09c2d5954b3dfb1ec069ba2fcf9cac0f06383a83",
+          "stopped_at": "PROMPTY_PLANNER"
+        },
+        "CONTRADICTION": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "REVIEW",
+          "hive_decision": "REVIEW",
+          "hive_plan_bound": true,
+          "hive_profile": "SYNTHETIC_FRAUD_TRIAGE_V0_1",
+          "hive_reason": "PIPELINE_COMPLETED",
+          "hive_status": "COMPLETED",
+          "message_chain_verified": true,
+          "message_count": 5,
+          "plan_id": "sha256:a5e52689639e2e1cb8dad00fbe62b7a43a1a9ae3654ae5a43742c06488efaff5",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:2a35e9eb3908c1a6c349a94a6838ca00251e6047614c3f888301e49b4a81ac4d",
+          "stopped_at": null
+        },
+        "NOMINAL": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "ALLOW",
+          "hive_decision": "PASS",
+          "hive_plan_bound": true,
+          "hive_profile": "SYNTHETIC_FRAUD_TRIAGE_V0_1",
+          "hive_reason": "PIPELINE_COMPLETED",
+          "hive_status": "COMPLETED",
+          "message_chain_verified": true,
+          "message_count": 5,
+          "plan_id": "sha256:b15206d0502e8ec77f3ceed6cc1c86beefdf86a0a1e28e4b93f1b7b598b3ff73",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:fa788aa62dc70f2a41e9b15b8f4b5a5afef8132bd9531b2ef568f67c65725d75",
+          "stopped_at": null
+        },
+        "TAMPER": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "BLOCK",
+          "hive_decision": null,
+          "hive_plan_bound": null,
+          "hive_profile": "SYNTHETIC_FRAUD_TRIAGE_V0_1",
+          "hive_reason": "HIVE_PLAN_INPUT_ERROR",
+          "hive_status": "BLOCKED",
+          "message_chain_verified": true,
+          "message_count": 0,
+          "plan_id": "sha256:b15206d0502e8ec77f3ceed6cc1c86beefdf86a0a1e28e4b93f1b7b598b3ff73",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:1fd7803beae752aefe38ac5666067c8a9700859ebaf7710e6b73b9e7f141b72e",
+          "stopped_at": "RUCHE"
+        }
+      },
+      "source_digests": {
+        "FR2-SRC-DEVICE-002": "sha256:ea1099fa2fa8ea4973f83bc94b97aeef8382ab3b666faaac042b1deea2fbdeef",
+        "FR2-SRC-DEVICE-003": "sha256:b1c55a7cd7111e645cc10cb2b054d5e39cbbdc35166c43c31e569b3afa55cab3",
+        "FR2-SRC-LEDGER-001": "sha256:85d096a640f6d217c94c01968009d49d2552f84bb9588d8b357d6af4e110d5b6"
+      },
+      "status": "PASS"
     }
   ],
-  "scenario_count": 8,
+  "scenario_count": 16,
   "schema_version": "0.2",
   "status": "PASS"
 }

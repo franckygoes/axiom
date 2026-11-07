@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2",
   "contract_id": "AXIOM_EVIDENCE_DOSSIER_CONTRACT_V0_2",
-  "required_domains": ["CYBER", "OSINT"],
+  "required_domains": ["CYBER", "OSINT", "TRADING_ANALYTICS", "FRAUD"],
   "required_scenarios": ["NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"],
   "materialized_scenarios": ["NOMINAL", "CONTRADICTION"],
   "required_authority": {

@@ -103,8 +103,8 @@ def main() -> int:
         and emblematic_proof.get("profile_count") == 4
         and emblematic_proof.get("scenario_count") == 16
         and evidence_proof.get("status") == "PASS"
-        and evidence_proof.get("profile_count") == 2
-        and evidence_proof.get("scenario_count") == 8
+        and evidence_proof.get("profile_count") == 4
+        and evidence_proof.get("scenario_count") == 16
         and persistent_interrupted.get("status") == "INTERRUPTED"
         and persistent_interrupted.get("stage") == "PLAN_READY"
         and persistent_final.get("status") == "COMPLETED"
