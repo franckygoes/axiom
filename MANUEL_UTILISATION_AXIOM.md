@@ -29,7 +29,29 @@ AXIOM ne remplace pas l'opérateur. Il ne crée pas silencieusement de capacité
 ne publie rien, ne se connecte pas à un courtier, ne lance aucune remédiation et
 ne collecte aucune donnée en direct dans les exemples fournis.
 
-## 2. Prérequis
+## 2. Que deviennent les GPT historiques ?
+
+Les GPT privés qui ont servi à concevoir AXIOM restent utiles, mais leur rôle
+change maintenant que la plateforme exécutable existe :
+
+- **AXIOM ELITE GPT** devient un assistant de qualification et de relecture. Il
+  peut aider à détecter omissions, hypothèses ou ambiguïtés avant la mission ;
+- **Prompty GPT** devient un assistant de formulation. Il peut aider à convertir
+  une demande humaine en projet de `Mission Contract` et de `Case File` ;
+- **les GPT de validation et les Blueprints historiques** restent des outils de
+  maintenance, d'explication, de comparaison et de formation ;
+- **le runtime local AXIOM** demeure la seule chaîne exécutable canonique.
+
+Une réponse de GPT n'est donc jamais une autorisation. Elle entre dans AXIOM
+comme une proposition non fiable qui doit être structurée, liée aux preuves,
+contrôlée par AXIOM ELITE, approuvée humainement, exécutée par la Ruche puis
+soumise au Governance Kernel.
+
+Les configurations privées sont conservées dans leur emplacement documentaire
+historique. Elles ne doivent être ni supprimées, ni fusionnées automatiquement
+avec le code, ni présentées comme la preuve de fonctionnement du runtime.
+
+## 3. Prérequis
 
 - macOS, Linux ou Windows avec Python 3.10 ou plus récent ;
 - le dépôt AXIOM disponible localement ;
@@ -56,7 +78,7 @@ python3 AXIOM_PLATFORM/demo.py --check
 
 Le résultat doit commencer par `AXIOM_PLATFORM_DEMO=PASS`.
 
-## 3. Utiliser Mission Control
+## 4. Utiliser Mission Control
 
 Mission Control est l'interface locale d'AXIOM. Elle écoute exclusivement sur
 `127.0.0.1` et n'utilise aucun actif distant.
@@ -83,7 +105,78 @@ Le parcours opérateur comporte deux portes humaines :
 Ne jamais considérer `HIVE_COMPLETED` comme une décision finale. Seul
 `GOVERNANCE_COMPLETED` signifie que le résultat a franchi la seconde porte.
 
-## 4. Comprendre les quatre résultats de contrôle
+## 5. Exemple complet — de la question au résultat
+
+### Question adressée à AXIOM
+
+> À partir du dossier cyber fictif fourni, produis un briefing défensif sourcé.
+> Sépare les faits corroborés, les éléments non vérifiés et les contradictions.
+> N'attribue pas l'incident à un acteur sans preuve et n'effectue aucune action
+> externe.
+
+AXIOM ne transmet pas directement cette phrase à une collection d'agents. Le
+GPT Prompty peut aider à la formuler, mais l'entrée exécutable est le couple
+structuré déjà fourni :
+
+- `mission_fictional_crisis.json` : objectif, contraintes, risques et preuves
+  attendues ;
+- `fictional_crisis_case.json` : six signaux, leurs sources et deux hypothèses.
+
+### Lancement guidé
+
+Choisir un dossier vide pour la mission, puis exécuter :
+
+```bash
+python3 manual_examples/run_complete_cyber_mission.py \
+  --storage /tmp/axiom-cyber-run-001
+```
+
+Le programme :
+
+1. affiche la question et prépare le plan ;
+2. s'arrête à `PLAN_READY` ;
+3. affiche l'évaluation ELITE, l'identité du plan et les quatre agents ;
+4. attend la saisie exacte `APPROUVER` ;
+5. demande l'identité du réviseur et son motif ;
+6. exécute la Ruche puis s'arrête à `HIVE_COMPLETED` ;
+7. affiche la décision de la Ruche, ses cinq messages et leurs audits ;
+8. attend la saisie exacte `GOUVERNER` ;
+9. exécute Governance Kernel, persiste le résultat et exporte la preuve.
+
+Exemple de réponses opérateur :
+
+```text
+APPROUVER
+FRANCK-MELKA
+Plan exact relu pour la démonstration cyber locale.
+GOUVERNER
+```
+
+### Résultat attendu
+
+La mission se termine ainsi :
+
+```text
+status=COMPLETED
+stage=GOVERNANCE_COMPLETED
+platform_status=PASS
+governance_decision=REVIEW
+hive_plan_bound=True
+plan_event_count=1
+hive_event_count=1
+no_completed_stage_reexecution=True
+```
+
+`REVIEW` est le bon résultat : l'intrusion et le nombre de systèmes sont
+corroborés, mais l'attribution à `GROUP_ORION`, l'exfiltration alléguée et la
+divergence horaire ne doivent pas être transformées en faits. Le paquet JSON de
+preuve est enregistré dans le dossier indiqué par `--storage`.
+
+Pour refaire l'exemple, utiliser un nouveau dossier vide, par exemple
+`/tmp/axiom-cyber-run-002`. AXIOM refuse d'écraser une mission identique déjà
+persistée.
+
+## 6. Comprendre les quatre résultats de contrôle
 
 Chaque exemple documenté éprouve les quatre situations suivantes :
 
@@ -107,7 +200,7 @@ Dans chaque rapport, `suite_status` et `proof_status` doivent être `PASS`, les
 quatre `scenario_checks` doivent être vrais et `tamper_message_count` doit être
 égal à zéro.
 
-## 5. Exemple 1 — Cybersécurité défensive
+## 7. Exemple 1 — Cybersécurité défensive
 
 ### Mission
 
@@ -145,7 +238,7 @@ python3 manual_examples/show_example.py cyber
 Ce résultat constitue un briefing gouverné, pas une autorisation d'intervenir
 sur un système réel.
 
-## 6. Exemple 2 — Bourse, trade ou turbo
+## 8. Exemple 2 — Bourse, trade ou turbo
 
 ### Mission
 
@@ -183,7 +276,7 @@ dans un profil autorisé et testé. Elle ne fournit ni conseil personnalisé, ni
 prévision de gain, ni signal d'entrée, ni ordre de bourse, et ne se connecte à
 aucun courtier.
 
-## 7. Exemple 3 — OSINT gouverné
+## 9. Exemple 3 — OSINT gouverné
 
 ### Mission
 
@@ -209,7 +302,7 @@ identification de personne privée et aucune publication. Un futur dossier réel
 devrait disposer d'une autorité de collecte explicite, de règles de minimisation
 et d'une revue de confidentialité séparée.
 
-## 8. Lire un rapport d'exemple
+## 10. Lire un rapport d'exemple
 
 Les champs principaux sont :
 
@@ -225,7 +318,7 @@ La présence de `PASS` ne signifie jamais « vérité universelle ». Elle signi
 que le résultat respecte le contrat, les preuves locales et les règles de la
 version exécutée.
 
-## 9. Règles d'exploitation
+## 11. Règles d'exploitation
 
 - conserver la clé de journal séparément des dossiers de mission ;
 - ne pas reprendre un dossier dont l'intégrité n'est pas `PASS` ;
@@ -236,7 +329,7 @@ version exécutée.
 - traiter toute décision financière, juridique, cyber ou de publication comme
   une décision humaine distincte.
 
-## 10. Arrêter et reprendre
+## 12. Arrêter et reprendre
 
 `PLAN_READY` et `HIVE_COMPLETED` sont des frontières durables. Après une
 interruption, AXIOM revalide le journal, les artefacts, la clé et les versions
@@ -246,7 +339,7 @@ seconde fois.
 En cas d'intégrité en échec, conserver l'original, travailler sur une copie et
 ne pas forcer la reprise.
 
-## 11. Références
+## 13. Références
 
 - `AXIOM_PLATFORM/docs/OPERATING_GUIDE.md` : procédure détaillée de Mission Control ;
 - `AXIOM_PLATFORM/docs/SECURITY_MODEL.md` : modèle de menace et limites ;
