@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.2",
+  "source_id": "OS2-SRC-REGISTRY-001",
+  "title": "Fictional public registry snapshot",
+  "source_type": "PUBLIC_REGISTRY_SNAPSHOT",
+  "frozen_at": "2026-11-07T09:00:00Z",
+  "origin_type": "FICTIONAL_PUBLIC_RECORD",
+  "content": {
+    "records": [
+      {"organization_id": "DEMO-ORG-042", "project_name": "AURORA", "launch_year": 2024, "status": "PILOT"}
+    ],
+    "claims": [
+      {"claim_key": "project_name", "claim_value": "AURORA", "statement": "The frozen fictional registry names the public demonstration project AURORA."},
+      {"claim_key": "project_launch_year", "claim_value": 2024, "statement": "The frozen fictional registry records the AURORA launch year as 2024."},
+      {"claim_key": "project_status", "claim_value": "PILOT", "statement": "The frozen fictional registry records AURORA as a pilot project."}
+    ]
+  }
+}

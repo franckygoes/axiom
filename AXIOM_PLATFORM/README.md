@@ -77,7 +77,7 @@ python3 mission_control.py
 Résultat attendu :
 
 ```text
-AXIOM_PLATFORM_DEMO=PASS ... persistence=COMPLETED resume_stage=GOVERNANCE_COMPLETED resume_events=6 mission_control=GOVERNANCE_COMPLETED approval_bound=true
+AXIOM_PLATFORM_DEMO=PASS ... evidence_v0_2=PASS evidence_profiles=2 evidence_scenarios=8 ... persistence=COMPLETED resume_stage=GOVERNANCE_COMPLETED resume_events=6 mission_control=GOVERNANCE_COMPLETED approval_bound=true
 ```
 
 ## Vérification complète
@@ -96,7 +96,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `components/mission_registry/` : profils de missions emblématiques fermés.
 - `components/run_journal/` : persistance locale authentifiée, interruption et reprise.
 - `components/mission_control/` : interface locale de lancement, revue, approbation, exécution et audit.
-- `examples/emblematic_missions/` : quatre corpus concrets et seize preuves `NOMINAL / AMBIGUOUS / CONTRADICTION / TAMPER`.
+- `examples/emblematic_missions/` : suite v0.1 à quatre domaines, plus dossiers OSINT/cyber v0.2 adossés à des fichiers, leur provenance et huit preuves gouvernées.
 - `components/specialist_factory/` : mission vers spécialiste gouverné figé, puis exécution locale bornée par requête.
 - `components/ruche/` : exécution directe par agents gouvernés.
 - `components/prompt_kernel/` : compilation déterministe du Prompt Contract et risque déclaré.

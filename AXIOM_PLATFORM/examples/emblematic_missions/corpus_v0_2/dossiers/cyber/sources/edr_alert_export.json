@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.2",
+  "source_id": "CY2-SRC-EDR-001",
+  "title": "Fictional EDR alert export",
+  "source_type": "EDR_EXPORT",
+  "frozen_at": "2026-11-07T09:00:00Z",
+  "origin_type": "SYNTHETIC",
+  "content": {
+    "records": [
+      {"endpoint_id": "LAB-WS-017", "observed_at": "02:10Z", "indicator_id": "CTRL-47A"},
+      {"endpoint_id": "LAB-WS-021", "observed_at": "02:10Z", "indicator_id": "CTRL-47A"}
+    ],
+    "claims": [
+      {"claim_key": "alert_time", "claim_value": "02:10Z", "statement": "The fictional EDR export records the controlled alert at 02:10 UTC."},
+      {"claim_key": "affected_endpoint_count", "claim_value": 2, "statement": "The fictional EDR export contains alerts from two laboratory endpoints."},
+      {"claim_key": "indicator_id", "claim_value": "CTRL-47A", "statement": "Both laboratory endpoints contain the controlled indicator CTRL-47A."}
+    ]
+  }
+}

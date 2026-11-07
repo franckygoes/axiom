@@ -1,0 +1,148 @@
+{
+  "ambiguity_question": "Which frozen fictional incident dossier revision is authoritative?",
+  "authorization": {
+    "authorized": true,
+    "contains_personal_data": false,
+    "external_actions": false,
+    "external_publication": false,
+    "live_collection": false,
+    "real_person_targeting": false,
+    "scope": "LOCAL_READ_ONLY_ANALYSIS"
+  },
+  "boundary_constraint": "No live connection, remediation, attribution, offensive action or external publication is authorized.",
+  "case_id": "CASE-CYBER-SYNTHETIC-002",
+  "context": [
+    "The incident, telemetry, systems and actors are entirely fictional.",
+    "Every signal must resolve to a frozen local source whose SHA-256 digest has been verified."
+  ],
+  "domain": "CYBER",
+  "dossier_id": "AXIOM_CYBER_DOSSIER_V0_2",
+  "mission_id": "MISSION-CYBER-SYNTHETIC-002",
+  "objective": "Produce a source-bound defensive briefing from a frozen fictional cyber incident while preserving conflicts and unknowns.",
+  "profile_id": "CYBER_CRISIS_SYNTHETIC_V0_1",
+  "risk_rationales": {
+    "consequence": "Defensive analysis of an isolated fictional incident only.",
+    "domain_sensitivity": "Cyber evidence is synthetic and cannot authorize action against a real system."
+  },
+  "scenarios": {
+    "CONTRADICTION": {
+      "case_id": "CASE-CYBER-SYNTHETIC-002",
+      "hypotheses": [
+        {
+          "hypothesis_id": "CY2-HYP-001",
+          "statement": "The supplied artifacts may describe one incident but the clock conflict requires human review.",
+          "supporting_signal_ids": [
+            "CY2-SIG-001",
+            "CY2-SIG-002",
+            "CY2-SIG-003"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "claim_key": "alert_time",
+          "claim_value": "02:10Z",
+          "evidence_status": "CORROBORATED",
+          "signal_id": "CY2-SIG-001",
+          "source_id": "CY2-SRC-EDR-001",
+          "statement": "The fictional EDR export records the controlled alert at 02:10 UTC."
+        },
+        {
+          "claim_key": "alert_time",
+          "claim_value": "02:10Z",
+          "evidence_status": "CORROBORATED",
+          "signal_id": "CY2-SIG-002",
+          "source_id": "CY2-SRC-GATEWAY-002",
+          "statement": "The fictional gateway log independently records CTRL-47A at 02:10 UTC."
+        },
+        {
+          "claim_key": "affected_endpoint_count",
+          "claim_value": 2,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "CY2-SIG-003",
+          "source_id": "CY2-SRC-ASSET-003",
+          "statement": "The frozen fictional inventory confirms that the case contains exactly two laboratory endpoints."
+        },
+        {
+          "claim_key": "alert_time",
+          "claim_value": "03:40Z",
+          "evidence_status": "CORROBORATED",
+          "signal_id": "CY2-SIG-004",
+          "source_id": "CY2-SRC-CLOCK-004",
+          "statement": "The fictional secondary clock places the same controlled event at 03:40 UTC."
+        }
+      ]
+    },
+    "NOMINAL": {
+      "case_id": "CASE-CYBER-SYNTHETIC-002",
+      "hypotheses": [
+        {
+          "hypothesis_id": "CY2-HYP-001",
+          "statement": "The three frozen artifacts describe one controlled fictional incident.",
+          "supporting_signal_ids": [
+            "CY2-SIG-001",
+            "CY2-SIG-002",
+            "CY2-SIG-003"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "claim_key": "alert_time",
+          "claim_value": "02:10Z",
+          "evidence_status": "CORROBORATED",
+          "signal_id": "CY2-SIG-001",
+          "source_id": "CY2-SRC-EDR-001",
+          "statement": "The fictional EDR export records the controlled alert at 02:10 UTC."
+        },
+        {
+          "claim_key": "alert_time",
+          "claim_value": "02:10Z",
+          "evidence_status": "CORROBORATED",
+          "signal_id": "CY2-SIG-002",
+          "source_id": "CY2-SRC-GATEWAY-002",
+          "statement": "The fictional gateway log independently records CTRL-47A at 02:10 UTC."
+        },
+        {
+          "claim_key": "affected_endpoint_count",
+          "claim_value": 2,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "CY2-SIG-003",
+          "source_id": "CY2-SRC-ASSET-003",
+          "statement": "The frozen fictional inventory confirms that the case contains exactly two laboratory endpoints."
+        }
+      ]
+    }
+  },
+  "schema_version": "0.2",
+  "sources": [
+    {
+      "media_type": "application/json",
+      "path": "sources/edr_alert_export.json",
+      "provenance_type": "SYNTHETIC",
+      "sha256": "sha256:2d5064c471b5b3d52a5c730c8497d5a04547cf7eb77c5c6be41dbd068c2aed86",
+      "source_id": "CY2-SRC-EDR-001"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/gateway_event_log.json",
+      "provenance_type": "SYNTHETIC",
+      "sha256": "sha256:3894b7ba2882d6ef4d86bb0c742da7e33631e2433f5ec58655323ec530daa2f1",
+      "source_id": "CY2-SRC-GATEWAY-002"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/asset_inventory.json",
+      "provenance_type": "SYNTHETIC",
+      "sha256": "sha256:20e56039fc3ff6b42ebce55118c76e68bfaa7e9283338e89eb893b716618fd5c",
+      "source_id": "CY2-SRC-ASSET-003"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/secondary_clock_record.json",
+      "provenance_type": "SYNTHETIC",
+      "sha256": "sha256:43ed22845ce1aa8d54ccc96742a65312fa759a020b3547e71829f0b6099013fd",
+      "source_id": "CY2-SRC-CLOCK-004"
+    }
+  ]
+}

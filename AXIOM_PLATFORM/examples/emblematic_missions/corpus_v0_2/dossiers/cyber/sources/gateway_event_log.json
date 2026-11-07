@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.2",
+  "source_id": "CY2-SRC-GATEWAY-002",
+  "title": "Fictional gateway event log",
+  "source_type": "GATEWAY_LOG",
+  "frozen_at": "2026-11-07T09:00:00Z",
+  "origin_type": "SYNTHETIC",
+  "content": {
+    "records": [
+      {"event_id": "GW-9001", "observed_at": "02:10Z", "indicator_id": "CTRL-47A", "action": "DENY"},
+      {"event_id": "GW-9002", "observed_at": "02:10Z", "indicator_id": "CTRL-47A", "action": "DENY"}
+    ],
+    "claims": [
+      {"claim_key": "alert_time", "claim_value": "02:10Z", "statement": "The fictional gateway log independently records CTRL-47A at 02:10 UTC."},
+      {"claim_key": "gateway_action", "claim_value": "DENY", "statement": "The fictional gateway denied both controlled events."},
+      {"claim_key": "indicator_id", "claim_value": "CTRL-47A", "statement": "The fictional gateway log contains the controlled indicator CTRL-47A."}
+    ]
+  }
+}

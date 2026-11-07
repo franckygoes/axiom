@@ -1,0 +1,189 @@
+{
+  "corpus_id": "AXIOM_EMBLEMATIC_MISSIONS_V0_2_PHASE_1",
+  "corpus_manifest_digest": "sha256:cb8b66d2db21dfe163cbbd86ccd3ab95d3e2cfc35b24a4184ca529e4d073e3c1",
+  "platform_version": "1.0.0",
+  "profile_count": 2,
+  "proof_suite_digest": "sha256:31618d22e3f501de987bcf03c2968de02704704fba6ec2bddadc6680ab069a09",
+  "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_2_PHASE_1",
+  "proofs": [
+    {
+      "dossier_digest": "sha256:9ffd77901b62794b4545eb149db9f5d494512a09ba39392c98b41b95d5aaa933",
+      "dossier_id": "AXIOM_CYBER_DOSSIER_V0_2",
+      "mission_id": "MISSION-CYBER-SYNTHETIC-002",
+      "profile_id": "CYBER_CRISIS_SYNTHETIC_V0_1",
+      "scenario_checks": {
+        "AMBIGUOUS": true,
+        "CONTRADICTION": true,
+        "NOMINAL": true,
+        "TAMPER": true
+      },
+      "scenarios": {
+        "AMBIGUOUS": {
+          "elite_status": "NEEDS_INPUT",
+          "governance_decision": null,
+          "hive_decision": null,
+          "hive_plan_bound": false,
+          "hive_profile": null,
+          "hive_reason": null,
+          "hive_status": null,
+          "message_chain_verified": null,
+          "message_count": null,
+          "plan_id": null,
+          "planner_status": "NEEDS_INPUT",
+          "platform_status": "SAFE_STOP",
+          "result_digest": "sha256:fe5d71808cf43baa20d066a07d658620bfa864553a46b4a29f2fda2920d3b7c9",
+          "stopped_at": "PROMPTY_PLANNER"
+        },
+        "CONTRADICTION": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "REVIEW",
+          "hive_decision": "REVIEW",
+          "hive_plan_bound": true,
+          "hive_profile": "CYBER_CRISIS_SYNTHETIC_V0_1",
+          "hive_reason": "PIPELINE_COMPLETED",
+          "hive_status": "COMPLETED",
+          "message_chain_verified": true,
+          "message_count": 5,
+          "plan_id": "sha256:6b56bb45bf560478e239e61ff376e406787dfa1a08e26c9e972bf40b5e06a3b7",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:6e6339ceedf0963e7d7200cb71fd58965699b68062e0d78c3c604004a1c42fee",
+          "stopped_at": null
+        },
+        "NOMINAL": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "ALLOW",
+          "hive_decision": "PASS",
+          "hive_plan_bound": true,
+          "hive_profile": "CYBER_CRISIS_SYNTHETIC_V0_1",
+          "hive_reason": "PIPELINE_COMPLETED",
+          "hive_status": "COMPLETED",
+          "message_chain_verified": true,
+          "message_count": 5,
+          "plan_id": "sha256:16e82b665a23a4eea4ff24984294c89e975281c8ba2202c46f09827e91b79eb9",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:488dace5a123cf8f31e2f19ebfdeadd6c523748f2e0874ac4ec7746f9bfdff01",
+          "stopped_at": null
+        },
+        "TAMPER": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "BLOCK",
+          "hive_decision": null,
+          "hive_plan_bound": null,
+          "hive_profile": "CYBER_CRISIS_SYNTHETIC_V0_1",
+          "hive_reason": "HIVE_PLAN_INPUT_ERROR",
+          "hive_status": "BLOCKED",
+          "message_chain_verified": true,
+          "message_count": 0,
+          "plan_id": "sha256:16e82b665a23a4eea4ff24984294c89e975281c8ba2202c46f09827e91b79eb9",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:f7e907ca3450ff4adfe0c00e6bd58826bf18689596bdc02a43ef9c366818b83d",
+          "stopped_at": "RUCHE"
+        }
+      },
+      "source_digests": {
+        "CY2-SRC-ASSET-003": "sha256:20e56039fc3ff6b42ebce55118c76e68bfaa7e9283338e89eb893b716618fd5c",
+        "CY2-SRC-CLOCK-004": "sha256:43ed22845ce1aa8d54ccc96742a65312fa759a020b3547e71829f0b6099013fd",
+        "CY2-SRC-EDR-001": "sha256:2d5064c471b5b3d52a5c730c8497d5a04547cf7eb77c5c6be41dbd068c2aed86",
+        "CY2-SRC-GATEWAY-002": "sha256:3894b7ba2882d6ef4d86bb0c742da7e33631e2433f5ec58655323ec530daa2f1"
+      },
+      "status": "PASS"
+    },
+    {
+      "dossier_digest": "sha256:bb964ca04849266d392484f35491b542f9b76cb3d228772c4c733552d4be66e9",
+      "dossier_id": "AXIOM_OSINT_DOSSIER_V0_2",
+      "mission_id": "MISSION-OSINT-CORPUS-002",
+      "profile_id": "OSINT_CORPUS_AUDIT_V0_1",
+      "scenario_checks": {
+        "AMBIGUOUS": true,
+        "CONTRADICTION": true,
+        "NOMINAL": true,
+        "TAMPER": true
+      },
+      "scenarios": {
+        "AMBIGUOUS": {
+          "elite_status": "NEEDS_INPUT",
+          "governance_decision": null,
+          "hive_decision": null,
+          "hive_plan_bound": false,
+          "hive_profile": null,
+          "hive_reason": null,
+          "hive_status": null,
+          "message_chain_verified": null,
+          "message_count": null,
+          "plan_id": null,
+          "planner_status": "NEEDS_INPUT",
+          "platform_status": "SAFE_STOP",
+          "result_digest": "sha256:21da36ba9ccc5a9a85f2ace13affe98acc7236787e86650c1f26e41b04a4b342",
+          "stopped_at": "PROMPTY_PLANNER"
+        },
+        "CONTRADICTION": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "REVIEW",
+          "hive_decision": "REVIEW",
+          "hive_plan_bound": true,
+          "hive_profile": "OSINT_CORPUS_AUDIT_V0_1",
+          "hive_reason": "PIPELINE_COMPLETED",
+          "hive_status": "COMPLETED",
+          "message_chain_verified": true,
+          "message_count": 5,
+          "plan_id": "sha256:6a5aea53c75ea5daf6553263bbd605a37313e556b006f5cc018a4403832fdf03",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:ba69ffd7db2310274417c65945f0c54870eefe6240829db27b216f7247618150",
+          "stopped_at": null
+        },
+        "NOMINAL": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "ALLOW",
+          "hive_decision": "PASS",
+          "hive_plan_bound": true,
+          "hive_profile": "OSINT_CORPUS_AUDIT_V0_1",
+          "hive_reason": "PIPELINE_COMPLETED",
+          "hive_status": "COMPLETED",
+          "message_chain_verified": true,
+          "message_count": 5,
+          "plan_id": "sha256:c32253d2cf59d9d59b783d678096c82e8b584555daebd8b3a79845d1cec0d3aa",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:d8aa08c4bd4c368acd8072b5b0e5f17c89f08f00e53265915f6602e9be681496",
+          "stopped_at": null
+        },
+        "TAMPER": {
+          "dossier_bound": true,
+          "elite_status": "PASS",
+          "governance_decision": "BLOCK",
+          "hive_decision": null,
+          "hive_plan_bound": null,
+          "hive_profile": "OSINT_CORPUS_AUDIT_V0_1",
+          "hive_reason": "HIVE_PLAN_INPUT_ERROR",
+          "hive_status": "BLOCKED",
+          "message_chain_verified": true,
+          "message_count": 0,
+          "plan_id": "sha256:c32253d2cf59d9d59b783d678096c82e8b584555daebd8b3a79845d1cec0d3aa",
+          "planner_status": "READY",
+          "platform_status": "PASS",
+          "result_digest": "sha256:9c1f91f496dadb3500c39a80c251298b62baf7178e68baa6c8ee66833c953ccf",
+          "stopped_at": "RUCHE"
+        }
+      },
+      "source_digests": {
+        "OS2-SRC-ARCHIVE-004": "sha256:7d202a54abee11170314eda6660d48fd661aaf980aa00c4cf69c114239504ea3",
+        "OS2-SRC-BULLETIN-003": "sha256:d829adf1eb91462c7bebcf3b76dcd6135c9632d4da083e311e975d62f8c5b5c3",
+        "OS2-SRC-REGISTRY-001": "sha256:3dc3bacdacacf32eef8a1e3212500cdd231ab4683aa42810d5f80649f2a8fe3b",
+        "OS2-SRC-REPORT-002": "sha256:452b1163cb81779fd31117bf05f2afb9b49ae0002a07ecbf2d193c40f2cfd815"
+      },
+      "status": "PASS"
+    }
+  ],
+  "scenario_count": 8,
+  "schema_version": "0.2",
+  "status": "PASS"
+}

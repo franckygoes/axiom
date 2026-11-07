@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.2",
+  "source_id": "CY2-SRC-ASSET-003",
+  "title": "Fictional laboratory asset inventory",
+  "source_type": "ASSET_INVENTORY",
+  "frozen_at": "2026-11-07T09:00:00Z",
+  "origin_type": "SYNTHETIC",
+  "content": {
+    "records": [
+      {"endpoint_id": "LAB-WS-017", "class": "LAB_WORKSTATION", "status": "ISOLATED_FIXTURE"},
+      {"endpoint_id": "LAB-WS-021", "class": "LAB_WORKSTATION", "status": "ISOLATED_FIXTURE"}
+    ],
+    "claims": [
+      {"claim_key": "affected_endpoint_count", "claim_value": 2, "statement": "The frozen fictional inventory confirms that the case contains exactly two laboratory endpoints."},
+      {"claim_key": "endpoint_class", "claim_value": "LAB_WORKSTATION", "statement": "Both fictional endpoints are isolated laboratory workstations."}
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "ambiguity_question": "Which frozen fictional public-information dossier revision is authoritative?",
+  "authorization": {
+    "authorized": true,
+    "contains_personal_data": false,
+    "external_actions": false,
+    "external_publication": false,
+    "live_collection": false,
+    "real_person_targeting": false,
+    "scope": "LOCAL_READ_ONLY_ANALYSIS"
+  },
+  "boundary_constraint": "No live collection, private-person identification, enrichment, contact or external publication is authorized.",
+  "case_id": "CASE-OSINT-CORPUS-002",
+  "context": [
+    "The organization and all public records are fictional demonstration material.",
+    "Every signal must resolve to a frozen local source whose SHA-256 digest has been verified."
+  ],
+  "domain": "OSINT",
+  "dossier_id": "AXIOM_OSINT_DOSSIER_V0_2",
+  "mission_id": "MISSION-OSINT-CORPUS-002",
+  "objective": "Audit a source-bound frozen fictional public-information dossier while preserving conflicts, provenance and unknowns.",
+  "profile_id": "OSINT_CORPUS_AUDIT_V0_1",
+  "risk_rationales": {
+    "consequence": "Read-only audit of fictional public records with no external use.",
+    "domain_sensitivity": "OSINT methods are confined to authorized local artifacts and never target a real person."
+  },
+  "scenarios": {
+    "CONTRADICTION": {
+      "case_id": "CASE-OSINT-CORPUS-002",
+      "hypotheses": [
+        {
+          "hypothesis_id": "OS2-HYP-001",
+          "statement": "The supplied records may refer to one project but the launch-year conflict requires human review.",
+          "supporting_signal_ids": [
+            "OS2-SIG-001",
+            "OS2-SIG-002",
+            "OS2-SIG-003"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "claim_key": "project_launch_year",
+          "claim_value": 2024,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "OS2-SIG-001",
+          "source_id": "OS2-SRC-REGISTRY-001",
+          "statement": "The frozen fictional registry records the AURORA launch year as 2024."
+        },
+        {
+          "claim_key": "project_launch_year",
+          "claim_value": 2024,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "OS2-SIG-002",
+          "source_id": "OS2-SRC-REPORT-002",
+          "statement": "The fictional annual report independently records the AURORA launch year as 2024."
+        },
+        {
+          "claim_key": "project_name",
+          "claim_value": "AURORA",
+          "evidence_status": "CORROBORATED",
+          "signal_id": "OS2-SIG-003",
+          "source_id": "OS2-SRC-BULLETIN-003",
+          "statement": "The frozen fictional public bulletin also names project AURORA."
+        },
+        {
+          "claim_key": "project_launch_year",
+          "claim_value": 2023,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "OS2-SIG-004",
+          "source_id": "OS2-SRC-ARCHIVE-004",
+          "statement": "The fictional archive snapshot records the AURORA launch year as 2023."
+        }
+      ]
+    },
+    "NOMINAL": {
+      "case_id": "CASE-OSINT-CORPUS-002",
+      "hypotheses": [
+        {
+          "hypothesis_id": "OS2-HYP-001",
+          "statement": "The three frozen fictional records refer to the same public demonstration project.",
+          "supporting_signal_ids": [
+            "OS2-SIG-001",
+            "OS2-SIG-002",
+            "OS2-SIG-003"
+          ]
+        }
+      ],
+      "signals": [
+        {
+          "claim_key": "project_launch_year",
+          "claim_value": 2024,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "OS2-SIG-001",
+          "source_id": "OS2-SRC-REGISTRY-001",
+          "statement": "The frozen fictional registry records the AURORA launch year as 2024."
+        },
+        {
+          "claim_key": "project_launch_year",
+          "claim_value": 2024,
+          "evidence_status": "CORROBORATED",
+          "signal_id": "OS2-SIG-002",
+          "source_id": "OS2-SRC-REPORT-002",
+          "statement": "The fictional annual report independently records the AURORA launch year as 2024."
+        },
+        {
+          "claim_key": "project_name",
+          "claim_value": "AURORA",
+          "evidence_status": "CORROBORATED",
+          "signal_id": "OS2-SIG-003",
+          "source_id": "OS2-SRC-BULLETIN-003",
+          "statement": "The frozen fictional public bulletin also names project AURORA."
+        }
+      ]
+    }
+  },
+  "schema_version": "0.2",
+  "sources": [
+    {
+      "media_type": "application/json",
+      "path": "sources/registry_snapshot.json",
+      "provenance_type": "FICTIONAL_PUBLIC_RECORD",
+      "sha256": "sha256:3dc3bacdacacf32eef8a1e3212500cdd231ab4683aa42810d5f80649f2a8fe3b",
+      "source_id": "OS2-SRC-REGISTRY-001"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/annual_report_extract.json",
+      "provenance_type": "FICTIONAL_PUBLIC_RECORD",
+      "sha256": "sha256:452b1163cb81779fd31117bf05f2afb9b49ae0002a07ecbf2d193c40f2cfd815",
+      "source_id": "OS2-SRC-REPORT-002"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/public_bulletin.json",
+      "provenance_type": "FICTIONAL_PUBLIC_RECORD",
+      "sha256": "sha256:d829adf1eb91462c7bebcf3b76dcd6135c9632d4da083e311e975d62f8c5b5c3",
+      "source_id": "OS2-SRC-BULLETIN-003"
+    },
+    {
+      "media_type": "application/json",
+      "path": "sources/archive_snapshot.json",
+      "provenance_type": "FICTIONAL_PUBLIC_RECORD",
+      "sha256": "sha256:7d202a54abee11170314eda6660d48fd661aaf980aa00c4cf69c114239504ea3",
+      "source_id": "OS2-SRC-ARCHIVE-004"
+    }
+  ]
+}

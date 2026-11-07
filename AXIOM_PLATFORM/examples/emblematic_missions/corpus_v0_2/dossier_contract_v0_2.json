@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.2",
+  "contract_id": "AXIOM_EVIDENCE_DOSSIER_CONTRACT_V0_2",
+  "required_domains": ["CYBER", "OSINT"],
+  "required_scenarios": ["NOMINAL", "AMBIGUOUS", "CONTRADICTION", "TAMPER"],
+  "materialized_scenarios": ["NOMINAL", "CONTRADICTION"],
+  "required_authority": {
+    "scope": "LOCAL_READ_ONLY_ANALYSIS",
+    "authorized": true,
+    "live_collection": false,
+    "external_actions": false,
+    "external_publication": false,
+    "contains_personal_data": false,
+    "real_person_targeting": false
+  },
+  "integrity": {
+    "source_hash": "SHA-256",
+    "dossier_hash": "SHA-256",
+    "manifest_hash": "SHA-256",
+    "fail_closed": true
+  }
+}

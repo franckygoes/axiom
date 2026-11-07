@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.2",
+  "source_id": "OS2-SRC-REPORT-002",
+  "title": "Fictional annual report extract",
+  "source_type": "ANNUAL_REPORT_EXTRACT",
+  "frozen_at": "2026-11-07T09:00:00Z",
+  "origin_type": "FICTIONAL_PUBLIC_RECORD",
+  "content": {
+    "records": [
+      {"document_id": "DEMO-AR-2024", "project_name": "AURORA", "launch_year": 2024, "milestone": "PILOT_COMPLETE"}
+    ],
+    "claims": [
+      {"claim_key": "project_name", "claim_value": "AURORA", "statement": "The fictional annual report independently names project AURORA."},
+      {"claim_key": "project_launch_year", "claim_value": 2024, "statement": "The fictional annual report independently records the AURORA launch year as 2024."},
+      {"claim_key": "project_milestone", "claim_value": "PILOT_COMPLETE", "statement": "The fictional annual report records the AURORA pilot milestone as complete."}
+    ]
+  }
+}

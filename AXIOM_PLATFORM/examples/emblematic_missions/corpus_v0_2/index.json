@@ -1,0 +1,23 @@
+{
+  "contract_path": "dossier_contract_v0_2.json",
+  "corpus_id": "AXIOM_EMBLEMATIC_MISSIONS_V0_2_PHASE_1",
+  "description": "Two richer local evidence dossiers establishing the v0.2 contract before market and fraud dossiers are added.",
+  "dossiers": [
+    {
+      "domain": "CYBER",
+      "dossier_id": "AXIOM_CYBER_DOSSIER_V0_2",
+      "path": "dossiers/cyber/dossier.json",
+      "profile_id": "CYBER_CRISIS_SYNTHETIC_V0_1",
+      "sha256": "sha256:9ffd77901b62794b4545eb149db9f5d494512a09ba39392c98b41b95d5aaa933"
+    },
+    {
+      "domain": "OSINT",
+      "dossier_id": "AXIOM_OSINT_DOSSIER_V0_2",
+      "path": "dossiers/osint/dossier.json",
+      "profile_id": "OSINT_CORPUS_AUDIT_V0_1",
+      "sha256": "sha256:bb964ca04849266d392484f35491b542f9b76cb3d228772c4c733552d4be66e9"
+    }
+  ],
+  "phase": "OSINT_CYBER_FOUNDATION",
+  "schema_version": "0.2"
+}

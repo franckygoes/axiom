@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.2",
+  "source_id": "OS2-SRC-BULLETIN-003",
+  "title": "Fictional public bulletin",
+  "source_type": "PUBLIC_BULLETIN",
+  "frozen_at": "2026-11-07T09:00:00Z",
+  "origin_type": "FICTIONAL_PUBLIC_RECORD",
+  "content": {
+    "records": [
+      {"bulletin_id": "DEMO-BULLETIN-17", "project_name": "AURORA", "launch_year": 2024, "audience": "PUBLIC"}
+    ],
+    "claims": [
+      {"claim_key": "project_name", "claim_value": "AURORA", "statement": "The frozen fictional public bulletin also names project AURORA."},
+      {"claim_key": "project_launch_year", "claim_value": 2024, "statement": "The frozen fictional public bulletin records the AURORA launch year as 2024."}
+    ]
+  }
+}

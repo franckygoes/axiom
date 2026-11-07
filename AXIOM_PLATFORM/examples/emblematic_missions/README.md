@@ -1,6 +1,7 @@
-# AXIOM Emblematic Missions v0.1
+# AXIOM Emblematic Missions
 
-This directory contains four concrete, local and deliberately bounded AXIOM demonstrations:
+The historical v0.1 bundle contains four concrete, local and deliberately
+bounded AXIOM demonstrations:
 
 - synthetic cyber-crisis analysis;
 - audit of an authorized frozen OSINT corpus;
@@ -18,4 +19,26 @@ Each mission is registered in the closed Mission Registry and proves the same fo
 
 The examples never connect to a live system, collect live OSINT, place an order, target a real person, enforce an account action or publish externally.
 
-Run `python3 build_proofs.py` from this directory to regenerate the deterministic proof bundle and its SHA-256 manifest.
+Run `python3 build_proofs.py` from this directory to regenerate the deterministic
+v0.1 proof bundle and its SHA-256 manifest.
+
+## File-backed evidence dossiers v0.2 — phase 1
+
+`corpus_v0_2/` now adds two richer dossiers:
+
+- a defensive, entirely synthetic cyber dossier;
+- an authorized, frozen and fictional public-record OSINT dossier.
+
+Each dossier binds its mission, source files and materialized cases through
+SHA-256. The loader verifies complete manifest coverage, safe relative paths,
+closed local authority, exact source-derived claims, dossier/index bindings and
+the presence or absence of contradictions. The proof suite then exercises eight
+governed scenarios: four outcomes for each dossier.
+
+```bash
+python3 build_corpus_v0_2.py
+python3 build_proofs_v0_2.py
+```
+
+The generated bundle is stored in `proofs_v0_2/`. Trading and fraud remain in
+the safe v0.1 bundle until phase 2 receives equivalent file-backed dossiers.
