@@ -9,6 +9,7 @@ from axiom_platform import (
     execute_legacy_chain,
     run_emblematic_proof_suite,
     run_emblematic_proof_suite_v0_2,
+    run_persistence_resilience_proof_suite,
     run_bounded_specialist_proof,
     run_planned_governed_hive,
     run_specialist_factory,
@@ -45,6 +46,7 @@ def main() -> int:
     )
     emblematic_proof = run_emblematic_proof_suite()
     evidence_proof = run_emblematic_proof_suite_v0_2()
+    persistence_proof = run_persistence_resilience_proof_suite()
     with tempfile.TemporaryDirectory() as holder:
         persistent_directory = Path(holder) / "run"
         persistent_interrupted = start_persistent_mission(
@@ -105,6 +107,8 @@ def main() -> int:
         and evidence_proof.get("status") == "PASS"
         and evidence_proof.get("profile_count") == 4
         and evidence_proof.get("scenario_count") == 16
+        and persistence_proof.get("status") == "PASS"
+        and persistence_proof.get("scenario_count") == 10
         and persistent_interrupted.get("status") == "INTERRUPTED"
         and persistent_interrupted.get("stage") == "PLAN_READY"
         and persistent_final.get("status") == "COMPLETED"
@@ -125,6 +129,7 @@ def main() -> int:
             "specialist_governance=%s specialist_execution=%s audit_chain=%s "
             "bounded_execution=%s emblematic=%s emblematic_profiles=%s emblematic_scenarios=%s "
             "evidence_v0_2=%s evidence_profiles=%s evidence_scenarios=%s "
+            "resilience=%s resilience_scenarios=%s "
             "persistence=%s resume_stage=%s resume_events=%s mission_control=%s approval_bound=%s"
             % (
                 "PASS" if valid else "FAIL",
@@ -151,6 +156,8 @@ def main() -> int:
                 evidence_proof.get("status"),
                 evidence_proof.get("profile_count"),
                 evidence_proof.get("scenario_count"),
+                persistence_proof.get("status"),
+                persistence_proof.get("scenario_count"),
                 persistent_final.get("status"),
                 persistent_final.get("stage"),
                 persistent_final.get("journal_verification", {}).get("event_count"),
@@ -170,6 +177,7 @@ def main() -> int:
                 "bounded_execution_proof": bounded_proof,
                 "emblematic_mission_proof": emblematic_proof,
                 "file_backed_evidence_proof_v0_2": evidence_proof,
+                "persistence_resilience_proof_v0_2": persistence_proof,
                 "persistent_interruption": persistent_interrupted,
                 "persistent_resume": persistent_final,
                 "mission_control": {

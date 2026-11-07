@@ -1,4 +1,4 @@
-# AXIOM Run Journal v0.2.0
+# AXIOM Run Journal v0.3.0
 
 Run Journal persists one governed mission as authenticated local JSON:
 
@@ -10,5 +10,11 @@ Run Journal persists one governed mission as authenticated local JSON:
 - an optional human approval bound to the exact plan, reviewer identifier and rationale.
 
 A resume operation requires the same local authentication key and the exact platform/component versions. Altered state, artifacts, audit events, manifests, unexpected files, invalid transitions and version drift fail closed.
+
+Verification also reports authenticated event-type counts. AXIOM uses those
+counts and immutable planner/Hive artifact digests to prove that a completed
+stage was not executed twice. Abrupt recovery is accepted only from an active,
+fully verified checkpoint, after explicit termination confirmation, and must
+bind the exact stage and audit-chain tip.
 
 The authentication key is supplied by the local operator at runtime and is never written into the journal.

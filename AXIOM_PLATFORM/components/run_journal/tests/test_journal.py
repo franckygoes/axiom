@@ -74,6 +74,17 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(resumed["stage"], "PLAN_READY")
         self.assertEqual(resumed["status"], "ACTIVE")
 
+    def test_verification_counts_events_for_replay_detection(self):
+        _, journal = self.journal()
+        self.plan(journal)
+        journal.interrupt("operator checkpoint", "2026-11-06T17:02:00Z")
+        journal.resume("2026-11-06T17:03:00Z")
+        counts = journal.verify()["event_type_counts"]
+        self.assertEqual(counts["MISSION_ACCEPTED"], 1)
+        self.assertEqual(counts["PLAN_READY"], 1)
+        self.assertEqual(counts["RUN_INTERRUPTED"], 1)
+        self.assertEqual(counts["RUN_RESUMED"], 1)
+
     def test_human_approval_is_bound_to_exact_plan(self):
         _, journal = self.journal()
         self.plan(journal)

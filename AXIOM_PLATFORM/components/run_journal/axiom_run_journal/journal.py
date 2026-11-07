@@ -453,4 +453,10 @@ class RunJournal:
             "artifact_count": len(actual_artifacts),
             "event_count": len(audit["events"]),
             "event_tip": state["event_tip"],
+            "event_type_counts": {
+                event_type: sum(
+                    event["event_type"] == event_type for event in audit["events"]
+                )
+                for event_type in sorted({event["event_type"] for event in audit["events"]})
+            },
         }

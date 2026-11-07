@@ -63,7 +63,7 @@ class StructureTests(unittest.TestCase):
         self.assertEqual((ROOT / "components" / "specialist_factory" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "elite_agent" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "mission_registry" / "VERSION").read_text().strip(), "0.1.0")
-        self.assertEqual((ROOT / "components" / "run_journal" / "VERSION").read_text().strip(), "0.2.0")
+        self.assertEqual((ROOT / "components" / "run_journal" / "VERSION").read_text().strip(), "0.3.0")
         self.assertEqual((ROOT / "components" / "mission_control" / "VERSION").read_text().strip(), "0.1.0")
 
     def test_ruche_uses_shared_kernels(self):

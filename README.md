@@ -60,7 +60,7 @@ python3 AXIOM_PLATFORM/verify_release.py
 Current local reference result:
 
 ```text
-AXIOM_PLATFORM_CHECK=PASS ... tests_total=387
+AXIOM_PLATFORM_CHECK=PASS ... tests_total=398
 ```
 
 Run the end-to-end demonstration:
@@ -76,9 +76,10 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/components/prompt_kernel/` — deterministic Prompt Contract compilation and declared-risk evaluation.
 - `AXIOM_PLATFORM/components/elite_agent/` — pre-planning semantic assessment of omissions, contradictions, assumptions, observed risks, confidence, and evidence.
 - `AXIOM_PLATFORM/components/mission_registry/` — closed registry for cyber, authorized frozen OSINT, historical market analysis, and synthetic fraud missions.
-- `AXIOM_PLATFORM/components/run_journal/` — authenticated local persistence, interruption, and version-bound resume.
+- `AXIOM_PLATFORM/components/run_journal/` — authenticated persistence, cross-process resume, abrupt recovery, version binding, and anti-replay counts.
 - `AXIOM_PLATFORM/components/mission_control/` — loopback-only operator application and explicit human gates.
 - `AXIOM_PLATFORM/examples/emblematic_missions/` — four file-backed, SHA-256-bound v0.2 evidence dossiers and sixteen governed scenario proofs.
+- `AXIOM_PLATFORM/examples/persistence_recovery/` — cross-process resume, abrupt recovery and anti-replay proof suite.
 - `AXIOM_PLATFORM/components/agent_core/` — bounded action, verification, interruption, and audit.
 - `AXIOM_PLATFORM/components/prompty_planner/` — structured mission to verified Hive Plan.
 - `AXIOM_PLATFORM/components/ruche/` — registered agents and direct governed messages.

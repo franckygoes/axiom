@@ -22,7 +22,7 @@ for component in (
 from axiom_hive import AxiomHive  # noqa: E402
 from axiom_missions import get_profile as get_registered_mission_profile  # noqa: E402
 from axiom_prompty import PromptyPlanner  # noqa: E402
-from axiom_run_journal import RunJournal  # noqa: E402
+from axiom_run_journal import JournalError, RunJournal  # noqa: E402
 from axiom_runtime import execute_chain, execute_runtime  # noqa: E402
 from axiom_specialist_factory import (  # noqa: E402
     SpecialistFactory,
@@ -266,6 +266,15 @@ def _continue_persistent_mission(
     if state["stage"] == "HIVE_COMPLETED":
         planner_result = journal.read_artifact("planner_result.json")
         hive_result = journal.read_artifact("hive_result.json")
+        replay_verification = journal.verify(
+            expected_platform_version=(ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+            expected_component_versions=current_runtime_versions(),
+        )
+        event_counts = replay_verification["event_type_counts"]
+        no_completed_stage_reexecution = (
+            event_counts.get("PLAN_READY") == 1
+            and event_counts.get("HIVE_COMPLETED") == 1
+        )
         governed = govern_recorded_hive_result(hive_result, timestamp_utc=timestamp_utc)
         final_result = {
             **governed,
@@ -278,7 +287,18 @@ def _continue_persistent_mission(
                     hive_result.get("hive_plan_id")
                     == (planner_result.get("hive_plan") or {}).get("plan_id")
                 ),
-                "resumed_without_agent_reexecution": True,
+                "resumed_without_agent_reexecution": (
+                    event_counts.get("RUN_RESUMED", 0) >= 1
+                    and no_completed_stage_reexecution
+                ),
+                "replay_verification": {
+                    "plan_event_count": event_counts.get("PLAN_READY", 0),
+                    "hive_event_count": event_counts.get("HIVE_COMPLETED", 0),
+                    "resume_event_count": event_counts.get("RUN_RESUMED", 0),
+                    "planner_artifact_digest": digest(planner_result),
+                    "hive_artifact_digest": digest(hive_result),
+                    "no_completed_stage_reexecution": no_completed_stage_reexecution,
+                },
             },
         }
         journal.record(
@@ -328,6 +348,47 @@ def resume_persistent_mission(
         expected_platform_version=(ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         expected_component_versions=current_runtime_versions(),
     )
+    journal.resume(timestamp_utc)
+    return _continue_persistent_mission(journal, stop_after, timestamp_utc)
+
+
+def recover_persistent_mission(
+    run_directory: Path,
+    journal_key: bytes,
+    expected_stage: str,
+    expected_event_tip: str,
+    termination_confirmed: bool = False,
+    stop_after: Optional[str] = None,
+    timestamp_utc: str = "2026-11-06T17:00:00Z",
+) -> Dict[str, Any]:
+    """Recover an authenticated checkpoint after confirmed termination of its process."""
+    if stop_after not in {None, "HIVE_COMPLETED"}:
+        raise ValueError("A recovered mission may stop only after HIVE_COMPLETED")
+    if termination_confirmed is not True:
+        raise JournalError(
+            "RECOVERY_CONFIRMATION_ERROR",
+            "Recovery requires explicit confirmation that the original process ended",
+            "termination_confirmed",
+        )
+    journal = RunJournal.load(
+        Path(run_directory), journal_key,
+        expected_platform_version=(ROOT / "VERSION").read_text(encoding="utf-8").strip(),
+        expected_component_versions=current_runtime_versions(),
+    )
+    state = journal.state()
+    if state["status"] != "ACTIVE" or state["stage"] not in {"PLAN_READY", "HIVE_COMPLETED"}:
+        raise JournalError(
+            "RECOVERY_STATE_ERROR",
+            "Abrupt recovery requires an active durable checkpoint",
+            "status",
+        )
+    if state["stage"] != expected_stage or state["event_tip"] != expected_event_tip:
+        raise JournalError(
+            "RECOVERY_BINDING_ERROR",
+            "Recovery request is not bound to the exact durable checkpoint",
+            "event_tip",
+        )
+    journal.interrupt("ABRUPT_PROCESS_TERMINATION_CONFIRMED", timestamp_utc)
     journal.resume(timestamp_utc)
     return _continue_persistent_mission(journal, stop_after, timestamp_utc)
 

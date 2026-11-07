@@ -8,7 +8,8 @@ Dernière mise à jour : 7 novembre 2026
 - base : `v1.0.0` au commit `cc40be635b9eda882a06e2d5f3a65903a2633eb7` ;
 - audit de base : terminé, `APPROVED` ;
 - porte 1 : corpus et preuves v0.2 fermée et validée ;
-- prochaine porte : persistance, interruption et reprise vérifiable ;
+- porte 2 : persistance, interruption et reprise vérifiable fermée et validée ;
+- prochaine porte : Mission Control v0.2 ;
 - publication : interdite ;
 - licence : non décidée ;
 - réseau métier et actions externes : interdits.
@@ -26,17 +27,23 @@ Dernière mise à jour : 7 novembre 2026
 - dossiers cyber, OSINT, marché historique et fraude liés à vingt-et-un fichiers locaux par SHA-256 ;
 - seize preuves v0.2 régénérables (`NOMINAL / AMBIGUOUS / CONTRADICTION / TAMPER`) ;
 - provenance, couverture, chemins, autorité, altérations, portabilité et artefacts générés couverts par dix-sept tests.
-- recette globale passée avec 387 tests et 312 fichiers sous manifeste ;
+- Run Journal v0.3 avec compteurs d'événements anti-rejeu et récupération liée au dernier événement authentifié ;
+- reprises inter-processus validées après `PLAN_READY` et `HIVE_COMPLETED` ;
+- arrêts brutaux réels validés après les deux frontières durables ;
+- dix preuves de résilience couvrant reprise, récupération confirmée, mauvaise clé, altération, fichier inattendu, dérive de version et liaison de récupération ;
+- chaque plan et chaque exécution de la Ruche sont prouvés exactement une fois ;
+- recette globale passée avec 398 tests et 319 fichiers sous manifeste ;
 - matrice Python 3.10, 3.11, 3.12, 3.13 et 3.14 passée ;
 - démonstration globale passée avec `evidence_v0_2=PASS`.
+- démonstration globale passée avec `resilience=PASS` et dix scénarios.
 
 ## Prochaine reprise autonome
 
-1. éprouver la reprise dans un nouveau processus après `PLAN_READY` ;
-2. éprouver la reprise dans un nouveau processus après `HIVE_COMPLETED` ;
-3. couvrir arrêt brutal, mauvaise clé, altération, fichier inattendu et dérive de version ;
-4. prouver qu'aucun agent terminé n'est réexécuté silencieusement ;
-5. exécuter recette complète, clean-room, CI et matrice Python.
+1. rendre visibles le dossier, les pièces et les portes de gouvernance ;
+2. afficher interruptions, récupération, agents, messages et preuves anti-rejeu ;
+3. ajouter l'export local du paquet de preuves ;
+4. éprouver le parcours opérateur complet et ses principaux refus ;
+5. conserver loopback exclusif, jeton de mutation et absence d'actifs distants.
 
 ## Commande de référence
 

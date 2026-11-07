@@ -33,6 +33,10 @@ externe, altération bloquée avant le premier message.
 
 ## Porte 2 — Persistance, interruption et reprise
 
+État : `VALIDÉE`. Reprises et récupérations après `PLAN_READY` et
+`HIVE_COMPLETED` sont exécutées dans de nouveaux processus. Dix scénarios
+prouvent l'anti-rejeu et les refus fail-closed sous Python 3.10 à 3.14.
+
 Éprouver la reprise dans un nouveau processus après les frontières
 `PLAN_READY` et `HIVE_COMPLETED`, ainsi que l'arrêt brutal, la mauvaise clé,
 l'altération d'artefact, le fichier inattendu et la dérive de version.

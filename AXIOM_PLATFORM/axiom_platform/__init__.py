@@ -14,7 +14,9 @@ from .runtime import (
     run_specialist_factory,
     start_persistent_mission,
     resume_persistent_mission,
+    recover_persistent_mission,
 )
+from .resilience_v0_2 import run_persistence_resilience_proof_suite
 
 __all__ = [
     "derive_governance_category",
@@ -32,4 +34,6 @@ __all__ = [
     "run_specialist_factory",
     "start_persistent_mission",
     "resume_persistent_mission",
+    "recover_persistent_mission",
+    "run_persistence_resilience_proof_suite",
 ]

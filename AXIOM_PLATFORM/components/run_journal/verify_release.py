@@ -40,7 +40,7 @@ def main():
         )
         if result.returncode:
             raise SystemExit(result.returncode)
-    print("AXIOM_RUN_JOURNAL_CHECK=PASS manifest_files=%d release_tests=4 journal_tests=20 tests_total=24" % count)
+    print("AXIOM_RUN_JOURNAL_CHECK=PASS manifest_files=%d release_tests=4 journal_tests=21 tests_total=25" % count)
 
 
 if __name__ == "__main__":

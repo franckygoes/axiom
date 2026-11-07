@@ -1,0 +1,163 @@
+{
+  "platform_version": "1.0.0",
+  "proof_suite_digest": "sha256:81948cc05aa83a5d201d2c7f9cf667eb6206a0bfbf659612bb9dc9dba550b635",
+  "proof_suite_id": "AXIOM_PERSISTENCE_RESILIENCE_PROOF_SUITE_V0_2",
+  "proofs": [
+    {
+      "checks": {
+        "checkpoint_interrupted": true,
+        "completed": true,
+        "no_reexecution": true,
+        "separate_process": true
+      },
+      "observed": {
+        "final_stage": "GOVERNANCE_COMPLETED",
+        "final_status": "COMPLETED",
+        "governance_decision": "REVIEW",
+        "hive_artifact_digest": "sha256:d660bd27830e6ad18b6330afb2187aca0bfe0babf874bdb1ea5464be72c8507a",
+        "hive_event_count": 1,
+        "no_completed_stage_reexecution": true,
+        "plan_event_count": 1,
+        "planner_artifact_digest": "sha256:1f110ab4a135a184f20b318ceccebc724ba4144f2f5893e54c0759f3e6110923",
+        "resume_event_count": 1,
+        "resumed_without_agent_reexecution": true
+      },
+      "scenario": "CONTROLLED_RESUME_PLAN_READY",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "checkpoint_interrupted": true,
+        "completed": true,
+        "no_reexecution": true,
+        "separate_process": true
+      },
+      "observed": {
+        "final_stage": "GOVERNANCE_COMPLETED",
+        "final_status": "COMPLETED",
+        "governance_decision": "REVIEW",
+        "hive_artifact_digest": "sha256:d660bd27830e6ad18b6330afb2187aca0bfe0babf874bdb1ea5464be72c8507a",
+        "hive_event_count": 1,
+        "no_completed_stage_reexecution": true,
+        "plan_event_count": 1,
+        "planner_artifact_digest": "sha256:1f110ab4a135a184f20b318ceccebc724ba4144f2f5893e54c0759f3e6110923",
+        "resume_event_count": 1,
+        "resumed_without_agent_reexecution": true
+      },
+      "scenario": "CONTROLLED_RESUME_HIVE_COMPLETED",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "abrupt_exit": true,
+        "durable_active_checkpoint": true,
+        "no_reexecution": true,
+        "recovery_audited": true,
+        "separate_recovery_process": true
+      },
+      "observed": {
+        "final_stage": "GOVERNANCE_COMPLETED",
+        "final_status": "COMPLETED",
+        "governance_decision": "REVIEW",
+        "hive_artifact_digest": "sha256:d660bd27830e6ad18b6330afb2187aca0bfe0babf874bdb1ea5464be72c8507a",
+        "hive_event_count": 1,
+        "no_completed_stage_reexecution": true,
+        "plan_event_count": 1,
+        "planner_artifact_digest": "sha256:1f110ab4a135a184f20b318ceccebc724ba4144f2f5893e54c0759f3e6110923",
+        "resume_event_count": 1,
+        "resumed_without_agent_reexecution": true
+      },
+      "scenario": "ABRUPT_RECOVERY_PLAN_READY",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "abrupt_exit": true,
+        "durable_active_checkpoint": true,
+        "no_reexecution": true,
+        "recovery_audited": true,
+        "separate_recovery_process": true
+      },
+      "observed": {
+        "final_stage": "GOVERNANCE_COMPLETED",
+        "final_status": "COMPLETED",
+        "governance_decision": "REVIEW",
+        "hive_artifact_digest": "sha256:d660bd27830e6ad18b6330afb2187aca0bfe0babf874bdb1ea5464be72c8507a",
+        "hive_event_count": 1,
+        "no_completed_stage_reexecution": true,
+        "plan_event_count": 1,
+        "planner_artifact_digest": "sha256:1f110ab4a135a184f20b318ceccebc724ba4144f2f5893e54c0759f3e6110923",
+        "resume_event_count": 1,
+        "resumed_without_agent_reexecution": true
+      },
+      "scenario": "ABRUPT_RECOVERY_HIVE_COMPLETED",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "blocked": true,
+        "expected_error": true
+      },
+      "observed": {
+        "error_code": "STATE_AUTH_ERROR"
+      },
+      "scenario": "WRONG_KEY",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "blocked": true,
+        "expected_error": true
+      },
+      "observed": {
+        "error_code": "MANIFEST_COVERAGE_ERROR"
+      },
+      "scenario": "ARTIFACT_TAMPER",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "blocked": true,
+        "expected_error": true
+      },
+      "observed": {
+        "error_code": "JOURNAL_STRUCTURE_ERROR"
+      },
+      "scenario": "UNEXPECTED_FILE",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "blocked": true
+      },
+      "observed": {
+        "error_code": "VERSION_DRIFT"
+      },
+      "scenario": "VERSION_DRIFT",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "blocked": true
+      },
+      "observed": {
+        "error_code": "RECOVERY_BINDING_ERROR"
+      },
+      "scenario": "RECOVERY_BINDING",
+      "status": "PASS"
+    },
+    {
+      "checks": {
+        "blocked": true
+      },
+      "observed": {
+        "error_code": "RECOVERY_CONFIRMATION_ERROR"
+      },
+      "scenario": "RECOVERY_CONFIRMATION",
+      "status": "PASS"
+    }
+  ],
+  "scenario_count": 10,
+  "schema_version": "0.2",
+  "status": "PASS"
+}
