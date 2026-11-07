@@ -98,6 +98,7 @@ class StructureTests(unittest.TestCase):
 
     def test_v1_documentation_set_is_complete(self):
         required = {
+            "CLAIM_EVIDENCE_MATRIX_V1_1.md",
             "INSTALLATION.md", "OPERATING_GUIDE.md", "RELEASE_ACCEPTANCE.md",
             "SECURITY_MODEL.md", "WHITE_PAPER.md",
         }
@@ -106,6 +107,14 @@ class StructureTests(unittest.TestCase):
         self.assertIn("127.0.0.1", security)
         self.assertIn("HMAC-SHA-256", security)
         self.assertIn("hors périmètre", security)
+
+    def test_v1_1_claim_evidence_matrix_is_bounded(self):
+        matrix = (ROOT / "docs" / "CLAIM_EVIDENCE_MATRIX_V1_1.md").read_text(encoding="utf-8")
+        self.assertEqual(sum("| AX-%02d |" % index in matrix for index in range(1, 21)), 20)
+        self.assertIn("artefact exécutable ou manifesté", matrix)
+        self.assertIn("Limite explicite", matrix)
+        self.assertIn("406 tests", matrix)
+        self.assertNotIn("/Users/", matrix)
 
     def test_distributed_metadata_has_no_owner_absolute_path(self):
         targets = list((ROOT / "docs").glob("*.md")) + [ROOT / "lineage" / "SOURCE_LINEAGE.json"]

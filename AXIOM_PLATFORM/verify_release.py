@@ -82,7 +82,7 @@ def main():
         "AXIOM_PLATFORM_CHECK=PASS manifest_files=%d governance_tests=41 "
         "prompt_tests=50 agent_tests=53 elite_tests=16 mission_registry_tests=12 "
         "prompty_tests=33 run_journal_tests=25 mission_control_tests=26 hive_tests=28 "
-        "stack_tests=16 platform_tests=92 release_tests=13 tests_total=405"
+        "stack_tests=16 platform_tests=92 release_tests=14 tests_total=406"
         % count
     )
 

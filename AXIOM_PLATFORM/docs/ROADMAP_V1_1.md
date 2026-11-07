@@ -62,6 +62,11 @@ complet et sur les principaux refus.
 
 ## Porte 4 — White Paper v1.1
 
+État : `VALIDÉE`. Le White Paper décrit le candidat réel, les quatre études de
+cas, les dix scénarios de résilience, Mission Control v0.2, le modèle de menace
+et les limites. Vingt affirmations sont liées à un artefact, un contrôle
+exécutable et une limite dans la matrice v1.1.
+
 Actualiser l'architecture, les quatre études de cas, les résultats de
 résilience, le modèle de menace, les limites et la matrice affirmation-preuve.
 

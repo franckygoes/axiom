@@ -21,7 +21,7 @@ les démonstrations, le journal persistant et les scénarios emblématiques. Le
 résultat de référence se termine par :
 
 ```text
-AXIOM_PLATFORM_CHECK=PASS ... tests_total=370
+AXIOM_PLATFORM_CHECK=PASS ... tests_total=406
 ```
 
 ## Exécuter la démonstration

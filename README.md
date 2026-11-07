@@ -60,7 +60,7 @@ python3 AXIOM_PLATFORM/verify_release.py
 Current local reference result:
 
 ```text
-AXIOM_PLATFORM_CHECK=PASS ... tests_total=398
+AXIOM_PLATFORM_CHECK=PASS ... tests_total=406
 ```
 
 Run the end-to-end demonstration:
@@ -89,6 +89,7 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/docs/ROADMAP_V1_1.md` — v1.1.0 reinforcement gates.
 - `AXIOM_PLATFORM/docs/DEVELOPMENT_STATUS_V1_1.md` — compact autonomous-session handoff.
 - `AXIOM_PLATFORM/docs/WHITE_PAPER.md` — doctrine, architecture, preuves et limites de la plateforme.
+- `AXIOM_PLATFORM/docs/CLAIM_EVIDENCE_MATRIX_V1_1.md` — vingt affirmations bornées par leurs preuves, tests et limites.
 - `AXIOM_PLATFORM/docs/OPERATING_GUIDE.md` — mode opératoire de Mission Control.
 
 ## Safety and publication boundary

@@ -20,6 +20,8 @@ vérifiés. Une absence de preuve ne devient jamais une permission.
    HMAC-SHA-256 avec une clé locale séparée.
 8. Mission Control impose deux frontières visibles : approbation du plan avant
    la Ruche, puis soumission séparée avant la gouvernance finale.
+9. Une récupération brutale exige la clé, une confirmation explicite de fin du
+   processus d'origine, le stade exact et la pointe authentifiée du journal.
 
 ## Mission Control
 
@@ -31,6 +33,9 @@ Le serveur :
 - limite les requêtes JSON à 1 Mio ;
 - applique une Content Security Policy et n'utilise aucun actif distant ;
 - expose seulement une liste fermée d'artefacts JSON ;
+- vérifie intégralement le journal avant l'inspection ou l'export ;
+- adopte un checkpoint brutal sans franchir automatiquement la porte suivante ;
+- exporte un paquet JSON avec empreinte globale, sans clé ni chemin propriétaire ;
 - n'offre ni suppression, ni téléversement, ni route d'administration distante.
 
 Le jeton protège la session locale contre une mutation triviale depuis une autre
@@ -47,10 +52,16 @@ Une personne pouvant modifier à la fois les journaux et la clé peut recalculer
 des authentifications. Le modèle suppose donc que la clé est protégée par le
 compte local et conservée séparément des preuves.
 
+Le paquet exporté contient les tags d'authentification mais pas la clé. Il
+matérialise une vérification locale réussie et possède une empreinte globale ;
+un tiers doit toutefois disposer de la clé séparée pour ré-authentifier les HMAC.
+
 ## Menaces couvertes
 
 - altération d'un contrat, d'un plan, d'un Blueprint, d'une route ou d'un message ;
 - saut d'étape ou reprise sous une version différente ;
+- réexécution silencieuse d'un plan ou d'une Ruche déjà persistés ;
+- récupération liée au mauvais stade ou au mauvais événement ;
 - clé erronée, état ré-authentifié partiellement ou fichier inattendu ;
 - agent, opération ou profil non enregistré ;
 - résultat incertain présenté comme validé ;
@@ -65,6 +76,7 @@ compte local et conservée séparément des preuves.
 - disponibilité face à un épuisement complet des ressources locales ;
 - autorisation d'actions réelles de trading, collecte OSINT, remédiation cyber ou
   publication.
+- attestation indépendante d'un export sans accès séparé à la clé HMAC.
 
 ## Règles de changement
 
