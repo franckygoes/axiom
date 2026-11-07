@@ -84,6 +84,8 @@ python3 AXIOM_PLATFORM/demo.py --check
 - `AXIOM_PLATFORM/components/prompty_planner/` — structured mission to verified Hive Plan.
 - `AXIOM_PLATFORM/components/ruche/` — registered agents and direct governed messages.
 - `AXIOM_PLATFORM/components/specialist_factory/` — governed specialist design, freeze, and per-request execution.
+- `.agents/skills/` — five private repo-scoped Skills migrated from the historical AXIOM GPTs, with contracts and regression checks.
+- `GPT_TO_SKILLS_MIGRATION.md` — migration map, authority boundaries, preserved-source evidence, and deferred UI migration.
 - `AXIOM_PLATFORM/docs/ROADMAP_TO_V1.md` — historical v1.0 acceptance roadmap.
 - `AXIOM_PLATFORM/docs/BASELINE_AUDIT_V1_0_0.md` — verified v1.0.0 baseline.
 - `AXIOM_PLATFORM/docs/ROADMAP_V1_1.md` — v1.1.0 reinforcement gates.

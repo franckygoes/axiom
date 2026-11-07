@@ -31,25 +31,31 @@ ne collecte aucune donnée en direct dans les exemples fournis.
 
 ## 2. Que deviennent les GPT historiques ?
 
-Les GPT privés qui ont servi à concevoir AXIOM restent utiles, mais leur rôle
-change maintenant que la plateforme exécutable existe :
+Les cinq GPT privés ont désormais une transposition repo-scoped dans le format
+OpenAI Skills :
 
-- **AXIOM ELITE GPT** devient un assistant de qualification et de relecture. Il
-  peut aider à détecter omissions, hypothèses ou ambiguïtés avant la mission ;
-- **Prompty GPT** devient un assistant de formulation. Il peut aider à convertir
-  une demande humaine en projet de `Mission Contract` et de `Case File` ;
-- **les GPT de validation et les Blueprints historiques** restent des outils de
-  maintenance, d'explication, de comparaison et de formation ;
-- **le runtime local AXIOM** demeure la seule chaîne exécutable canonique.
+- `$axiom-prompty` structure l'intention en `AXIOM Prompt Contract` ;
+- `$axiom-elite` produit un candidat, une évaluation du risque et un auto-audit ;
+- `$axiom-validation` compare le candidat à un profil versionné ;
+- `$axiom-scoring` calcule un score uniquement depuis le rapport de validation ;
+- `$axiom-decision` prépare les décisions de contenu et de gouvernance.
 
-Une réponse de GPT n'est donc jamais une autorisation. Elle entre dans AXIOM
-comme une proposition non fiable qui doit être structurée, liée aux preuves,
-contrôlée par AXIOM ELITE, approuvée humainement, exécutée par la Ruche puis
+Les Skills sont conservés dans `.agents/skills/`. Ils peuvent être sélectionnés
+implicitement ou appelés explicitement par leur nom. Ils ne sont pas les agents
+autonomes de la Ruche : ils fournissent des méthodes et des contrats que la
+plateforme peut charger. La Ruche orchestre, les kernels exécutent les contrôles
+déterministes, les politiques versionnées fixent les règles et les portes
+humaines restent obligatoires lorsqu'elles sont prévues.
+
+Une réponse de GPT ou de Skill n'est donc jamais une autorisation. Elle entre
+dans AXIOM comme une proposition non fiable qui doit être structurée, liée aux
+preuves, contrôlée, approuvée lorsque nécessaire, exécutée par la Ruche puis
 soumise au Governance Kernel.
 
-Les configurations privées sont conservées dans leur emplacement documentaire
-historique. Elles ne doivent être ni supprimées, ni fusionnées automatiquement
-avec le code, ni présentées comme la preuve de fonctionnement du runtime.
+Les configurations GPT privées originales restent intactes dans leur emplacement
+documentaire historique. Aucune migration n'a encore été déclenchée dans
+l'interface ChatGPT, afin de ne pas rendre prématurément les originaux en lecture
+seule. Le détail et la filiation se trouvent dans `GPT_TO_SKILLS_MIGRATION.md`.
 
 ## 3. Prérequis
 
@@ -69,6 +75,14 @@ Le résultat de référence se termine par :
 ```text
 AXIOM_PLATFORM_CHECK=PASS ... tests_total=406
 ```
+
+Vérifier également les cinq Skills :
+
+```bash
+python3 .agents/skills/verify_axiom_skills.py
+```
+
+Le résultat attendu est `AXIOM_SKILLS_CHECK=PASS skills=5`.
 
 Lancer ensuite la démonstration globale :
 

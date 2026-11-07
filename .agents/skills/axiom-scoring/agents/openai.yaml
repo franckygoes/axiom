@@ -1,0 +1,6 @@
+interface:
+  display_name: "AXIOM Scoring"
+  short_description: "Calcule un score gouverné depuis les preuves"
+  default_prompt: "Utilise $axiom-scoring pour noter ce rapport de validation AXIOM conforme."
+policy:
+  allow_implicit_invocation: true

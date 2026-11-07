@@ -1,0 +1,6 @@
+interface:
+  display_name: "AXIOM ELITE"
+  short_description: "Produit un candidat gouverné et auditable"
+  default_prompt: "Utilise $axiom-elite pour exécuter cette mission gouvernée et produire un candidat auditable."
+policy:
+  allow_implicit_invocation: true

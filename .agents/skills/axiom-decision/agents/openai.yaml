@@ -1,0 +1,6 @@
+interface:
+  display_name: "AXIOM Decision"
+  short_description: "Prépare une décision gouvernée et vérifiable"
+  default_prompt: "Utilise $axiom-decision pour appliquer les politiques AXIOM de décision et de gouvernance fournies."
+policy:
+  allow_implicit_invocation: true
