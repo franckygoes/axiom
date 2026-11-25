@@ -73,11 +73,12 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Prompty Planificateur | 0.2.0 | Mission structurée vers Hive Plan vérifié ; le registre central précède toute politique locale | Exécutable sur registre fermé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
 | Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
-| Plateforme active | 1.2.0-dev.2 | Candidat d’alignement OpenAI, sans appel API ni extension d’autorité | `REVIEW` ; adoption réservée à l’Apiculteur |
+| Plateforme active | 1.2.0-dev.2 | Alignement OpenAI borné, sans appel API ni extension d’autorité | Release privée approuvée ; fournisseur et réseau `BLOCK` |
 
 La release privée `AXIOM Suite 1.3.0-dev.1` reste approuvée et figée dans le
 commit local `64902f7`. Le présent arbre de travail prépare le candidat distinct
-`1.3.0-dev.2` ; il ne modifie pas rétroactivement cette approbation.
+`1.3.0-dev.2`, approuvé le 25 novembre 2026 pour un usage privé local ; il ne
+modifie pas rétroactivement l'approbation précédente.
 
 ## Où se trouve quoi
 

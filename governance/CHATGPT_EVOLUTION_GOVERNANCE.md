@@ -2,7 +2,7 @@
 
 Date de référence : 25 novembre 2026
 
-Statut : politique candidate pour AXIOM Suite 1.3.0-dev.2
+Statut : politique adoptée dans la release privée AXIOM Suite 1.3.0-dev.2
 
 ## Objectif
 

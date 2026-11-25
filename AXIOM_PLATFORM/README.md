@@ -1,6 +1,6 @@
 # AXIOM Platform v1.2.0-dev.2
 
-Statut : **candidat local AXIOM Suite 1.3.0-dev.2**, en attente de revue de l’Apiculteur
+Statut : **release privée locale AXIOM Suite 1.3.0-dev.2**, approuvée par l’Apiculteur
 
 Publication publique : **non autorisée**
 
@@ -15,8 +15,8 @@ Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. Le c
 v1.2 préserve les preuves de la release privée v1.3.0-dev.1, ajoute un intake
 naturel AVASO strictement local et prépare une frontière OpenAI sans réseau.
 Cette frontière ne possède aucune clé fournisseur et ne peut ni appeler un
-modèle, ni utiliser un outil, ni produire une autorisation finale. Son adoption
-reste soumise à l’Apiculteur.
+modèle, ni utiliser un outil, ni produire une autorisation finale. L'adoption
+privée est approuvée ; ces restrictions restent obligatoires.
 
 Le nouvel incrément exécute :
 

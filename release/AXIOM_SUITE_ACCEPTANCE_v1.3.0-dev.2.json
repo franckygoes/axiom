@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "release": "AXIOM_SUITE_v1.3.0-dev.2",
+  "status": "APPROVED_PRIVATE",
+  "approved_on": "2026-11-25",
+  "approved_by": "APICULTEUR",
+  "approval_statement": "Approuvé pour: `AXIOM 1.3.0-dev.2`",
+  "attribution_assurance": "DIRECT_HUMAN_DECLARATION_NOT_CRYPTOGRAPHICALLY_SIGNED",
+  "supersedes": {
+    "artifact": "release/AXIOM_SUITE_CANDIDATE_v1.3.0-dev.2.json",
+    "sha256": "8e47cffb9d6853a3d37f7a1a7cfbd010bbdd3f341431ee666b22b7a2e3b3405d",
+    "previous_status": "REVIEW"
+  },
+  "base_private_release": {
+    "release": "AXIOM_SUITE_v1.3.0-dev.1",
+    "commit": "64902f7",
+    "status": "APPROVED_PRIVATE"
+  },
+  "versions": {
+    "suite": "1.3.0-dev.2",
+    "platform": "1.2.0-dev.2",
+    "openai_boundary": "0.1.0"
+  },
+  "authority": {
+    "strictly_local_contract_evaluation": "GO",
+    "private_release_adoption": "GO",
+    "openai_provider_execution": "BLOCK",
+    "network": "BLOCK",
+    "publication": "BLOCK",
+    "real_billing": "BLOCK",
+    "external_action": "BLOCK"
+  },
+  "constraints": {
+    "api_key_present": false,
+    "provider_sdk_dependency": false,
+    "provider_calls_performed": 0,
+    "synthetic_observations_only": true,
+    "mcp_authorized": false,
+    "tools_authorized": false,
+    "background_execution_authorized": false,
+    "human_approval_satisfied": true
+  },
+  "verification": {
+    "python_matrix": ["3.10", "3.11", "3.12", "3.13", "3.14"],
+    "expected_tests": 452,
+    "expected_platform_manifest_files": 356,
+    "expected_candidate_manifest_files": 12,
+    "candidate_manifest": "MANIFEST_CANDIDATE_SHA256.txt",
+    "platform_manifest": "AXIOM_PLATFORM/MANIFEST_SHA256.txt"
+  },
+  "freeze": {
+    "logical_manifest_freeze": true,
+    "candidate_commit": "028efa9",
+    "git_tag_created": false,
+    "publication_performed": false
+  }
+}

@@ -4,7 +4,7 @@
 - Plateforme : `1.2.0-dev.2`
 - Base privée figée : `1.3.0-dev.1`, commit local `64902f7`
 
-Statut : `REVIEW`
+Statut : `APPROVED_PRIVATE`
 
 ## Objet
 
@@ -31,8 +31,13 @@ est `SHADOW_ONLY`; MCP, outils, arrière-plan et actions externes restent
 Une observation conforme produit au mieux `CANDIDATE`. Elle exige encore
 Governance Kernel et ne produit jamais `ALLOW`.
 
-## Décision en attente
+## Décision de l'Apiculteur
 
-La recette technique peut rendre le candidat admissible à une revue, mais ne
-peut pas attribuer l'approbation de l'Apiculteur. L'adoption privée reste donc
-`REVIEW`. La release privée `1.3.0-dev.1` n'est pas réécrite.
+Le 25 novembre 2026, l'Apiculteur a déclaré :
+
+> Approuvé pour: `AXIOM 1.3.0-dev.2`
+
+La release passe à `APPROVED_PRIVATE`. Cette approbation porte uniquement sur
+l'adoption privée locale. OpenAI provider execution, réseau, MCP, outils,
+arrière-plan, publication, facturation réelle et actions externes restent
+`BLOCK`. La release privée `1.3.0-dev.1` n'est pas réécrite.
