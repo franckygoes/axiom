@@ -1,12 +1,17 @@
 "use strict";
 
 const token = document.querySelector('meta[name="axiom-session-token"]').content;
+const modelSelect = document.getElementById("model-select");
+const missionText = document.getElementById("mission-text");
 const missionBox = document.getElementById("mission-json");
 const caseBox = document.getElementById("case-json");
+const intakeStatus = document.getElementById("intake-status");
+const startButton = document.getElementById("start-run");
 const runList = document.getElementById("run-list");
 const detail = document.getElementById("run-detail");
 const notice = document.getElementById("notice");
 let selectedRun = null;
+let analyzedInput = null;
 
 function showNotice(message, isError = false) {
   notice.textContent = message;
@@ -71,11 +76,47 @@ function groupTitle(kicker, title) {
   return heading;
 }
 
-async function loadExample() {
-  const data = await api("/api/example");
+function invalidateIntake() {
+  analyzedInput = null;
+  startButton.disabled = true;
+  intakeStatus.textContent = "La mission doit d’abord être normalisée et inspectée.";
+}
+
+async function loadModels() {
+  const data = await api("/api/models");
+  modelSelect.replaceChildren();
+  data.models.forEach((model) => {
+    const option = el("option", "", `${model.label} · ${model.version}`);
+    option.value = model.model_id;
+    modelSelect.append(option);
+  });
+  if (!data.models.length) {
+    const option = el("option", "", "Aucun modèle dédié disponible");
+    option.value = "";
+    modelSelect.append(option);
+    modelSelect.disabled = true;
+  }
+}
+
+async function analyzeMission() {
+  const input = { text: missionText.value, model_id: modelSelect.value };
+  const data = await api("/api/intake", { method: "POST", body: JSON.stringify(input) });
+  if (data.status !== "READY") {
+    analyzedInput = null;
+    startButton.disabled = true;
+    missionBox.value = "";
+    caseBox.value = "";
+    const message = (data.questions || []).join(" ") || data.error?.message || "Mission non admissible.";
+    intakeStatus.textContent = `${data.status} · ${message}`;
+    showNotice(message, data.status === "BLOCKED");
+    return;
+  }
   missionBox.value = JSON.stringify(data.mission, null, 2);
   caseBox.value = JSON.stringify(data.case_file, null, 2);
-  showNotice("Exemple local chargé.");
+  analyzedInput = input;
+  startButton.disabled = false;
+  intakeStatus.textContent = `READY · ${data.model_id} · ${shortDigest(data.normalization_digest)}`;
+  showNotice("Mission normalisée. Inspectez le contrat avant transmission au runtime.");
 }
 
 async function refreshRuns() {
@@ -302,6 +343,11 @@ async function inspectRun(runId) {
     metric("Intégrité", run.integrity), metric("Événements", run.event_count)
   );
   detail.append(metrics, dossierSection(run), proofSection(run));
+  if (run.intake) detail.append(section("Intention normalisée", [
+    ["Modèle dédié", run.intake.model_id], ["État", run.intake.status],
+    ["Demande", proofValue(run.intake.request_digest)],
+    ["Normalisation", proofValue(run.intake.normalization_digest)]
+  ], "accent-section"));
   if (run.planner) detail.append(section("AXIOM ELITE & Prompty", [
     ["ELITE", run.planner.elite_status], ["Planificateur", run.planner.status],
     ["Agents", run.planner.agents.join(" → ")], ["Plan", run.planner.plan_id]
@@ -329,14 +375,17 @@ async function inspectRun(runId) {
   await refreshRuns();
 }
 
-document.getElementById("load-example").addEventListener("click", () => loadExample().catch((e) => showNotice(e.message, true)));
 document.getElementById("refresh-runs").addEventListener("click", () => refreshRuns().catch((e) => showNotice(e.message, true)));
-document.getElementById("start-run").addEventListener("click", async () => {
+document.getElementById("analyze-mission").addEventListener("click", () => analyzeMission().catch((e) => showNotice(e.message, true)));
+missionText.addEventListener("input", invalidateIntake);
+modelSelect.addEventListener("change", invalidateIntake);
+startButton.addEventListener("click", async () => {
   try {
-    const mission = JSON.parse(missionBox.value); const caseFile = JSON.parse(caseBox.value);
-    const run = await api("/api/runs", { method: "POST", body: JSON.stringify({ mission, case_file: caseFile }) });
-    showNotice("Mission évaluée et interrompue avant la Ruche."); await inspectRun(run.run_id);
+    if (!analyzedInput) throw new Error("Analysez de nouveau la mission avant transmission.");
+    const run = await api("/api/runs/from-text", { method: "POST", body: JSON.stringify(analyzedInput) });
+    showNotice("Mission transmise au runtime AXIOM et interrompue devant la porte humaine.");
+    await inspectRun(run.run_id);
   } catch (error) { showNotice(error.message, true); }
 });
 
-Promise.all([loadExample(), refreshRuns()]).catch((error) => showNotice(error.message, true));
+Promise.all([loadModels(), refreshRuns()]).catch((error) => showNotice(error.message, true));

@@ -2,6 +2,7 @@
 
 import hashlib
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -61,29 +62,60 @@ def run(command, cwd, extra_path=None, capture=False):
     return result
 
 
+def marker_test_count(result, label):
+    match = re.search(r"tests_total=(\d+)", result.stdout or "")
+    if match is None:
+        raise AssertionError("Test count marker missing: %s" % label)
+    return int(match.group(1))
+
+
+def unittest_test_count(result, label):
+    output = (result.stdout or "") + "\n" + (result.stderr or "")
+    match = re.search(r"Ran (\d+) tests? in", output)
+    if match is None:
+        raise AssertionError("unittest count missing: %s" % label)
+    return int(match.group(1))
+
+
 def main():
     count = verify_manifest()
+    test_counts = {}
     for component in (
         "governance_kernel", "prompt_kernel", "agent_core", "elite_agent",
-        "mission_registry", "prompty_planner", "run_journal", "mission_control"
+        "mission_registry", "prompty_planner", "run_journal", "mission_control",
+        "avaso_billing",
     ):
         folder = ROOT / "components" / component
-        run([sys.executable, "verify_release.py"], folder)
+        result = run([sys.executable, "verify_release.py"], folder, capture=True)
+        test_counts[component] = marker_test_count(result, component)
     ruche = ROOT / "components" / "ruche"
-    run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], ruche, ruche)
+    result = run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+        ruche, ruche, capture=True,
+    )
+    test_counts["ruche"] = unittest_test_count(result, "ruche")
     stack = ROOT / "integrations" / "local_stack"
-    run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], stack, stack)
+    result = run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+        stack, stack, capture=True,
+    )
+    test_counts["local_stack"] = unittest_test_count(result, "local_stack")
     for folder in ("tests", "release_tests"):
-        run([sys.executable, "-m", "unittest", "discover", "-s", folder, "-v"], ROOT)
+        result = run(
+            [sys.executable, "-m", "unittest", "discover", "-s", folder, "-v"],
+            ROOT, capture=True,
+        )
+        test_counts[folder] = unittest_test_count(result, folder)
     demo = run([sys.executable, "demo.py", "--check"], ROOT, capture=True)
     if "AXIOM_PLATFORM_DEMO=PASS" not in demo.stdout:
         raise SystemExit(1)
     print(
-        "AXIOM_PLATFORM_CHECK=PASS manifest_files=%d governance_tests=41 "
-        "prompt_tests=50 agent_tests=53 elite_tests=16 mission_registry_tests=12 "
-        "prompty_tests=33 run_journal_tests=25 mission_control_tests=26 hive_tests=28 "
-        "stack_tests=16 platform_tests=92 release_tests=14 tests_total=406"
-        % count
+        "AXIOM_PLATFORM_CHECK=PASS manifest_files=%d tests_total=%d components=%s"
+        % (
+            count,
+            sum(test_counts.values()),
+            ",".join("%s:%d" % item for item in sorted(test_counts.items())),
+        )
     )
 
 

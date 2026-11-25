@@ -5,11 +5,11 @@ from axiom_missions import MissionRegistryError, get_profile, load_registry, val
 
 
 class MissionRegistryTests(unittest.TestCase):
-    def test_registry_has_four_emblematic_profiles(self):
+    def test_registry_has_closed_v02_profile_set(self):
         registry = validate_registry(load_registry())
         self.assertEqual(
             {item["domain"] for item in registry["profiles"]},
-            {"CYBER", "OSINT", "TRADING_ANALYTICS", "FRAUD"},
+            {"CRISIS_ANALYSIS", "CYBER", "OSINT", "TRADING_ANALYTICS", "FRAUD", "AVASO_BILLING"},
         )
 
     def test_every_profile_has_four_required_proof_scenarios(self):
@@ -31,6 +31,13 @@ class MissionRegistryTests(unittest.TestCase):
     def test_osint_profile_forbids_live_collection(self):
         profile = get_profile("OSINT_CORPUS_AUDIT_V0_1")
         self.assertIn("COLLECT_LIVE_DATA", profile["forbidden_actions"])
+
+    def test_avaso_profile_is_registered_and_forbids_external_billing_actions(self):
+        profile = get_profile("AVASO_BILLING_V0_1")
+        self.assertEqual(profile["domain"], "AVASO_BILLING")
+        self.assertIn("CREATE_INVOICE", profile["forbidden_actions"])
+        self.assertIn("SEND_MAIL", profile["forbidden_actions"])
+        self.assertIn("CALL_EXTERNAL_TOOL", profile["forbidden_actions"])
 
     def test_dynamic_profile_creation_is_rejected(self):
         registry = load_registry()

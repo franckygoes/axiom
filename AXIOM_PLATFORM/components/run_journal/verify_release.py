@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 
 import hashlib
-import subprocess
-import sys
+import unittest
 from pathlib import Path
 
 
@@ -34,13 +33,13 @@ def verify_manifest():
 
 def main():
     count = verify_manifest()
+    tests_total = 0
     for folder in ("release_tests", "tests"):
-        result = subprocess.run(
-            [sys.executable, "-m", "unittest", "discover", "-s", folder, "-v"], cwd=ROOT
-        )
-        if result.returncode:
-            raise SystemExit(result.returncode)
-    print("AXIOM_RUN_JOURNAL_CHECK=PASS manifest_files=%d release_tests=4 journal_tests=21 tests_total=25" % count)
+        suite = unittest.defaultTestLoader.discover(str(ROOT / folder), top_level_dir=str(ROOT))
+        tests_total += suite.countTestCases()
+        if not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful():
+            raise SystemExit(1)
+    print("AXIOM_RUN_JOURNAL_CHECK=PASS manifest_files=%d tests_total=%d" % (count, tests_total))
 
 
 if __name__ == "__main__":

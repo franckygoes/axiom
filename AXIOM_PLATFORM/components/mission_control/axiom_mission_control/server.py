@@ -6,6 +6,7 @@ import json
 import os
 import re
 import secrets
+import stat
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -30,7 +31,7 @@ class MissionControlHTTPServer(ThreadingHTTPServer):
 
 
 class MissionControlHandler(BaseHTTPRequestHandler):
-    server_version = "AXIOM-Mission-Control/0.2"
+    server_version = "AXIOM-Mission-Control/0.3"
     sys_version = ""
 
     @property
@@ -137,6 +138,9 @@ class MissionControlHandler(BaseHTTPRequestHandler):
             if path == "/api/example":
                 self._json(200, self.app.service.example())
                 return
+            if path == "/api/models":
+                self._json(200, self.app.service.models())
+                return
             if path == "/api/runs":
                 self._json(200, self.app.service.list_runs())
                 return
@@ -167,6 +171,16 @@ class MissionControlHandler(BaseHTTPRequestHandler):
             self._authorize_mutation()
             path = self._path()
             document = self._body()
+            if path == "/api/intake":
+                if set(document) != {"text", "model_id"}:
+                    raise MissionControlError("INTAKE_INPUT_ERROR", "text and model_id are required")
+                self._json(200, self.app.service.intake(document["text"], document["model_id"]))
+                return
+            if path == "/api/runs/from-text":
+                if set(document) != {"text", "model_id"}:
+                    raise MissionControlError("INTAKE_INPUT_ERROR", "text and model_id are required")
+                self._json(201, self.app.service.start_text(document["text"], document["model_id"]))
+                return
             if path == "/api/runs":
                 if set(document) != {"mission", "case_file"}:
                     raise MissionControlError("INPUT_ERROR", "mission and case_file are required")
@@ -227,12 +241,22 @@ def load_or_create_key(path: Path) -> bytes:
     target = Path(path).expanduser().resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists():
+        metadata = target.stat()
+        if not stat.S_ISREG(metadata.st_mode):
+            raise MissionControlError("KEY_ERROR", "Journal key path is not a regular file")
+        if stat.S_IMODE(metadata.st_mode) & 0o077:
+            raise MissionControlError(
+                "KEY_PERMISSION_ERROR",
+                "Journal key file must not be accessible by group or other users",
+            )
         key = target.read_bytes()
     else:
         key = secrets.token_bytes(32)
         descriptor = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(descriptor, "wb") as stream:
             stream.write(key)
+        if stat.S_IMODE(target.stat().st_mode) != 0o600:
+            raise MissionControlError("KEY_PERMISSION_ERROR", "Journal key file mode is not 0600")
     if len(key) < 16:
         raise MissionControlError("KEY_ERROR", "Journal key file is too short")
     return key

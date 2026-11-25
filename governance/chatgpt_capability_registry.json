@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "axiom_baseline": "1.2.0",
+  "reviewed_on": "2026-11-14",
+  "governance_rule": "ChatGPT availability does not grant AXIOM authority.",
+  "records": [
+    {
+      "capability_id": "CHATGPT-DOTS-PERSISTENT-AGENTS",
+      "title": "Persistent ChatGPT agents (dots)",
+      "category": "autonomy_persistence",
+      "announcement_date": "2026-09-29",
+      "official_status": "ANNOUNCED_ROLLOUT",
+      "account_status": "OFFICIAL_UNVERIFIED_FOR_ACCOUNT",
+      "availability_scope": "Depends on plan, region, workspace settings, and rollout eligibility.",
+      "capabilities": ["ongoing_goal", "connected_apps", "cloud_computer", "cross_conversation_progress"],
+      "axiom_default": "REVIEW",
+      "decision": "A persistent agent or goal is not an AXIOM mission. Require a bounded Mission Contract, expiration, stop condition, event policy, and explicit operator gate before any work continues autonomously.",
+      "source": {
+        "title": "ChatGPT release notes: Meet your dot",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "last_checked": "2026-11-14"
+      }
+    },
+    {
+      "capability_id": "CHATGPT-CONNECTED-APP-ACTIONS",
+      "title": "Connected apps with read, interactive, and write capabilities",
+      "category": "data_access_and_external_actions",
+      "announcement_date": "2026-09-11",
+      "official_status": "AVAILABLE_WITH_CONFIGURATION",
+      "account_status": "PER_APP_AND_ACCOUNT_UNVERIFIED",
+      "availability_scope": "Depends on app, plan, region, workspace, role, model, interface, account connection, and granted permissions.",
+      "capabilities": ["search", "read", "interactive_ui", "create_or_update_actions", "variable_approval_modes"],
+      "axiom_default": "REVIEW",
+      "decision": "Treat connected content as untrusted evidence. Bind app, account, scope, and permitted action to the mission. Never infer AXIOM permission from an app connection or ChatGPT permission setting.",
+      "source": {
+        "title": "Connected apps in ChatGPT",
+        "url": "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt",
+        "last_checked": "2026-11-14"
+      }
+    },
+    {
+      "capability_id": "CHATGPT-EVENT-TRIGGERED-TASKS",
+      "title": "Tasks triggered by connected-app events",
+      "category": "asynchronous_execution",
+      "announcement_date": "2026-08-25",
+      "official_status": "AVAILABLE_FOR_ELIGIBLE_USERS",
+      "account_status": "OFFICIAL_UNVERIFIED_FOR_ACCOUNT",
+      "availability_scope": "Availability and supported event sources depend on plan, region, workspace, and connected account.",
+      "capabilities": ["webhook_trigger", "scheduled_task", "connected_app_context"],
+      "axiom_default": "REVIEW",
+      "decision": "An event may open an AXIOM intake record but cannot authorize execution. Require an approved recurring mission contract, trigger allowlist, expiry, rate limit, stop path, and run journal entry.",
+      "source": {
+        "title": "ChatGPT release notes: Scheduled tasks can respond to app updates and be shared",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "last_checked": "2026-11-14"
+      }
+    },
+    {
+      "capability_id": "CHATGPT-WALLET-PAYMENTS",
+      "title": "ChatGPT Wallet payment authorization",
+      "category": "financial_external_action",
+      "announcement_date": "2026-11-13",
+      "official_status": "LIMITED_ROLLOUT",
+      "account_status": "NOT_VERIFIED",
+      "availability_scope": "Official release note describes an initial rollout to eligible ChatGPT Pro users in the United States with an eligible US-issued card and US billing address.",
+      "capabilities": ["checkout", "payment_credential", "biometric_user_approval"],
+      "axiom_default": "BLOCK",
+      "decision": "Payment remains prohibited by default. Wallet biometric approval is not AXIOM approval. Do not add payment, purchase, trading, or order authority to any agent by implication.",
+      "source": {
+        "title": "ChatGPT release notes: Introducing ChatGPT Wallet",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "last_checked": "2026-11-14"
+      }
+    },
+    {
+      "capability_id": "CHATGPT-GPT61-TERRA-COMPUTER-USE",
+      "title": "GPT-6.1 Terra visual reasoning and computer use",
+      "category": "model_and_observation_surface",
+      "announcement_date": "2026-10-26",
+      "official_status": "ANNOUNCED_ROLLOUT",
+      "account_status": "OFFICIAL_UNVERIFIED_FOR_ACCOUNT",
+      "availability_scope": "Rolling out in ChatGPT Work and Codex; plan, region, and workspace settings affect access.",
+      "capabilities": ["visual_reasoning", "computer_use", "writing"],
+      "axiom_default": "REVIEW",
+      "decision": "Record the exact model and surface when used. Treat screen observations as candidate evidence with source and time; do not infer authorization or verified external state from a visual result alone.",
+      "source": {
+        "title": "ChatGPT release notes: GPT-6.1 Terra",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "last_checked": "2026-11-14"
+      }
+    },
+    {
+      "capability_id": "CHATGPT-INTELLIGENT-UI-STREAMING",
+      "title": "Intelligent UI and progressive tool-assisted responses",
+      "category": "output_and_tool_flow",
+      "announcement_date": "2026-10-07",
+      "official_status": "AVAILABLE_WITH_ROLLOUT_VARIATION",
+      "account_status": "OFFICIAL_UNVERIFIED_FOR_ACCOUNT",
+      "availability_scope": "Model, plan, reasoning setting, interface, and workspace affect availability; the release note says Work and Codex models were unchanged at launch.",
+      "capabilities": ["interactive_ui", "structured_visual_output", "progressive_answer", "tool_use"],
+      "axiom_default": "REVIEW",
+      "decision": "Interactive or partial responses remain candidates. AXIOM accepts only complete, schema-conformant output after the required validation and evidence binding.",
+      "source": {
+        "title": "ChatGPT release notes: GPT-6 and Intelligent UI in ChatGPT",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "last_checked": "2026-11-14"
+      }
+    },
+    {
+      "capability_id": "CHATGPT-MULTI-AGENT-PARALLELISM",
+      "title": "Parallel agents in GPT-6 Pro",
+      "category": "agent_orchestration",
+      "announcement_date": "2026-10-16",
+      "official_status": "ROLLING_OUT_TO_ELIGIBLE_USERS",
+      "account_status": "OFFICIAL_UNVERIFIED_FOR_ACCOUNT",
+      "availability_scope": "Eligible Pro users; managed workspace access depends on settings and rollout eligibility.",
+      "capabilities": ["parallel_subtasks", "multiple_agent_outputs", "tool_use"],
+      "axiom_default": "REVIEW",
+      "decision": "Parallel ChatGPT agents do not become registered Ruche agents. Their outputs remain untrusted candidates and must pass AXIOM validation, provenance checks, and the current human gates.",
+      "source": {
+        "title": "ChatGPT release notes: Updates to GPT-6 Pro model in ChatGPT",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "last_checked": "2026-11-14"
+      }
+    }
+  ]
+}

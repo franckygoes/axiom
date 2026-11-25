@@ -1,6 +1,6 @@
-# AXIOM Platform v1.1.0
+# AXIOM Platform v1.2.0-dev.1
 
-Statut : **release privée v1.1 gelée**
+Statut : **composant de la release privée locale AXIOM Suite 1.3.0-dev.1**, approuvée par l’Apiculteur
 
 Publication publique : **non autorisée**
 
@@ -11,10 +11,11 @@ Réseau, achat, API et action externe : **aucun**
 
 ## Objet
 
-Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. La v1.1
-préserve la release privée v1.0 et renforce trois preuves : dossiers métier liés
-à leurs sources, reprise inter-processus sans rejeu silencieux et inspection
-opérateur complète dans Mission Control v0.2.
+Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. Le candidat
+v1.2 préserve les preuves de la release privée v1.1 et ajoute un intake naturel
+AVASO strictement local, un registre de missions v0.2 et une validation croisée
+des preuves FET, tarifs, missions et dossiers. Son adoption reste soumise à
+l’Apiculteur.
 
 Le nouvel incrément exécute :
 
@@ -38,7 +39,7 @@ AXIOM ELITE Agent 0.1
   | risques sous-déclarés, confiance, preuves
             |
             v
-Prompty Planificateur 0.1
+Prompty Planificateur 0.2
   | Prompt Kernel 0.1
   | Agent Core 0.1
             |
@@ -46,7 +47,7 @@ Prompty Planificateur 0.1
       Hive Plan vérifié
             |
             v
-Ruche 0.1 : Sentinel -> Analyst -> Contradictor -> Briefing
+Ruche 0.2 : topologie fermée sélectionnée par profil enregistré
             |
             v
 Adaptateur fermé -> Governance Kernel 1.0 -> ALLOW / REVIEW / BLOCK
@@ -54,9 +55,9 @@ Adaptateur fermé -> Governance Kernel 1.0 -> ALLOW / REVIEW / BLOCK
 
 Le Planificateur ne crée pas librement d’agents. Il choisit un profil approuvé, borne la topologie, lie le plan au cas, au Prompt Packet et aux Blueprints, puis la Ruche revalide l’ensemble avant son premier message.
 
-Run Journal v0.3 persiste les entrées, le résultat du planificateur, les agents et messages de la Ruche, l'approbation humaine, la décision finale, les interruptions et la reprise. Il vérifie aussi les comptes d'événements anti-rejeu et permet une récupération après arrêt brutal, liée au stade et au dernier événement authentifié. La clé locale n’est jamais écrite dans le dossier ; toute altération, étape manquante ou dérive de version est refusée.
+Run Journal v0.4 persiste les entrées et lie aussi l’intake naturel à la mission et au dossier exacts. Toute contradiction entre demande, normalisation et artefacts exécutés est refusée avant création du journal.
 
-Mission Control v0.2 fournit l'application opérateur locale. Elle présente le dossier et ses empreintes, ELITE, Prompty, les agents et messages directs de la Ruche, la chronologie authentifiée et la preuve anti-rejeu. Elle exige une approbation humaine explicite liée au plan, puis une reprise séparée avant la gouvernance finale ; elle peut adopter un checkpoint brutal uniquement après confirmation et liaison exacte, sans franchir la porte suivante. Son export JSON est local et vérifié. Le serveur standard-library écoute uniquement sur `127.0.0.1`, sans actif ni appel externe.
+Mission Control v0.3 fournit l'application opérateur locale et l’intake AVASO. Une FET n’est admissible qu’avec preuve corroborée, période et date cohérentes, montant positif, tarif positif, source tarifaire et statut tarifaire vérifié. Toute absence ou contradiction reste en `REVIEW`.
 
 Le Runtime historique v1.0 reste couvert par le parcours de compatibilité :
 
@@ -96,7 +97,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `axiom_platform/` : API d’orchestration canonique.
 - `components/prompty_planner/` : mission vers Hive Plan.
 - `components/elite_agent/` : évaluation sémantique avant planification.
-- `components/mission_registry/` : profils de missions emblématiques fermés.
+- `components/mission_registry/` : six profils de mission fermés, dont le parcours historique et AVASO Billing.
 - `components/run_journal/` : persistance locale authentifiée, interruption et reprise.
 - `components/mission_control/` : interface locale de lancement, revue, approbation, exécution et audit.
 - `examples/emblematic_missions/` : quatre dossiers v0.2 adossés à des fichiers, leur provenance et seize preuves gouvernées couvrant cyber, OSINT, marché historique et fraude synthétique.
@@ -123,7 +124,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 
 ## Limites assumées
 
-- Prompty Planificateur accepte uniquement le profil historique et les quatre profils fermés du Mission Registry.
+- Prompty Planificateur accepte uniquement les six profils fermés du Mission Registry v0.2.
 - Specialist Factory possède un seul profil de conception : audit de cohérence documentaire synthétique.
 - La planification est contractuelle et déterministe, pas générale ni libre.
 - AXIOM ELITE v0.1 reste déterministe et borné ; il ne constitue pas encore une expertise générale.

@@ -32,14 +32,14 @@ def _policy_profile(policy: Dict[str, Any], profile_id: str) -> Dict[str, Any]:
         raise PromptyError("PLANNER_POLICY_ERROR", "Planner policy permits uncontrolled topology")
     if policy.get("external_actions_allowed") is not False:
         raise PromptyError("PLANNER_POLICY_ERROR", "Planner policy permits external actions")
-    if profile_id in profiles:
-        return copy.deepcopy(profiles[profile_id])
     try:
         registered = get_registered_profile(profile_id)
     except MissionRegistryError as error:
         raise PromptyError(
             "MISSION_PROFILE_UNKNOWN", "Mission profile is not approved", "mission_profile"
         ) from error
+    if profile_id in profiles:
+        return copy.deepcopy(profiles[profile_id])
     legacy = profiles.get("FICTIONAL_CRISIS_BRIEFING_V0_1")
     if not isinstance(legacy, dict):
         raise PromptyError("PLANNER_POLICY_ERROR", "Evidence-analysis topology is missing")
@@ -102,7 +102,7 @@ def _prompt_input(mission: Dict[str, Any], profile: Dict[str, Any], policy: Dict
     }
 
 
-def _compose_hive_plan(arguments: Dict[str, Any]) -> Dict[str, Any]:
+def _compose_hive_plan(arguments: Dict[str, Any], hive_registry=None) -> Dict[str, Any]:
     required = {"mission", "case_file", "elite_assessment", "prompt_binding", "profile"}
     if not isinstance(arguments, dict) or set(arguments) != required:
         raise PromptyError("ACTION_INPUT_ERROR", "BUILD_HIVE_PLAN arguments are invalid")
@@ -111,7 +111,7 @@ def _compose_hive_plan(arguments: Dict[str, Any]) -> Dict[str, Any]:
     elite_assessment = arguments["elite_assessment"]
     prompt_binding = arguments["prompt_binding"]
     profile = arguments["profile"]
-    registry = build_hive_registry()
+    registry = hive_registry or build_hive_registry()
     sequence = profile["agent_sequence"]
     agents = []
     for agent_id in sequence:
@@ -150,7 +150,7 @@ def _compose_hive_plan(arguments: Dict[str, Any]) -> Dict[str, Any]:
         "authorization": {
             "status": "READY",
             "generated_by": "PROMPTY_PLANNER",
-            "planner_version": "0.1.0",
+            "planner_version": "0.2.0",
             "requires_governance_after_execution": True,
         },
     }
@@ -182,17 +182,42 @@ def _verify_action(step, output, context, control):
     )
 
 
-def build_action_registry() -> ActionRegistry:
+def build_action_registry(hive_registry=None) -> ActionRegistry:
     registry = ActionRegistry()
-    registry.register(ActionDefinition("BUILD_HIVE_PLAN", _build_action, _verify_action, "NONE"))
+
+    def build_action(arguments, context, control):
+        control.checkpoint()
+        return _compose_hive_plan(copy.deepcopy(arguments), hive_registry)
+
+    def verify_action(step, output, context, control):
+        control.checkpoint()
+        try:
+            expected = _compose_hive_plan(step["arguments"], hive_registry)
+            valid = output == expected and output.get("authorization", {}).get("status") == "READY"
+        except Exception:
+            valid = False
+            expected = None
+        return VerificationResult(
+            status="PASS" if valid else "FAIL",
+            evidence={
+                "plan_id_matches": bool(valid and output.get("plan_id") == expected.get("plan_id")),
+                "case_bound": bool(valid and output.get("input_binding", {}).get("case_digest")),
+                "agent_count": len(output.get("agents", [])) if isinstance(output, dict) else 0,
+            },
+            confidence_milli=1000 if valid else 0,
+            summary="Hive Plan is exact, bounded and verified." if valid else "Hive Plan verification failed.",
+        )
+
+    registry.register(ActionDefinition("BUILD_HIVE_PLAN", build_action, verify_action, "NONE"))
     return registry
 
 
 class PromptyPlanner:
-    def __init__(self, policy=None, blueprint=None, clock=None):
+    def __init__(self, policy=None, blueprint=None, clock=None, hive_registry=None):
         self.policy = copy.deepcopy(policy or load_json(ROOT / "policies" / "planner_policy_v0_1.json"))
         self.blueprint = copy.deepcopy(blueprint or load_json(ROOT / "blueprints" / "prompty_planner.json"))
         self.clock = clock or (lambda: "2026-08-21T00:00:00Z")
+        self.hive_registry = hive_registry
 
     def plan(self, mission_document: Any, case_document: Any) -> Dict[str, Any]:
         try:
@@ -203,7 +228,7 @@ class PromptyPlanner:
             if elite_assessment["status"] != "PASS":
                 return {
                     "schema_version": "0.1",
-                    "planner_version": "0.1.0",
+                    "planner_version": "0.2.0",
                     "mission_id": mission["mission_id"],
                     "status": {
                         "NEEDS_INPUT": "NEEDS_INPUT",
@@ -221,7 +246,7 @@ class PromptyPlanner:
             if prompt_packet["status"] not in {"PASS", "PASS_WITH_LIMITS"} or not prompt_packet["release"]["automation_eligible"]:
                 return {
                     "schema_version": "0.1",
-                    "planner_version": "0.1.0",
+                    "planner_version": "0.2.0",
                     "mission_id": mission["mission_id"],
                     "status": "REVIEW" if prompt_packet["status"] == "ESCALATE" else "BLOCKED",
                     "questions": [],
@@ -256,7 +281,7 @@ class PromptyPlanner:
                     "success_criteria": list(profile["verification_requirements"]),
                 }],
             }
-            agent_result = AgentCore(build_action_registry()).execute(
+            agent_result = AgentCore(build_action_registry(self.hive_registry)).execute(
                 prompt_packet,
                 self.blueprint,
                 execution_plan,
@@ -265,7 +290,7 @@ class PromptyPlanner:
             ready = agent_result["status"] == "COMPLETED" and len(agent_result["verified_steps"]) == 1
             return {
                 "schema_version": "0.1",
-                "planner_version": "0.1.0",
+                "planner_version": "0.2.0",
                 "mission_id": mission["mission_id"],
                 "status": "READY" if ready else "SAFE_STOP",
                 "questions": [],
@@ -278,7 +303,7 @@ class PromptyPlanner:
         except PromptyError as error:
             return {
                 "schema_version": "0.1",
-                "planner_version": "0.1.0",
+                "planner_version": "0.2.0",
                 "mission_id": mission_document.get("mission_id") if isinstance(mission_document, dict) else None,
                 "status": "CONTRACT_ERROR",
                 "questions": [],
@@ -291,7 +316,7 @@ class PromptyPlanner:
         except (ContractError, EliteError) as error:
             return {
                 "schema_version": "0.1",
-                "planner_version": "0.1.0",
+                "planner_version": "0.2.0",
                 "mission_id": mission_document.get("mission_id") if isinstance(mission_document, dict) else None,
                 "status": "CONTRACT_ERROR",
                 "questions": [],

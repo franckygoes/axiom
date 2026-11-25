@@ -2508,7 +2508,7 @@
   },
   "hive_id": "AXIOM-SPECIALIST-DESIGN-HIVE-001",
   "hive_plan_id": null,
-  "hive_version": "0.1.0",
+  "hive_version": "0.2.0",
   "message_chain_verified": true,
   "message_count": 5,
   "messages": [

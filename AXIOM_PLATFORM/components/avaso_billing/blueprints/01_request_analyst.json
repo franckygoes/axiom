@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1",
+  "blueprint_id": "BP-AVASO-REQUEST-ANALYST-001",
+  "blueprint_version": "0.1.0",
+  "agent_id": "AVASO_REQUEST_ANALYST",
+  "agent_name": "AVASO Request Analyst",
+  "agent_class": "AVASO_REQUEST_ANALYST",
+  "mission": "Validate the dedicated AVASO billing request and bind its period and local sources.",
+  "accepts": ["AVASO_BILLING_CASE"],
+  "emits": ["AVASO_REQUEST_ANALYSIS"],
+  "action_name": "ANALYZE_AVASO_REQUEST",
+  "allowed_recipient": "AVASO_FET_RECONCILER",
+  "max_cycles": 1,
+  "verification_confidence_minimum": 1000
+}

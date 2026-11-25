@@ -1,8 +1,10 @@
 from .runtime import (
+    available_mission_models,
     derive_governance_category,
     current_runtime_versions,
     execute_legacy_chain,
     govern_recorded_hive_result,
+    intake_natural_language_mission,
     load_emblematic_corpus,
     load_emblematic_corpus_v0_2,
     run_emblematic_proof_suite,
@@ -19,10 +21,12 @@ from .runtime import (
 from .resilience_v0_2 import run_persistence_resilience_proof_suite
 
 __all__ = [
+    "available_mission_models",
     "derive_governance_category",
     "current_runtime_versions",
     "execute_legacy_chain",
     "govern_recorded_hive_result",
+    "intake_natural_language_mission",
     "load_emblematic_corpus",
     "load_emblematic_corpus_v0_2",
     "run_emblematic_proof_suite",

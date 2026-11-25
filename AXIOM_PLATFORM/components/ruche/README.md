@@ -1,4 +1,4 @@
-# AXIOM Ruche v0.1.0
+# AXIOM Ruche v0.2.0
 
 Statut : **prototype multi-agent local**  
 Publication : **non autorisée**  
@@ -7,7 +7,7 @@ Réseau : **aucun**
 
 ## Fonction
 
-Ruche v0.1 instancie des agents spécialisés depuis des Blueprints versionnés et une politique de profil fermée. Le profil historique conserve exactement quatre agents :
+Ruche v0.2 instancie des agents spécialisés depuis des Blueprints versionnés et une politique de profil fermée. Le profil historique conserve exactement quatre agents :
 
 - `SENTINEL` — qualification des signaux ;
 - `ANALYST` — évaluation des hypothèses déclarées ;

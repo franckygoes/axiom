@@ -1,0 +1,27 @@
+{
+  "policy_id": "AXIOM_AVASO_BILLING_HIVE_POLICY",
+  "policy_version": "0.1.0-policy.1",
+  "hive_id": "AXIOM-AVASO-BILLING-LOCAL-001",
+  "default_mission_profile": "AVASO_BILLING_V0_1",
+  "mission_profiles": ["AVASO_BILLING_V0_1"],
+  "input_contract": "AVASO_BILLING_CASE_V0_1",
+  "input_message_type": "AVASO_BILLING_CASE",
+  "pipeline": [
+    "AVASO_REQUEST_ANALYST",
+    "AVASO_FET_RECONCILER",
+    "AVASO_BILLING_CONTROLLER",
+    "AVASO_BILLING_REPORTER"
+  ],
+  "routes": {
+    "HIVE_SYSTEM": ["AVASO_REQUEST_ANALYST"],
+    "AVASO_REQUEST_ANALYST": ["AVASO_FET_RECONCILER"],
+    "AVASO_FET_RECONCILER": ["AVASO_BILLING_CONTROLLER"],
+    "AVASO_BILLING_CONTROLLER": ["AVASO_BILLING_REPORTER"],
+    "AVASO_BILLING_REPORTER": ["HIVE_SYSTEM"]
+  },
+  "maximum_messages": 5,
+  "external_routes_allowed": false,
+  "direct_agent_messages_required": true,
+  "message_authentication": "HMAC-SHA256",
+  "message_integrity": "SHA-256"
+}

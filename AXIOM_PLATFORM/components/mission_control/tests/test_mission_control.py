@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import hashlib
+import os
+import stat
 import tempfile
 import threading
 import unittest
@@ -11,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from axiom_mission_control import MissionControlError, MissionControlService
-from axiom_mission_control.server import create_server
+from axiom_mission_control.server import create_server, load_or_create_key
 
 
 KEY = b"axiom-mission-control-test-key-0001"
@@ -24,6 +26,24 @@ class ServiceTests(unittest.TestCase):
         self.addCleanup(holder.cleanup)
         return MissionControlService(Path(holder.name), KEY), Path(holder.name)
 
+    def test_new_journal_key_is_created_with_private_permissions(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        target = Path(holder.name) / "mission-control.key"
+        key = load_or_create_key(target)
+        self.assertEqual(len(key), 32)
+        self.assertEqual(stat.S_IMODE(target.stat().st_mode), 0o600)
+
+    def test_existing_overexposed_journal_key_is_rejected(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        target = Path(holder.name) / "mission-control.key"
+        target.write_bytes(KEY)
+        os.chmod(target, 0o644)
+        with self.assertRaises(MissionControlError) as caught:
+            load_or_create_key(target)
+        self.assertEqual(caught.exception.code, "KEY_PERMISSION_ERROR")
+
     def test_start_stops_at_human_plan_gate(self):
         service, _ = self.service()
         example = service.example()
@@ -32,6 +52,44 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(run["stage"], "PLAN_READY")
         self.assertEqual(run["planner"]["elite_status"], "PASS")
         self.assertTrue(run["actions"]["can_approve"])
+
+    def test_models_expose_only_dedicated_avaso_billing(self):
+        service, _ = self.service()
+        models = service.models()
+        self.assertEqual(models["count"], 1)
+        self.assertEqual(models["models"][0]["model_id"], "AVASO_BILLING_V0_1")
+        self.assertFalse(models["models"][0]["external_actions_allowed"])
+
+    def test_natural_language_intake_requires_period(self):
+        service, _ = self.service()
+        result = service.intake("Prépare la facturation AVASO.", "AVASO_BILLING_V0_1")
+        self.assertEqual(result["status"], "NEEDS_INPUT")
+        self.assertIsNone(result["mission"])
+
+    def test_natural_language_avaso_run_uses_dedicated_runtime_and_artifacts(self):
+        service, _ = self.service()
+        run = service.start_text(
+            "Prépare la facturation AVASO de novembre 2026.",
+            "AVASO_BILLING_V0_1",
+        )
+        self.assertEqual(run["stage"], "PLAN_READY")
+        self.assertEqual(run["dossier"]["mission_profile"], "AVASO_BILLING_V0_1")
+        self.assertEqual(run["planner"]["agents"], [
+            "AVASO_REQUEST_ANALYST",
+            "AVASO_FET_RECONCILER",
+            "AVASO_BILLING_CONTROLLER",
+            "AVASO_BILLING_REPORTER",
+        ])
+        self.assertIn("intake_request.json", run["available_artifacts"])
+        self.assertIn("intake_result.json", run["available_artifacts"])
+        run = service.approve(run["run_id"], "LOCAL-REVIEWER", "Dedicated AVASO plan reviewed.")
+        self.assertEqual(run["hive"]["decision"], "REVIEW")
+        self.assertEqual([item["agent_id"] for item in run["agents"]], [
+            "AVASO_REQUEST_ANALYST",
+            "AVASO_FET_RECONCILER",
+            "AVASO_BILLING_CONTROLLER",
+            "AVASO_BILLING_REPORTER",
+        ])
 
     def test_human_identity_and_rationale_are_never_invented(self):
         service, _ = self.service()
@@ -268,6 +326,23 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(final["stage"], "GOVERNANCE_COMPLETED")
         self.assertEqual(final["final"]["governance_decision"], "REVIEW")
+
+    def test_http_natural_language_intake_and_start(self):
+        status, _, models_body = self.request("/api/models")
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(models_body)["models"][0]["model_id"], "AVASO_BILLING_V0_1")
+        document = {
+            "text": "Prépare la facturation AVASO de novembre 2026.",
+            "model_id": "AVASO_BILLING_V0_1",
+        }
+        status, _, intake_body = self.request("/api/intake", "POST", document, token=TOKEN)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(intake_body)["status"], "READY")
+        status, _, run_body = self.request("/api/runs/from-text", "POST", document, token=TOKEN)
+        self.assertEqual(status, 201)
+        run = json.loads(run_body)
+        self.assertEqual(run["stage"], "PLAN_READY")
+        self.assertEqual(run["dossier"]["mission_profile"], "AVASO_BILLING_V0_1")
 
     def test_http_export_has_download_contract_and_verified_bundle(self):
         _, _, example_body = self.request("/api/example")

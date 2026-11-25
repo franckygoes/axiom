@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "release": "AXIOM_SUITE_v1.3.0-dev.1",
+  "status": "APPROVED_PRIVATE",
+  "approved_on": "2026-11-24",
+  "approved_by": "APICULTEUR",
+  "attribution_assurance": "DIRECT_HUMAN_DECLARATION_NOT_CRYPTOGRAPHICALLY_SIGNED",
+  "supersedes_decision_id": "AXIOM-CANDIDATE-J0-2026-11-24",
+  "versions": {
+    "suite": "1.3.0-dev.1",
+    "platform": "1.2.0-dev.1",
+    "historical_suite_baseline": "1.2.0"
+  },
+  "authority": {
+    "strictly_local_usage": "GO",
+    "private_release_adoption": "GO",
+    "publication": "BLOCK",
+    "real_billing": "BLOCK",
+    "external_action": "BLOCK"
+  },
+  "constraints": {
+    "local_only": true,
+    "publication_authorized": false,
+    "real_billing_authorized": false,
+    "external_actions_authorized": false,
+    "license_decided": false
+  },
+  "verification": {
+    "python_matrix": ["3.10", "3.11", "3.12", "3.13", "3.14"],
+    "expected_tests": 433,
+    "expected_platform_manifest_files": 342,
+    "expected_candidate_manifest_files": 9,
+    "candidate_manifest": "MANIFEST_CANDIDATE_SHA256.txt",
+    "platform_manifest": "AXIOM_PLATFORM/MANIFEST_SHA256.txt"
+  },
+  "freeze": {
+    "logical_manifest_freeze": true,
+    "git_commit_created": false,
+    "git_tag_created": false,
+    "publication_performed": false
+  }
+}

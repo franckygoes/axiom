@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hmac
 import json
 import os
 import re
@@ -25,6 +26,65 @@ TRANSITIONS = {
     "HIVE_COMPLETED": {"GOVERNANCE_COMPLETED"},
 }
 STATUSES = {"ACTIVE", "INTERRUPTED", "COMPLETED"}
+
+
+def _validate_intake_binding(
+    intake_request: Any,
+    intake_result: Any,
+    mission: Dict[str, Any],
+    case_file: Dict[str, Any],
+) -> None:
+    request_fields = {"schema_version", "model_id", "text"}
+    result_fields = {
+        "schema_version", "model_id", "status", "questions", "request_digest",
+        "mission", "case_file", "normalization_digest",
+    }
+    if not isinstance(mission, dict) or not isinstance(case_file, dict):
+        raise JournalError("INTAKE_BINDING_ERROR", "Executable mission and case must be JSON objects")
+    if not isinstance(intake_request, dict) or set(intake_request) != request_fields:
+        raise JournalError("INTAKE_CONTRACT_ERROR", "Natural-language intake request is invalid")
+    if (
+        intake_request.get("schema_version") != "0.1"
+        or not isinstance(intake_request.get("model_id"), str)
+        or not intake_request["model_id"].strip()
+        or not isinstance(intake_request.get("text"), str)
+        or not intake_request["text"].strip()
+        or intake_request["text"] != intake_request["text"].strip()
+    ):
+        raise JournalError("INTAKE_CONTRACT_ERROR", "Natural-language intake request fields are invalid")
+    if not isinstance(intake_result, dict) or set(intake_result) != result_fields:
+        raise JournalError("INTAKE_CONTRACT_ERROR", "Natural-language intake result is invalid")
+    if (
+        intake_result.get("schema_version") != "0.1"
+        or intake_result.get("model_id") != intake_request["model_id"]
+        or intake_result.get("status") != "READY"
+        or intake_result.get("questions") != []
+        or intake_result.get("mission") != mission
+        or intake_result.get("case_file") != case_file
+        or mission.get("mission_profile") != intake_request["model_id"]
+    ):
+        raise JournalError(
+            "INTAKE_BINDING_ERROR",
+            "Natural-language intake is not bound to the exact executable mission and case",
+        )
+    expected_request_digest = digest({
+        "text": intake_request["text"],
+        "model_id": intake_request["model_id"],
+    })
+    if not isinstance(intake_result.get("request_digest"), str) or not hmac.compare_digest(
+        intake_result["request_digest"], expected_request_digest
+    ):
+        raise JournalError("INTAKE_BINDING_ERROR", "Natural-language request digest is invalid")
+    normalized_payload = {
+        key: copy.deepcopy(value)
+        for key, value in intake_result.items()
+        if key != "normalization_digest"
+    }
+    expected_normalization_digest = digest(normalized_payload)
+    if not isinstance(intake_result.get("normalization_digest"), str) or not hmac.compare_digest(
+        intake_result["normalization_digest"], expected_normalization_digest
+    ):
+        raise JournalError("INTAKE_BINDING_ERROR", "Natural-language normalization digest is invalid")
 
 
 def _load_json(path: Path) -> Any:
@@ -72,6 +132,8 @@ class RunJournal:
         mission: Dict[str, Any],
         case_file: Dict[str, Any],
         timestamp_utc: str,
+        intake_request: Optional[Dict[str, Any]] = None,
+        intake_result: Optional[Dict[str, Any]] = None,
     ) -> "RunJournal":
         journal = cls(root, key)
         if not isinstance(run_id, str) or re.fullmatch(r"[A-Z0-9][A-Z0-9._-]{7,127}", run_id) is None:
@@ -83,6 +145,14 @@ class RunJournal:
             or any(not isinstance(name, str) or not isinstance(version, str) or not version for name, version in component_versions.items())
         ):
             raise JournalError("VERSION_ERROR", "Component versions are invalid", "component_versions")
+        if (intake_request is None) != (intake_result is None):
+            raise JournalError(
+                "INTAKE_BINDING_ERROR",
+                "Natural-language intake request and result must be persisted together",
+                "intake",
+            )
+        if intake_request is not None:
+            _validate_intake_binding(intake_request, intake_result, mission, case_file)
         if journal.root.exists():
             raise JournalError("RUN_DIRECTORY_EXISTS", "Persistent run directory already exists", str(journal.root))
         try:
@@ -92,7 +162,19 @@ class RunJournal:
 
         journal._write_artifact_unchecked("mission.json", mission)
         journal._write_artifact_unchecked("case_file.json", case_file)
+        if intake_request is not None:
+            journal._write_artifact_unchecked("intake_request.json", intake_request)
+            journal._write_artifact_unchecked("intake_result.json", intake_result)
         journal._write_manifest(run_id)
+        input_bindings = {
+            "mission_digest": digest(mission),
+            "case_digest": digest(case_file),
+        }
+        if intake_request is not None:
+            input_bindings.update({
+                "intake_request_digest": digest(intake_request),
+                "intake_result_digest": digest(intake_result),
+            })
         event = journal._event(
             run_id=run_id,
             sequence=1,
@@ -101,10 +183,7 @@ class RunJournal:
             status="ACTIVE",
             previous_event_digest=None,
             timestamp_utc=timestamp_utc,
-            payload={
-                "mission_digest": digest(mission),
-                "case_digest": digest(case_file),
-            },
+            payload=copy.deepcopy(input_bindings),
         )
         journal._write_audit(run_id, [event])
         journal._write_state({
@@ -114,10 +193,7 @@ class RunJournal:
             "component_versions": copy.deepcopy(component_versions),
             "status": "ACTIVE",
             "stage": "MISSION_ACCEPTED",
-            "bindings": {
-                "mission_digest": digest(mission),
-                "case_digest": digest(case_file),
-            },
+            "bindings": copy.deepcopy(input_bindings),
             "event_count": 1,
             "event_tip": event["record_digest"],
         })
@@ -413,7 +489,21 @@ class RunJournal:
 
         mission = _load_json(self.artifacts / "mission.json")
         case_file = _load_json(self.artifacts / "case_file.json")
-        if state["bindings"] != {"mission_digest": digest(mission), "case_digest": digest(case_file)}:
+        expected_bindings = {"mission_digest": digest(mission), "case_digest": digest(case_file)}
+        intake_names = {"intake_request.json", "intake_result.json"}
+        actual_names = {path.name for path in actual_artifacts}
+        present_intake_names = intake_names & actual_names
+        if present_intake_names and present_intake_names != intake_names:
+            raise JournalError("INTAKE_BINDING_ERROR", "Natural-language intake artifacts are incomplete")
+        if present_intake_names:
+            intake_request = _load_json(self.artifacts / "intake_request.json")
+            intake_result = _load_json(self.artifacts / "intake_result.json")
+            _validate_intake_binding(intake_request, intake_result, mission, case_file)
+            expected_bindings.update({
+                "intake_request_digest": digest(intake_request),
+                "intake_result_digest": digest(intake_result),
+            })
+        if state["bindings"] != expected_bindings:
             raise JournalError("INPUT_BINDING_ERROR", "Mission or case binding changed")
         required_artifacts = {
             "MISSION_ACCEPTED": {"mission.json", "case_file.json"},
@@ -424,10 +514,11 @@ class RunJournal:
                 "mission.json", "case_file.json", "planner_result.json", "hive_result.json", "final_result.json",
             },
         }[state["stage"]]
-        actual_names = {path.name for path in actual_artifacts}
-        optional = {"human_approval.json"} if state["stage"] in {
+        optional = set(present_intake_names)
+        if state["stage"] in {
             "PLAN_READY", "HIVE_COMPLETED", "GOVERNANCE_COMPLETED"
-        } else set()
+        }:
+            optional.add("human_approval.json")
         if not required_artifacts.issubset(actual_names) or actual_names - required_artifacts - optional:
             raise JournalError("STAGE_ARTIFACT_ERROR", "Persistent artifacts do not match recorded stage")
         if "human_approval.json" in actual_names:

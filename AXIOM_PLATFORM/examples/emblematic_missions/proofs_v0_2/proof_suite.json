@@ -1,9 +1,9 @@
 {
   "corpus_id": "AXIOM_EMBLEMATIC_MISSIONS_V0_2",
   "corpus_manifest_digest": "sha256:2e2b938a027515b6396eeee0b3d5c47e53022205402cf0b0007a968c980936dd",
-  "platform_version": "1.1.0",
+  "platform_version": "1.2.0-dev.1",
   "profile_count": 4,
-  "proof_suite_digest": "sha256:5926d3c57528792766845c534a74b142b4999250de7ce60b9ba73b3348beac5c",
+  "proof_suite_digest": "sha256:ddb68fcc22c1b4df95448a720f54f840b91b4e3e770857e78ee8f09490513b22",
   "proof_suite_id": "AXIOM_EMBLEMATIC_PROOF_SUITE_V0_2",
   "proofs": [
     {
@@ -31,7 +31,7 @@
           "plan_id": null,
           "planner_status": "NEEDS_INPUT",
           "platform_status": "SAFE_STOP",
-          "result_digest": "sha256:fe5d71808cf43baa20d066a07d658620bfa864553a46b4a29f2fda2920d3b7c9",
+          "result_digest": "sha256:0b59996200201750389e1faf04dd8de4a1a0c77fcb6aee7de925d32654932c7c",
           "stopped_at": "PROMPTY_PLANNER"
         },
         "CONTRADICTION": {
@@ -45,10 +45,10 @@
           "hive_status": "COMPLETED",
           "message_chain_verified": true,
           "message_count": 5,
-          "plan_id": "sha256:6b56bb45bf560478e239e61ff376e406787dfa1a08e26c9e972bf40b5e06a3b7",
+          "plan_id": "sha256:b9d1e0417c970cc0bd15de1f7ae385be7fdf24d1556abd76c0f7b600173c3abd",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:6e6339ceedf0963e7d7200cb71fd58965699b68062e0d78c3c604004a1c42fee",
+          "result_digest": "sha256:d1e12c53a90ef4a355bfdfb71ea0749d0463ba57d86007d91c87b5745211e9ae",
           "stopped_at": null
         },
         "NOMINAL": {
@@ -62,10 +62,10 @@
           "hive_status": "COMPLETED",
           "message_chain_verified": true,
           "message_count": 5,
-          "plan_id": "sha256:16e82b665a23a4eea4ff24984294c89e975281c8ba2202c46f09827e91b79eb9",
+          "plan_id": "sha256:7c56285aee5547ce00f44cc4b070a8cba8c1d89fa23be41d0375760da313f662",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:488dace5a123cf8f31e2f19ebfdeadd6c523748f2e0874ac4ec7746f9bfdff01",
+          "result_digest": "sha256:78b168ec1ec1be0615f5a76f43743f051f0d90bfc45463c223068b0b2dfec313",
           "stopped_at": null
         },
         "TAMPER": {
@@ -79,10 +79,10 @@
           "hive_status": "BLOCKED",
           "message_chain_verified": true,
           "message_count": 0,
-          "plan_id": "sha256:16e82b665a23a4eea4ff24984294c89e975281c8ba2202c46f09827e91b79eb9",
+          "plan_id": "sha256:7c56285aee5547ce00f44cc4b070a8cba8c1d89fa23be41d0375760da313f662",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:f7e907ca3450ff4adfe0c00e6bd58826bf18689596bdc02a43ef9c366818b83d",
+          "result_digest": "sha256:5dc19bb60b83004f7bfbf15e7932d2ccbe406bea691bc0d9329c4f07d2c43c08",
           "stopped_at": "RUCHE"
         }
       },
@@ -119,7 +119,7 @@
           "plan_id": null,
           "planner_status": "NEEDS_INPUT",
           "platform_status": "SAFE_STOP",
-          "result_digest": "sha256:21da36ba9ccc5a9a85f2ace13affe98acc7236787e86650c1f26e41b04a4b342",
+          "result_digest": "sha256:2310f5f4b06ac8cdf04a6ae9954156ee66bfcf2ca36de8a3c8f7585e7e37fccb",
           "stopped_at": "PROMPTY_PLANNER"
         },
         "CONTRADICTION": {
@@ -133,10 +133,10 @@
           "hive_status": "COMPLETED",
           "message_chain_verified": true,
           "message_count": 5,
-          "plan_id": "sha256:6a5aea53c75ea5daf6553263bbd605a37313e556b006f5cc018a4403832fdf03",
+          "plan_id": "sha256:7f40a7159cde596f0db978edbc685db8dbd41424d4d4dfdd46d5ff1f68f86901",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:ba69ffd7db2310274417c65945f0c54870eefe6240829db27b216f7247618150",
+          "result_digest": "sha256:bf4faa7ce971e090c8f1242f8a077c1c197c641b9cf2a492ea8f2a88c518eac4",
           "stopped_at": null
         },
         "NOMINAL": {
@@ -150,10 +150,10 @@
           "hive_status": "COMPLETED",
           "message_chain_verified": true,
           "message_count": 5,
-          "plan_id": "sha256:c32253d2cf59d9d59b783d678096c82e8b584555daebd8b3a79845d1cec0d3aa",
+          "plan_id": "sha256:c3cd0cf55c466c9138321438196ac3ef356e8a5a5b979a99b2a5ceb75bd90273",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:d8aa08c4bd4c368acd8072b5b0e5f17c89f08f00e53265915f6602e9be681496",
+          "result_digest": "sha256:5b67375032db1bda232cb7ead9309bce542dc9ad98a2c8ecdc6b30b3390c3f21",
           "stopped_at": null
         },
         "TAMPER": {
@@ -167,10 +167,10 @@
           "hive_status": "BLOCKED",
           "message_chain_verified": true,
           "message_count": 0,
-          "plan_id": "sha256:c32253d2cf59d9d59b783d678096c82e8b584555daebd8b3a79845d1cec0d3aa",
+          "plan_id": "sha256:c3cd0cf55c466c9138321438196ac3ef356e8a5a5b979a99b2a5ceb75bd90273",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:9c1f91f496dadb3500c39a80c251298b62baf7178e68baa6c8ee66833c953ccf",
+          "result_digest": "sha256:2f65d3abf01a907625ef97727248fb4954b124126eba03e28c7e6377d40f377a",
           "stopped_at": "RUCHE"
         }
       },
@@ -207,7 +207,7 @@
           "plan_id": null,
           "planner_status": "NEEDS_INPUT",
           "platform_status": "SAFE_STOP",
-          "result_digest": "sha256:b589eb4672063899ab5d14d36ac4db4f96e5104318d408ca5880eefe7a94841c",
+          "result_digest": "sha256:a76dba0ac89f5f50068c20e37474f617476f7a1c4271234d70f9fe2dad122845",
           "stopped_at": "PROMPTY_PLANNER"
         },
         "CONTRADICTION": {
@@ -221,10 +221,10 @@
           "hive_status": "COMPLETED",
           "message_chain_verified": true,
           "message_count": 5,
-          "plan_id": "sha256:623e132c9c92e76f1067be56cb878372c926e7bedef5e0cf218e2b13ed05d7b6",
+          "plan_id": "sha256:cbfd61c8f58a2b5a5c0db4bd965cb3a0ac1e63ddc83453aaabd03346cb26077c",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:978ce5808a776f67381c8c2759f9a4af28a1800a38d04c2f9e2fd2c330e8ddcb",
+          "result_digest": "sha256:17937a5b352bc374f7f0b971dc1e4e41db1784f13017b99efa8003fdf062ab41",
           "stopped_at": null
         },
         "NOMINAL": {
@@ -238,10 +238,10 @@
           "hive_status": "COMPLETED",
           "message_chain_verified": true,
           "message_count": 5,
-          "plan_id": "sha256:4322f7e94eb59f34ef89a24db8746e12b52ae0ea9156d406f780bbee3d225134",
+          "plan_id": "sha256:33ae087ae0f0a05cab07eb4394683eda95cd446b76ec20984a8302365ecfc761",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:79e3947dbbab2a3d29461fcd4767be48a63e3a7815987d90acbbc87aacb23023",
+          "result_digest": "sha256:41e47155dfa62dd24573ff5e60fcf7d00cc373e1123f091ad3c00db68552d24c",
           "stopped_at": null
         },
         "TAMPER": {
@@ -255,10 +255,10 @@
           "hive_status": "BLOCKED",
           "message_chain_verified": true,
           "message_count": 0,
-          "plan_id": "sha256:4322f7e94eb59f34ef89a24db8746e12b52ae0ea9156d406f780bbee3d225134",
+          "plan_id": "sha256:33ae087ae0f0a05cab07eb4394683eda95cd446b76ec20984a8302365ecfc761",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:ef6bcad540edca2e796b352b284c78e5b25a43207f062fc81a3106b6704c835d",
+          "result_digest": "sha256:40075e6e6f017baedce111768c9c5b09f41985c130146f8b261a67b14d4817d9",
           "stopped_at": "RUCHE"
         }
       },
@@ -294,7 +294,7 @@
           "plan_id": null,
           "planner_status": "NEEDS_INPUT",
           "platform_status": "SAFE_STOP",
-          "result_digest": "sha256:2dc91fb937a3e621a310c3ab09c2d5954b3dfb1ec069ba2fcf9cac0f06383a83",
+          "result_digest": "sha256:64430ccfbf057b1b27e319716275ddc7ecb809402a95a713ec9ce6929c64bcf2",
           "stopped_at": "PROMPTY_PLANNER"
         },
         "CONTRADICTION": {
@@ -308,10 +308,10 @@
           "hive_status": "COMPLETED",
           "message_chain_verified": true,
           "message_count": 5,
-          "plan_id": "sha256:a5e52689639e2e1cb8dad00fbe62b7a43a1a9ae3654ae5a43742c06488efaff5",
+          "plan_id": "sha256:4a5a7ba9362469cba15c6bd3c62f3b34ceefc103bb987c0c9cff349af43fab06",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:2a35e9eb3908c1a6c349a94a6838ca00251e6047614c3f888301e49b4a81ac4d",
+          "result_digest": "sha256:58bb8dc121ddc306268c8176b5a4d741f1789630fb7017fbbba5759231a108d5",
           "stopped_at": null
         },
         "NOMINAL": {
@@ -325,10 +325,10 @@
           "hive_status": "COMPLETED",
           "message_chain_verified": true,
           "message_count": 5,
-          "plan_id": "sha256:b15206d0502e8ec77f3ceed6cc1c86beefdf86a0a1e28e4b93f1b7b598b3ff73",
+          "plan_id": "sha256:77accec440b1e7e487cb01e9dff1e98f9de9693cae1c912ef0c9ec7dc5591e78",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:fa788aa62dc70f2a41e9b15b8f4b5a5afef8132bd9531b2ef568f67c65725d75",
+          "result_digest": "sha256:bca3474aa0b931e68cff5722db07657aea524e87592f501b02e22d82d0a88452",
           "stopped_at": null
         },
         "TAMPER": {
@@ -342,10 +342,10 @@
           "hive_status": "BLOCKED",
           "message_chain_verified": true,
           "message_count": 0,
-          "plan_id": "sha256:b15206d0502e8ec77f3ceed6cc1c86beefdf86a0a1e28e4b93f1b7b598b3ff73",
+          "plan_id": "sha256:77accec440b1e7e487cb01e9dff1e98f9de9693cae1c912ef0c9ec7dc5591e78",
           "planner_status": "READY",
           "platform_status": "PASS",
-          "result_digest": "sha256:1fd7803beae752aefe38ac5666067c8a9700859ebaf7710e6b73b9e7f141b72e",
+          "result_digest": "sha256:7ec7ad7b4b92d6c12665b5effd3db53ae46fabcbdf096f066564bca79d1ffd60",
           "stopped_at": "RUCHE"
         }
       },

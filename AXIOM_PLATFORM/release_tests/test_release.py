@@ -53,18 +53,34 @@ class ManifestTests(unittest.TestCase):
 
 
 class StructureTests(unittest.TestCase):
+    def test_candidate_human_decision_is_bounded(self):
+        decision = json.loads(
+            (ROOT / "release" / "CANDIDATE_DECISION_J0_2026-11-24.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(decision["authority"], "APICULTEUR")
+        self.assertEqual(decision["decisions"]["strictly_local_usage"], "GO")
+        self.assertEqual(decision["decisions"]["private_release_adoption"], "REVIEW")
+        self.assertEqual(decision["decisions"]["publication"], "BLOCK")
+        self.assertEqual(decision["decisions"]["real_billing"], "BLOCK")
+        self.assertEqual(decision["decisions"]["external_action"], "BLOCK")
+        self.assertFalse(decision["release_approved"])
+        self.assertFalse(decision["publication_authorized"])
+        self.assertFalse(decision["external_actions_authorized"])
+
     def test_versions_are_explicit(self):
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.1.0")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.2.0-dev.1")
         self.assertEqual((ROOT / "components" / "governance_kernel" / "VERSION").read_text().strip(), "1.0.0")
         self.assertEqual((ROOT / "components" / "prompt_kernel" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "agent_core" / "VERSION").read_text().strip(), "0.1.0")
-        self.assertEqual((ROOT / "components" / "ruche" / "VERSION").read_text().strip(), "0.1.0")
-        self.assertEqual((ROOT / "components" / "prompty_planner" / "VERSION").read_text().strip(), "0.1.0")
+        self.assertEqual((ROOT / "components" / "ruche" / "VERSION").read_text().strip(), "0.2.0")
+        self.assertEqual((ROOT / "components" / "prompty_planner" / "VERSION").read_text().strip(), "0.2.0")
         self.assertEqual((ROOT / "components" / "specialist_factory" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "elite_agent" / "VERSION").read_text().strip(), "0.1.0")
-        self.assertEqual((ROOT / "components" / "mission_registry" / "VERSION").read_text().strip(), "0.1.0")
-        self.assertEqual((ROOT / "components" / "run_journal" / "VERSION").read_text().strip(), "0.3.0")
-        self.assertEqual((ROOT / "components" / "mission_control" / "VERSION").read_text().strip(), "0.2.0")
+        self.assertEqual((ROOT / "components" / "mission_registry" / "VERSION").read_text().strip(), "0.2.0")
+        self.assertEqual((ROOT / "components" / "run_journal" / "VERSION").read_text().strip(), "0.4.0")
+        self.assertEqual((ROOT / "components" / "mission_control" / "VERSION").read_text().strip(), "0.3.0")
 
     def test_ruche_uses_shared_kernels(self):
         self.assertFalse((ROOT / "components" / "ruche" / "components").exists())

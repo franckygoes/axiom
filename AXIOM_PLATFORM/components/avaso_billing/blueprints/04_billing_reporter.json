@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1",
+  "blueprint_id": "BP-AVASO-BILLING-REPORTER-001",
+  "blueprint_version": "0.1.0",
+  "agent_id": "AVASO_BILLING_REPORTER",
+  "agent_name": "AVASO Billing Reporter",
+  "agent_class": "AVASO_BILLING_REPORTER",
+  "mission": "Produce the dedicated local AVASO billing-control report with PASS, REVIEW or BLOCK.",
+  "accepts": ["AVASO_BILLING_CONTROL"],
+  "emits": ["AVASO_BILLING_REPORT"],
+  "action_name": "REPORT_AVASO_BILLING",
+  "allowed_recipient": "HIVE_SYSTEM",
+  "max_cycles": 1,
+  "verification_confidence_minimum": 1000
+}

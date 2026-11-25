@@ -44,7 +44,8 @@ page. Il ne remplace pas une identité multi-utilisateur ni une isolation systè
 ## Persistance et secrets
 
 La clé HMAC est créée séparément avec le mode `0600` lorsque la plateforme le
-permet. Elle n'est jamais écrite dans le dossier de mission. Les journaux ne sont
+permet. Une clé existante accessible au groupe ou aux autres utilisateurs est
+refusée avant le démarrage. Elle n'est jamais écrite dans le dossier de mission. Les journaux ne sont
 pas chiffrés : l'opérateur doit choisir un volume approprié si les entrées sont
 confidentielles.
 

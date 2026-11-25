@@ -1,4 +1,4 @@
-# AXIOM Prompty Planificateur v0.1.0
+# AXIOM Prompty Planificateur v0.2.0
 
 Statut : candidat local, non publié. Licence : non décidée.
 
@@ -20,7 +20,7 @@ Agent Core / PROMPTY_PLANNER
 Hive Plan vérifié
 ```
 
-AXIOM ELITE peut arrêter le parcours avec `NEEDS_INPUT`, `REVIEW` ou `BLOCK`. Dans ces trois cas, aucun Prompt Packet ni plan provisoire n’est créé. Le profil historique reste compatible ; les quatre profils emblématiques doivent provenir du Mission Registry fermé. Les profils inconnus, actions externes, topologies dynamiques et dérives de contrat échouent de manière fermée.
+AXIOM ELITE peut arrêter le parcours avec `NEEDS_INPUT`, `REVIEW` ou `BLOCK`. Dans ces trois cas, aucun Prompt Packet ni plan provisoire n’est créé. Le profil historique reste compatible ; tout profil dédié, y compris `AVASO_BILLING_V0_1`, doit d’abord provenir du Mission Registry fermé avant la lecture de sa politique locale. Les profils inconnus, actions externes, topologies dynamiques et dérives de contrat échouent de manière fermée.
 
 ## Vérification
 

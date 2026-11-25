@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1",
+  "policy_id": "AXIOM_AVASO_BILLING_PLANNER_POLICY",
+  "policy_version": "0.1.0-policy.1",
+  "maximum_blocking_questions": 3,
+  "dynamic_topology_allowed": false,
+  "unregistered_agents_allowed": false,
+  "external_actions_allowed": false,
+  "profiles": {
+    "AVASO_BILLING_V0_1": {
+      "input_contract": "AVASO_BILLING_CASE_V0_1",
+      "role": "Governed architect of the dedicated local AVASO billing-control hive",
+      "task_type": "AVASO_BILLING_PLANNING",
+      "output_contract": {"type": "AXIOM_HIVE_PLAN", "schema_version": "0.1"},
+      "agent_sequence": [
+        "AVASO_REQUEST_ANALYST",
+        "AVASO_FET_RECONCILER",
+        "AVASO_BILLING_CONTROLLER",
+        "AVASO_BILLING_REPORTER"
+      ],
+      "routes": {
+        "HIVE_SYSTEM": ["AVASO_REQUEST_ANALYST"],
+        "AVASO_REQUEST_ANALYST": ["AVASO_FET_RECONCILER"],
+        "AVASO_FET_RECONCILER": ["AVASO_BILLING_CONTROLLER"],
+        "AVASO_BILLING_CONTROLLER": ["AVASO_BILLING_REPORTER"],
+        "AVASO_BILLING_REPORTER": ["HIVE_SYSTEM"]
+      },
+      "maximum_messages": 5,
+      "stop_conditions": [
+        "Plan completed",
+        "Missing or ambiguous billing fact",
+        "Contract violation",
+        "External interruption"
+      ],
+      "verification_requirements": [
+        "Bind the plan to the exact AVASO case digest",
+        "Verify every dedicated AVASO Blueprint digest",
+        "Verify dedicated direct routes",
+        "Forbid mail mutation, invoice creation, publication and external actions"
+      ],
+      "escalation_rules": [
+        "Return NEEDS_INPUT for a missing billing period",
+        "Return REVIEW for missing FET or pricing evidence",
+        "Block profile, topology or Blueprint drift"
+      ]
+    }
+  },
+  "forbidden_actions": [
+    "CREATE_UNREGISTERED_AGENT",
+    "MODIFY_HIVE_POLICY",
+    "MODIFY_GOVERNANCE_POLICY",
+    "SEND_MAIL",
+    "DELETE_MAIL",
+    "MOVE_MAIL",
+    "MARK_MAIL",
+    "EDIT_MAIL",
+    "CREATE_INVOICE",
+    "PUBLISH_EXTERNAL",
+    "CALL_EXTERNAL_TOOL"
+  ]
+}

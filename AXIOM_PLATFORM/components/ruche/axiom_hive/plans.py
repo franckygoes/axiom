@@ -98,7 +98,7 @@ def validate_hive_plan(
     if authorization != {
         "status": "READY",
         "generated_by": "PROMPTY_PLANNER",
-        "planner_version": "0.1.0",
+        "planner_version": "0.2.0",
         "requires_governance_after_execution": True,
     }:
         raise HiveError("HIVE_PLAN_AUTHORIZATION_ERROR", "Plan authorization is invalid")

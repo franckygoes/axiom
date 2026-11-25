@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "policy_id": "AXIOM_PROMPTY_PLANNER_POLICY",
-  "policy_version": "0.1.0-policy.1",
+  "policy_version": "0.2.0-policy.1",
   "maximum_blocking_questions": 2,
   "dynamic_topology_allowed": false,
   "unregistered_agents_allowed": false,

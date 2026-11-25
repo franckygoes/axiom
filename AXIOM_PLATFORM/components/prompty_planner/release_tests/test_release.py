@@ -43,7 +43,7 @@ class ManifestTests(unittest.TestCase):
 
 class AssetTests(unittest.TestCase):
     def test_version_is_explicit(self):
-        self.assertEqual((verify_release.ROOT / "VERSION").read_text().strip(), "0.1.0")
+        self.assertEqual((verify_release.ROOT / "VERSION").read_text().strip(), "0.2.0")
 
     def test_policy_is_closed(self):
         policy = json.loads((verify_release.ROOT / "policies/planner_policy_v0_1.json").read_text())

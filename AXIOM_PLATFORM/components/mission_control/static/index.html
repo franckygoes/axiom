@@ -10,7 +10,7 @@
 <body>
   <header class="topbar">
     <div>
-      <p class="eyebrow">V0.2 · LOCAL · FAIL-CLOSED · AUDITABLE</p>
+      <p class="eyebrow">CANDIDAT LOCAL · FAIL-CLOSED · AUDITABLE</p>
       <h1>AXIOM Mission Control</h1>
     </div>
     <div class="status"><span class="pulse"></span> 127.0.0.1 uniquement</div>
@@ -20,19 +20,28 @@
     <section class="panel composer" aria-labelledby="mission-title">
       <div class="panel-heading">
         <div>
-          <p class="step">01 · CONTRAT</p>
-          <h2 id="mission-title">Préparer une mission</h2>
+          <p class="step">01 · INTENTION</p>
+          <h2 id="mission-title">Décrire une mission</h2>
         </div>
-        <button id="load-example" class="button secondary" type="button">Charger l’exemple</button>
       </div>
-      <label for="mission-json">Mission Contract</label>
-      <textarea id="mission-json" spellcheck="false" aria-label="Mission Contract JSON"></textarea>
-      <label for="case-json">Case File</label>
-      <textarea id="case-json" spellcheck="false" aria-label="Case File JSON"></textarea>
+      <label for="model-select">Modèle dédié</label>
+      <select id="model-select" aria-label="Modèle de mission"></select>
+      <label for="mission-text">Mission en langage naturel</label>
+      <textarea id="mission-text" spellcheck="true" aria-label="Mission en langage naturel"
+        placeholder="Exemple : Prépare la facturation AVASO de novembre 2026."></textarea>
       <div class="action-row">
-        <button id="start-run" class="button primary" type="button">Évaluer et préparer le plan</button>
-        <p class="hint">L’exécution s’arrête automatiquement avant la Ruche.</p>
+        <button id="analyze-mission" class="button secondary" type="button">Analyser l’intention</button>
+        <button id="start-run" class="button primary" type="button" disabled>Transmettre au runtime AXIOM</button>
       </div>
+      <p id="intake-status" class="hint">La mission doit d’abord être normalisée et inspectée.</p>
+      <details id="contract-preview">
+        <summary>Inspecter le contrat AXIOM produit</summary>
+        <label for="mission-json">Mission Contract</label>
+        <textarea id="mission-json" spellcheck="false" aria-label="Mission Contract JSON" readonly></textarea>
+        <label for="case-json">Case File</label>
+        <textarea id="case-json" spellcheck="false" aria-label="Case File JSON" readonly></textarea>
+      </details>
+      <p class="hint">Le runtime s’arrête automatiquement devant la porte humaine avant la Ruche.</p>
     </section>
 
     <section class="panel runs" aria-labelledby="runs-title">

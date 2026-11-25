@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import json
 import hashlib
 import tempfile
@@ -7,6 +8,7 @@ import unittest
 from pathlib import Path
 
 from axiom_run_journal import JournalError, RunJournal
+from axiom_run_journal.common import digest
 
 
 KEY = b"axiom-local-journal-test-key-0001"
@@ -33,6 +35,33 @@ class JournalTests(unittest.TestCase):
             "2026-11-06T17:01:00Z",
         )
 
+    def intake_documents(self):
+        mission = {**MISSION, "mission_profile": "AVASO_BILLING_V0_1"}
+        request = {"schema_version": "0.1", "model_id": "AVASO_BILLING_V0_1", "text": "Facturation AVASO novembre 2026"}
+        payload = {
+            "schema_version": "0.1",
+            "model_id": "AVASO_BILLING_V0_1",
+            "status": "READY",
+            "questions": [],
+            "request_digest": digest({"text": request["text"], "model_id": request["model_id"]}),
+            "mission": mission,
+            "case_file": CASE,
+        }
+        result = {**payload, "normalization_digest": digest(payload)}
+        return mission, request, result
+
+    def intake_journal(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        root = Path(holder.name) / "run"
+        mission, request, result = self.intake_documents()
+        journal = RunJournal.initialize(
+            root, KEY, "RUN-PERSIST-INTAKE-001", "0.6.0-dev.1", VERSIONS,
+            mission, CASE, "2026-11-06T17:00:00Z",
+            intake_request=request, intake_result=result,
+        )
+        return root, journal, request, result
+
     def test_initial_journal_is_authenticated_and_bound(self):
         root, journal = self.journal()
         result = journal.verify("0.6.0-dev.1", VERSIONS)
@@ -40,6 +69,45 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(result["stage"], "MISSION_ACCEPTED")
         self.assertEqual(result["artifact_count"], 2)
         self.assertEqual(RunJournal.load(root, KEY).read_artifact("mission.json"), MISSION)
+
+    def test_natural_language_intake_is_authenticated_and_bound(self):
+        _, journal, request, result = self.intake_journal()
+        verification = journal.verify("0.6.0-dev.1", VERSIONS)
+        self.assertEqual(verification["artifact_count"], 4)
+        self.assertEqual(journal.read_artifact("intake_request.json"), request)
+        self.assertEqual(journal.read_artifact("intake_result.json"), result)
+        self.assertIn("intake_request_digest", journal.state()["bindings"])
+
+    def test_partial_intake_is_rejected_before_directory_creation(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        root = Path(holder.name) / "run"
+        with self.assertRaises(JournalError) as caught:
+            RunJournal.initialize(
+                root, KEY, "RUN-PERSIST-INTAKE-002", "0.6.0-dev.1", VERSIONS,
+                MISSION, CASE, "2026-11-06T17:00:00Z",
+                intake_request={"text": "AVASO"}, intake_result=None,
+            )
+        self.assertEqual(caught.exception.code, "INTAKE_BINDING_ERROR")
+        self.assertFalse(root.exists())
+
+    def test_mismatched_intake_mission_is_rejected_before_directory_creation(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        root = Path(holder.name) / "run"
+        mission, request, result = self.intake_documents()
+        mismatched = copy.deepcopy(result)
+        mismatched["mission"] = {**mission, "mission_id": "MISSION-DIFFERENT"}
+        unsigned = {key: value for key, value in mismatched.items() if key != "normalization_digest"}
+        mismatched["normalization_digest"] = digest(unsigned)
+        with self.assertRaises(JournalError) as caught:
+            RunJournal.initialize(
+                root, KEY, "RUN-PERSIST-INTAKE-003", "0.6.0-dev.1", VERSIONS,
+                mission, CASE, "2026-11-06T17:00:00Z",
+                intake_request=request, intake_result=mismatched,
+            )
+        self.assertEqual(caught.exception.code, "INTAKE_BINDING_ERROR")
+        self.assertFalse(root.exists())
 
     def test_complete_fixed_stage_graph(self):
         _, journal = self.journal()

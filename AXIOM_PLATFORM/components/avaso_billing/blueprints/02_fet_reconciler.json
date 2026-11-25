@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1",
+  "blueprint_id": "BP-AVASO-FET-RECONCILER-001",
+  "blueprint_version": "0.1.0",
+  "agent_id": "AVASO_FET_RECONCILER",
+  "agent_name": "AVASO FET Reconciler",
+  "agent_class": "AVASO_FET_RECONCILER",
+  "mission": "Reconcile supplied FET evidence without inventing or duplicating billing facts.",
+  "accepts": ["AVASO_REQUEST_ANALYSIS"],
+  "emits": ["AVASO_FET_RECONCILIATION"],
+  "action_name": "RECONCILE_AVASO_FETS",
+  "allowed_recipient": "AVASO_BILLING_CONTROLLER",
+  "max_cycles": 1,
+  "verification_confidence_minimum": 1000
+}

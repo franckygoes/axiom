@@ -1,7 +1,7 @@
 # AXIOM — Architecture actuelle
 
-Date : 6 novembre 2026
-Plateforme : `AXIOM_PLATFORM_v1.1.0`
+Date : 24 novembre 2026
+Plateforme : `AXIOM_PLATFORM_v1.2.0-dev.1`
 Périmètre : local, sans publication, réseau, achat ou licence décidée
 
 ## Le repère le plus simple
@@ -25,7 +25,7 @@ AXIOM ELITE AGENT 0.1
         |-- produit questions, confiance et preuves liées
         |
         v
-PROMPTY PLANIFICATEUR 0.1
+PROMPTY PLANIFICATEUR 0.2
         |-- Prompt Kernel 0.1
         |     compile le contrat et qualifie le risque déclaré
         |-- Agent Core 0.1
@@ -36,7 +36,7 @@ HIVE PLAN
 cas exact + plan_id + routes + budget + Blueprints + arrêts + autorisation
         |
         v
-RUCHE 0.1
+RUCHE 0.2
 HIVE_SYSTEM -> SENTINEL -> ANALYST -> CONTRADICTOR -> BRIEFING -> HIVE_SYSTEM
         |           messages directs, authentifiés et chaînés
         v
@@ -46,11 +46,11 @@ ADAPTATEUR DE GOUVERNANCE FERMÉ
 GOVERNANCE KERNEL 1.0
 ALLOW / REVIEW / BLOCK + PASS / FAIL / ERROR + audit
 
-RUN JOURNAL 0.3
+RUN JOURNAL 0.4
 mission + plan + agents/messages + décision + interruptions
 état et chaîne authentifiés, reprise liée aux versions exactes
 
-MISSION CONTROL 0.2 — 127.0.0.1
+MISSION CONTROL 0.3 — 127.0.0.1
 contrat -> revue ELITE/Prompty -> approbation humaine -> Ruche -> gouvernance -> preuves
 ```
 
@@ -62,17 +62,17 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 |---|---:|---|---|
 | Governance Kernel | 1.0.0 | Décision finale, règles, rapports, audit et Runtime historique | Exécutable et figé |
 | AXIOM ELITE Agent | 0.1.0 | Évalue mission et dossier avant planification ; expose omissions, contradictions, hypothèses et risques sous-déclarés | Exécutable, déterministe |
-| Mission Registry | 0.1.0 | Ferme les profils cyber, OSINT autorisé, marché historique et fraude synthétique | Registre et corpus exécutables |
-| Run Journal | 0.3.0 | Persiste artefacts, interruptions, approbation, compteurs anti-rejeu et récupération liée au dernier événement | Exécutable, reprise et récupération fail-closed |
-| Mission Control | 0.2.0 | Dossier, empreintes, portes, agents/messages, reprise explicite, preuve anti-rejeu et export vérifié | Exécutable sur loopback |
+| Mission Registry | 0.2.0 | Ferme six profils, dont `AVASO_BILLING_V0_1`, et leurs actions interdites | Registre et corpus exécutables |
+| Run Journal | 0.4.0 | Persiste artefacts, interruptions et approbation ; lie l’intake naturel à la mission et au dossier exacts | Exécutable, reprise et récupération fail-closed |
+| Mission Control | 0.3.0 | Intake naturel AVASO, dossier, empreintes, portes, reprise explicite, preuve anti-rejeu et export vérifié | Candidat local sur loopback |
 | Prompt Kernel | 0.1.0 | Compile un Prompt Contract et évalue six facteurs déclarés | Exécutable, déterministe |
 | Agent Core | 0.1.0 | Exécute une action autorisée, la vérifie et journalise | Exécutable et borné |
 | Local Stack | 0.1.0 | Banc d’intégration des trois kernels | Exécutable |
-| Ruche | 0.1.0 | Quatre agents spécialisés et messagerie directe gouvernée | Exécutable sur cinq profils fermés |
-| Prompty Planificateur | 0.1.0 | Mission structurée vers Hive Plan vérifié | Exécutable sur registre fermé |
+| Ruche | 0.2.0 | Agents spécialisés et messagerie directe gouvernée par profil | Exécutable sur six profils fermés |
+| Prompty Planificateur | 0.2.0 | Mission structurée vers Hive Plan vérifié ; le registre central précède toute politique locale | Exécutable sur registre fermé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
 | Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
-| Plateforme active | 1.1.0 | Socle v1.0 + corpus v0.2, résilience, Mission Control v0.2 et matrice affirmation-preuve | Release privée gelée |
+| Plateforme active | 1.2.0-dev.1 | Candidat local avec AVASO, liaisons d’intake et recette dynamique | Non approuvé ; adoption réservée à l’Apiculteur |
 
 ## Où se trouve quoi
 
@@ -86,6 +86,7 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 |   |   |-- mission_registry/           profils autorisés et frontières de domaine
 |   |   |-- run_journal/                état durable, audit, interruption et reprise
 |   |   |-- mission_control/             application opérateur locale
+|   |   |-- avaso_billing/               modèle métier AVASO local et borné
 |   |   |-- ruche/                     plan -> agents -> briefing
 |   |   |-- prompt_kernel/             compilation et risque déclaré
 |   |   |-- agent_core/                action -> vérification -> audit
@@ -125,7 +126,7 @@ Le parcours de compatibilité rejoue les enveloppes historiques : `PROMPTY → A
 
 ## Ce qui n’est pas encore revendiqué
 
-La v0.7 n’est ni une Ruche générale, ni un système autonome de production. Elle possède quatre missions fermées, une reprise durable et une console locale mono-opérateur, mais pas encore de mémoire experte apprenante, identité cryptographique de production ou connecteurs externes. Ces éléments ne sont pas simulés.
+Le candidat n’est ni une Ruche générale, ni un système autonome de production. Il possède six profils fermés, une reprise durable et une console locale mono-opérateur, mais pas encore de mémoire experte apprenante, d’identité cryptographique de production ou de connecteurs externes. Ces éléments ne sont pas simulés.
 
 ## Premier incrément v0.3.0
 

@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict
 
@@ -11,7 +12,9 @@ from . import bootstrap  # noqa: F401
 from .errors import MissionControlError
 
 from axiom_platform import (  # noqa: E402
+    available_mission_models,
     current_runtime_versions,
+    intake_natural_language_mission,
     resume_persistent_mission,
     start_persistent_mission,
 )
@@ -27,6 +30,8 @@ ARTIFACTS = {
     "human_approval.json",
     "hive_result.json",
     "final_result.json",
+    "intake_request.json",
+    "intake_result.json",
 }
 
 
@@ -52,7 +57,9 @@ class MissionControlService:
     ) -> None:
         self.storage_root = Path(storage_root).resolve()
         self.journal_key = journal_key
-        self.clock = clock or (lambda: "2026-11-06T18:00:00Z")
+        self.clock = clock or (
+            lambda: datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        )
         self.storage_root.mkdir(parents=True, exist_ok=True)
         if not self.storage_root.is_dir():
             raise MissionControlError("STORAGE_ERROR", "Mission Control storage is not a directory", 500)
@@ -91,7 +98,42 @@ class MissionControlService:
         ).read_text(encoding="utf-8"))
         return {"mission": mission, "case_file": case_file}
 
-    def start(self, mission: Any, case_file: Any) -> Dict[str, Any]:
+    def models(self) -> Dict[str, Any]:
+        models = available_mission_models()
+        return {"models": models, "count": len(models)}
+
+    def intake(self, text: Any, model_id: Any) -> Dict[str, Any]:
+        return intake_natural_language_mission(text, model_id)
+
+    def start_text(self, text: Any, model_id: Any) -> Dict[str, Any]:
+        intake_result = self.intake(text, model_id)
+        if intake_result.get("status") != "READY":
+            questions = "; ".join(intake_result.get("questions") or [])
+            error = intake_result.get("error") or {}
+            raise MissionControlError(
+                error.get("code", "INTAKE_NOT_READY"),
+                questions or error.get("message", "Natural-language intake is not ready"),
+                422,
+            )
+        intake_request = {
+            "schema_version": "0.1",
+            "model_id": model_id,
+            "text": text.strip(),
+        }
+        return self.start(
+            intake_result["mission"],
+            intake_result["case_file"],
+            intake_request=intake_request,
+            intake_result=intake_result,
+        )
+
+    def start(
+        self,
+        mission: Any,
+        case_file: Any,
+        intake_request: Any = None,
+        intake_result: Any = None,
+    ) -> Dict[str, Any]:
         if not isinstance(mission, dict) or not isinstance(case_file, dict):
             raise MissionControlError("INPUT_ERROR", "Mission and case_file must be JSON objects")
         run_id = self._run_id(mission, case_file)
@@ -106,6 +148,8 @@ class MissionControlService:
                 self.journal_key,
                 stop_after="PLAN_READY",
                 timestamp_utc=self.clock(),
+                intake_request=copy.deepcopy(intake_request),
+                intake_result=copy.deepcopy(intake_result),
             )
         except JournalError as error:
             raise MissionControlError(error.code, error.message, 409) from error
@@ -216,6 +260,14 @@ class MissionControlService:
             "final_attestation_available": False,
             "resumed_without_agent_reexecution": None,
         }
+        if "intake_result.json" in available:
+            intake = journal.read_artifact("intake_result.json")
+            result["intake"] = {
+                "model_id": intake.get("model_id"),
+                "status": intake.get("status"),
+                "request_digest": intake.get("request_digest"),
+                "normalization_digest": intake.get("normalization_digest"),
+            }
         if "planner_result.json" in available:
             planner = journal.read_artifact("planner_result.json")
             result["planner"] = {

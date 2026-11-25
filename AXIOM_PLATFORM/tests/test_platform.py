@@ -23,6 +23,7 @@ from axiom_platform import (
     resume_persistent_mission,
 )
 from axiom_run_journal import JournalError
+from axiom_avaso_billing import normalize_natural_language
 from axiom_specialist_factory import (
     SpecialistFactory,
     build_execution_request,
@@ -101,6 +102,22 @@ class GovernedHiveTests(unittest.TestCase):
         self.assertEqual(derive_governance_category({"status": "UNKNOWN"}), "BLOCK")
         self.assertEqual(derive_governance_category({"status": "INTERRUPTED"}), "REVIEW")
 
+    def test_avaso_pass_without_exact_evidence_validation_is_blocked(self):
+        self.assertEqual(derive_governance_category({
+            "status": "COMPLETED",
+            "mission_profile": "AVASO_BILLING_V0_1",
+            "message_chain_verified": True,
+            "final_briefing": {
+                "decision": "PASS",
+                "fet_count": 1,
+                "needs_input": [],
+                "evidence_validation": {
+                    "validated_fet_count": 1,
+                    "all_evidence_corroborated": False,
+                },
+            },
+        }), "BLOCK")
+
     def test_fixed_execution_is_deterministic(self):
         first = run_governed_hive(copy.deepcopy(case_file()))
         second = run_governed_hive(copy.deepcopy(case_file()))
@@ -114,6 +131,30 @@ class GovernedHiveTests(unittest.TestCase):
 
 
 class PlannedGovernedHiveTests(unittest.TestCase):
+    @staticmethod
+    def avaso_inputs():
+        intake = normalize_natural_language("Prépare la facturation AVASO de novembre 2026.")
+        return intake["mission"], intake["case_file"]
+
+    @staticmethod
+    def valid_avaso_fet():
+        return {
+            "signal_id": "SIG-FET-001",
+            "statement": "FET-001 corroborée par une preuve locale autorisée.",
+            "source_id": "LOCAL-FET-EVIDENCE-001",
+            "evidence_status": "CORROBORATED",
+            "claim_key": "fet_record:FET-001",
+            "claim_value": {
+                "fet_id": "FET-001",
+                "billing_period": "2026-11",
+                "service_date": "2026-11-12",
+                "amount_eur": 230.0,
+                "rate_eur": 230.0,
+                "rate_source_id": "AVASO-CONTRACT-RATE-001",
+                "pricing_status": "VERIFIED",
+            },
+        }
+
     def test_complete_planned_path_passes(self):
         result = run_planned_governed_hive(mission(), case_file())
         self.assertEqual(result["status"], "PASS")
@@ -135,6 +176,7 @@ class PlannedGovernedHiveTests(unittest.TestCase):
         data["uncertainties"] = [{"id": "U-1", "question": "Autoriser l'exécution locale?", "blocking": True}]
         result = run_planned_governed_hive(data, case_file())
         self.assertEqual(result["status"], "SAFE_STOP")
+        self.assertEqual(result["platform_version"], "1.2.0-dev.1")
         self.assertEqual(result["stopped_at"], "PROMPTY_PLANNER")
         self.assertIsNone(result["hive"])
         self.assertIsNone(result["governance"])
@@ -176,6 +218,22 @@ class PlannedGovernedHiveTests(unittest.TestCase):
         first = run_planned_governed_hive(mission(), case_file())
         second = run_planned_governed_hive(mission(), case_file())
         self.assertEqual(first, second)
+
+    def test_unverified_avaso_fet_is_never_allowed(self):
+        avaso_mission, avaso_case = self.avaso_inputs()
+        signal = self.valid_avaso_fet()
+        signal["evidence_status"] = "UNVERIFIED"
+        avaso_case["signals"].append(signal)
+        result = run_planned_governed_hive(avaso_mission, avaso_case)
+        self.assertEqual(result["hive"]["final_briefing"]["decision"], "REVIEW")
+        self.assertEqual(result["governance"]["decision"], "REVIEW")
+
+    def test_verified_avaso_fet_requires_exact_evidence_before_allow(self):
+        avaso_mission, avaso_case = self.avaso_inputs()
+        avaso_case["signals"].append(self.valid_avaso_fet())
+        result = run_planned_governed_hive(avaso_mission, avaso_case)
+        self.assertEqual(result["hive"]["final_briefing"]["decision"], "PASS")
+        self.assertEqual(result["governance"]["decision"], "ALLOW")
 
 
 class EmblematicMissionProofTests(unittest.TestCase):

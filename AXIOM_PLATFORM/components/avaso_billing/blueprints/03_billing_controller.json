@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1",
+  "blueprint_id": "BP-AVASO-BILLING-CONTROLLER-001",
+  "blueprint_version": "0.1.0",
+  "agent_id": "AVASO_BILLING_CONTROLLER",
+  "agent_name": "AVASO Billing Controller",
+  "agent_class": "AVASO_BILLING_CONTROLLER",
+  "mission": "Apply AVASO billing controls and preserve every missing or ambiguous fact as NEEDS_INPUT.",
+  "accepts": ["AVASO_FET_RECONCILIATION"],
+  "emits": ["AVASO_BILLING_CONTROL"],
+  "action_name": "CONTROL_AVASO_BILLING",
+  "allowed_recipient": "AVASO_BILLING_REPORTER",
+  "max_cycles": 1,
+  "verification_confidence_minimum": 1000
+}

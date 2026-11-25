@@ -151,7 +151,7 @@ class AxiomHive:
         messages = ledger.messages()
         return {
             "schema_version": "0.1",
-            "hive_version": "0.1.0",
+            "hive_version": "0.2.0",
             "hive_id": self.policy["hive_id"],
             "mission_profile": mission_profile or self.policy["default_mission_profile"],
             "run_id": run_id,

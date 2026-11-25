@@ -12,8 +12,8 @@
       "timestamp_utc": "2026-09-29T00:00:00Z"
     },
     {
-      "artifact_digest": "sha256:66af7807912a0cf461a2acb56dc59af6dbfb1aad3ce217531bf3bf0ba9c2343c",
-      "event_hash": "sha256:ff3207217d88468b68e8cd6167780519d25e331ea262ef992a26234f9a8c7634",
+      "artifact_digest": "sha256:a89c64665949005a82ca65a73f1917d75f94e751cd80b0272d93874a4436ffa6",
+      "event_hash": "sha256:1e22a003dcaf407fc8b0fc851836d900de97439f63c636f9cad3028f40ed43da",
       "event_index": 1,
       "mission_id": "MISSION-DOC-COHERENCE-001",
       "previous_hash": "sha256:b70a140b020f7e79836a0fdb85895e0385d5cfd9ea0855cda44712776653c808",
@@ -22,40 +22,40 @@
     },
     {
       "artifact_digest": "sha256:78336ab6ad6c6e94263630293cadaec8f801b9b775f16982c196af6ff5dc82df",
-      "event_hash": "sha256:ccdee7de4016347275850d8ef86322ccbc8cd9f92870f6a959ef261c992ac852",
+      "event_hash": "sha256:b7d59072b6f1c321820c02c2f8d3ac971bbe27d558c09867c74d394b9df6884d",
       "event_index": 2,
       "mission_id": "MISSION-DOC-COHERENCE-001",
-      "previous_hash": "sha256:ff3207217d88468b68e8cd6167780519d25e331ea262ef992a26234f9a8c7634",
+      "previous_hash": "sha256:1e22a003dcaf407fc8b0fc851836d900de97439f63c636f9cad3028f40ed43da",
       "stage": "SPECIALIST_CANDIDATE_CREATED",
       "timestamp_utc": "2026-09-29T00:00:00Z"
     },
     {
       "artifact_digest": "sha256:ddbbb880a4cf863f4561430c39febc34e52d06cc430d27f0bc4d43fcfec7d9ce",
-      "event_hash": "sha256:b564b9af8efca9ab3623449bd0402b52fa708a2dd138b54619d9b7e6ffd43c01",
+      "event_hash": "sha256:e1621da06dbf9105dd4c7ba18eb88ec798541e80e984bf635d94eb3513a7f68b",
       "event_index": 3,
       "mission_id": "MISSION-DOC-COHERENCE-001",
-      "previous_hash": "sha256:ccdee7de4016347275850d8ef86322ccbc8cd9f92870f6a959ef261c992ac852",
+      "previous_hash": "sha256:b7d59072b6f1c321820c02c2f8d3ac971bbe27d558c09867c74d394b9df6884d",
       "stage": "VALIDATION_REPORT_ISSUED",
       "timestamp_utc": "2026-09-29T00:00:00Z"
     },
     {
       "artifact_digest": "sha256:2099b5c245a359129d35b6d3175a73453c3a7ce9bf8a0229d8245fc350aa19bb",
-      "event_hash": "sha256:68b27732dc554f501fd54f3fc049f4dadd2ccd56356822a58b46b910fee3c22e",
+      "event_hash": "sha256:61d5a5f0f419ab0847db618adf7cae5f4d3a3185e5274ddf580dd9da1809bc0a",
       "event_index": 4,
       "mission_id": "MISSION-DOC-COHERENCE-001",
-      "previous_hash": "sha256:b564b9af8efca9ab3623449bd0402b52fa708a2dd138b54619d9b7e6ffd43c01",
+      "previous_hash": "sha256:e1621da06dbf9105dd4c7ba18eb88ec798541e80e984bf635d94eb3513a7f68b",
       "stage": "GOVERNANCE_DECISION_ISSUED",
       "timestamp_utc": "2026-09-29T00:00:00Z"
     },
     {
       "artifact_digest": "sha256:e183008a8eb647d8253bf43779be6b6bf03b6ca759c49dbea23d4e6f4d5f2270",
-      "event_hash": "sha256:d6080f9f93e7da7ffd23e6c19818d80781ca15978ee68687f1f785b8698edb9b",
+      "event_hash": "sha256:7f12632ac09cb2cb9a54d49604a65684a7ce81df569fd1c53604f3a76438a0db",
       "event_index": 5,
       "mission_id": "MISSION-DOC-COHERENCE-001",
-      "previous_hash": "sha256:68b27732dc554f501fd54f3fc049f4dadd2ccd56356822a58b46b910fee3c22e",
+      "previous_hash": "sha256:61d5a5f0f419ab0847db618adf7cae5f4d3a3185e5274ddf580dd9da1809bc0a",
       "stage": "SPECIALIST_FROZEN",
       "timestamp_utc": "2026-09-29T00:00:00Z"
     }
   ],
-  "final_hash": "sha256:d6080f9f93e7da7ffd23e6c19818d80781ca15978ee68687f1f785b8698edb9b"
+  "final_hash": "sha256:7f12632ac09cb2cb9a54d49604a65684a7ce81df569fd1c53604f3a76438a0db"
 }

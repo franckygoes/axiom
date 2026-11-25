@@ -1,4 +1,4 @@
-"""Reconciled local execution surface for AXIOM Platform v1.1.0."""
+"""Reconciled local execution surface for AXIOM Platform v1.2.0 development."""
 
 from __future__ import annotations
 
@@ -13,13 +13,20 @@ from typing import Any, Dict, Optional
 ROOT = Path(__file__).resolve().parents[1]
 for component in (
     "ruche", "prompt_kernel", "agent_core", "governance_kernel", "elite_agent", "prompty_planner",
-    "specialist_factory", "mission_registry", "run_journal", "mission_control",
+    "specialist_factory", "mission_registry", "run_journal", "mission_control", "avaso_billing",
 ):
     value = str(ROOT / "components" / component)
     if value not in sys.path:
         sys.path.insert(0, value)
 
 from axiom_hive import AxiomHive  # noqa: E402
+from axiom_avaso_billing import (  # noqa: E402
+    MODEL_ID as AVASO_BILLING_MODEL_ID,
+    build_hive as build_avaso_billing_hive,
+    build_planner as build_avaso_billing_planner,
+    model_descriptor as avaso_billing_model_descriptor,
+    normalize_natural_language as normalize_avaso_billing_mission,
+)
 from axiom_missions import get_profile as get_registered_mission_profile  # noqa: E402
 from axiom_prompty import PromptyPlanner  # noqa: E402
 from axiom_run_journal import JournalError, RunJournal  # noqa: E402
@@ -45,10 +52,86 @@ def digest(value: Any) -> str:
     return "sha256:" + hashlib.sha256(encoded).hexdigest()
 
 
+def available_mission_models() -> list[Dict[str, Any]]:
+    """Return the dedicated natural-language models exposed by Mission Control."""
+    return [avaso_billing_model_descriptor()]
+
+
+def intake_natural_language_mission(text: Any, model_id: Any) -> Dict[str, Any]:
+    """Normalize a human request through an explicitly selected dedicated model."""
+    if model_id != AVASO_BILLING_MODEL_ID:
+        return {
+            "schema_version": "0.1",
+            "model_id": model_id,
+            "status": "BLOCKED",
+            "questions": [],
+            "mission": None,
+            "case_file": None,
+            "normalization_digest": None,
+            "error": {
+                "code": "MISSION_MODEL_UNKNOWN",
+                "message": "The requested dedicated mission model is not registered",
+            },
+        }
+    return normalize_avaso_billing_mission(text)
+
+
+def _planner_for(mission: Dict[str, Any], timestamp_utc: str):
+    if mission.get("mission_profile") == AVASO_BILLING_MODEL_ID:
+        return build_avaso_billing_planner(clock=lambda: timestamp_utc)
+    return PromptyPlanner(clock=lambda: timestamp_utc)
+
+
+def _hive_for_profile(profile_id: Any, timestamp_utc: str):
+    if profile_id == AVASO_BILLING_MODEL_ID:
+        return build_avaso_billing_hive(clock=lambda: timestamp_utc)
+    return AxiomHive(clock=lambda: timestamp_utc)
+
+
+def _avaso_pass_is_evidence_bound(hive_result: Dict[str, Any]) -> bool:
+    briefing = hive_result.get("final_briefing")
+    if not isinstance(briefing, dict) or briefing.get("decision") != "PASS":
+        return False
+    validation = briefing.get("evidence_validation")
+    fields = {
+        "candidate_fet_count", "validated_fet_count", "invalid_fet_records",
+        "duplicate_fet_ids", "all_evidence_corroborated", "all_pricing_verified",
+        "all_periods_match", "validation_digest",
+    }
+    if not isinstance(validation, dict) or set(validation) != fields:
+        return False
+    unsigned = {key: copy.deepcopy(value) for key, value in validation.items() if key != "validation_digest"}
+    count = validation.get("validated_fet_count")
+    return (
+        isinstance(count, int)
+        and not isinstance(count, bool)
+        and count > 0
+        and validation.get("candidate_fet_count") == count
+        and briefing.get("fet_count") == count
+        and briefing.get("needs_input") == []
+        and validation.get("invalid_fet_records") == []
+        and validation.get("duplicate_fet_ids") == []
+        and validation.get("all_evidence_corroborated") is True
+        and validation.get("all_pricing_verified") is True
+        and validation.get("all_periods_match") is True
+        and validation.get("validation_digest") == digest(unsigned)
+    )
+
+
 def derive_governance_category(hive_result: Dict[str, Any]) -> str:
     """Map a recorded Ruche outcome to the deterministic governance vocabulary."""
     if hive_result.get("status") == "COMPLETED":
         decision = (hive_result.get("final_briefing") or {}).get("decision")
+        if hive_result.get("mission_profile") == AVASO_BILLING_MODEL_ID:
+            if decision == "REVIEW":
+                return "REVIEW"
+            if (
+                decision == "PASS"
+                and hive_result.get("message_chain_verified") is True
+                and _avaso_pass_is_evidence_bound(hive_result)
+            ):
+                return "ALLOW"
+            return "BLOCK"
         if decision == "PASS" and hive_result.get("message_chain_verified") is True:
             return "ALLOW"
         if decision == "REVIEW":
@@ -73,6 +156,7 @@ def governance_case(hive_result: Dict[str, Any]) -> Dict[str, Any]:
         "expected": expected,
         "metadata": {
             "source": "axiom_platform_ruche_adapter_v0_1",
+            "mission_profile": hive_result.get("mission_profile"),
             "hive_status": hive_result.get("status"),
             "hive_decision": (hive_result.get("final_briefing") or {}).get("decision"),
             "hive_result_digest": digest(hive_result),
@@ -99,7 +183,8 @@ def run_governed_hive(
     hive_plan: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Run the Ruche, then submit its recorded outcome to Governance Kernel."""
-    hive_result = AxiomHive(clock=lambda: timestamp_utc).run(
+    profile_id = (hive_plan or {}).get("mission_profile") if isinstance(hive_plan, dict) else None
+    hive_result = _hive_for_profile(profile_id, timestamp_utc).run(
         copy.deepcopy(case_file), run_id=run_id, hive_plan=copy.deepcopy(hive_plan)
     )
     return govern_recorded_hive_result(hive_result, timestamp_utc=timestamp_utc)
@@ -124,7 +209,7 @@ def govern_recorded_hive_result(
         and governance_result.get("components", {}).get("RC-002", {}).get("validation_status") == "PASS"
     )
     return {
-        "platform_version": "1.0.0",
+        "platform_version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         "status": "PASS" if success else "SAFE_STOP",
         "hive": hive_result,
         "governance_adapter_case": governed_case,
@@ -144,12 +229,12 @@ def run_planned_governed_hive(
     timestamp_utc: str = "2026-08-21T00:00:00Z",
 ) -> Dict[str, Any]:
     """Plan a bounded mission, execute its Ruche plan, then govern the result."""
-    planner_result = PromptyPlanner(clock=lambda: timestamp_utc).plan(
+    planner_result = _planner_for(mission, timestamp_utc).plan(
         copy.deepcopy(mission), copy.deepcopy(case_file)
     )
     if planner_result.get("status") != "READY":
         return {
-            "platform_version": "1.0.0",
+            "platform_version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
             "status": "SAFE_STOP",
             "stopped_at": "PROMPTY_PLANNER",
             "prompty_planner": planner_result,
@@ -187,6 +272,7 @@ def current_runtime_versions() -> Dict[str, str]:
     components = (
         "governance_kernel", "prompt_kernel", "agent_core", "elite_agent", "mission_registry",
         "prompty_planner", "ruche", "specialist_factory", "run_journal", "mission_control",
+        "avaso_billing",
     )
     return {
         component: (ROOT / "components" / component / "VERSION").read_text(encoding="utf-8").strip()
@@ -221,7 +307,7 @@ def _continue_persistent_mission(
     case_file = journal.read_artifact("case_file.json")
 
     if state["stage"] == "MISSION_ACCEPTED":
-        planner_result = PromptyPlanner(clock=lambda: timestamp_utc).plan(mission, case_file)
+        planner_result = _planner_for(mission, timestamp_utc).plan(mission, case_file)
         if planner_result.get("status") != "READY":
             journal.record(
                 "PLANNER_STOPPED", "COMPLETED", "PLANNER_STOPPED", "planner_result.json",
@@ -244,7 +330,7 @@ def _continue_persistent_mission(
 
     if state["stage"] == "PLAN_READY":
         planner_result = journal.read_artifact("planner_result.json")
-        hive_result = AxiomHive(clock=lambda: timestamp_utc).run(
+        hive_result = _hive_for_profile(mission.get("mission_profile"), timestamp_utc).run(
             case_file,
             run_id=state["run_id"],
             hive_plan=planner_result["hive_plan"],
@@ -321,6 +407,8 @@ def start_persistent_mission(
     journal_key: bytes,
     stop_after: Optional[str] = None,
     timestamp_utc: str = "2026-11-06T17:00:00Z",
+    intake_request: Optional[Dict[str, Any]] = None,
+    intake_result: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """Start a durable local mission and optionally interrupt at a verified boundary."""
     if stop_after not in {None, "PLAN_READY", "HIVE_COMPLETED"}:
@@ -330,6 +418,8 @@ def start_persistent_mission(
         Path(run_directory), journal_key, run_id,
         (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         current_runtime_versions(), copy.deepcopy(mission), copy.deepcopy(case_file), timestamp_utc,
+        intake_request=copy.deepcopy(intake_request),
+        intake_result=copy.deepcopy(intake_result),
     )
     return _continue_persistent_mission(journal, stop_after, timestamp_utc)
 

@@ -37,8 +37,9 @@ class ReleaseTests(unittest.TestCase):
             verify_release.verify_manifest()
 
     def test_version_and_policy_are_explicit(self):
-        self.assertEqual((verify_release.ROOT / "VERSION").read_text().strip(), "0.1.0")
-        policy = json.loads((verify_release.ROOT / "policies/mission_registry_v0_1.json").read_text())
+        self.assertEqual((verify_release.ROOT / "VERSION").read_text().strip(), "0.2.0")
+        policy = json.loads((verify_release.ROOT / "policies/mission_registry_v0_2.json").read_text())
+        self.assertEqual(policy["registry_version"], "0.2.0")
         self.assertFalse(policy["dynamic_profiles_allowed"])
         self.assertFalse(policy["external_actions_allowed"])
 
