@@ -1,7 +1,7 @@
 # AXIOM — Architecture actuelle
 
-Date : 24 novembre 2026
-Plateforme : `AXIOM_PLATFORM_v1.2.0-dev.1`
+Date : 25 novembre 2026
+Plateforme : `AXIOM_PLATFORM_v1.2.0-dev.2`
 Périmètre : local, sans publication, réseau, achat ou licence décidée
 
 ## Le repère le plus simple
@@ -65,6 +65,7 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Mission Registry | 0.2.0 | Ferme six profils, dont `AVASO_BILLING_V0_1`, et leurs actions interdites | Registre et corpus exécutables |
 | Run Journal | 0.4.0 | Persiste artefacts, interruptions et approbation ; lie l’intake naturel à la mission et au dossier exacts | Exécutable, reprise et récupération fail-closed |
 | Mission Control | 0.3.0 | Intake naturel AVASO, dossier, empreintes, portes, reprise explicite, preuve anti-rejeu et export vérifié | Candidat local sur loopback |
+| OpenAI Boundary | 0.1.0 | Contrats et preuves pour une future intégration OpenAI ; aucun appel réseau ni outil externe | Exécutable en mode local sans fournisseur |
 | Prompt Kernel | 0.1.0 | Compile un Prompt Contract et évalue six facteurs déclarés | Exécutable, déterministe |
 | Agent Core | 0.1.0 | Exécute une action autorisée, la vérifie et journalise | Exécutable et borné |
 | Local Stack | 0.1.0 | Banc d’intégration des trois kernels | Exécutable |
@@ -72,7 +73,11 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Prompty Planificateur | 0.2.0 | Mission structurée vers Hive Plan vérifié ; le registre central précède toute politique locale | Exécutable sur registre fermé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
 | Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
-| Plateforme active | 1.2.0-dev.1 | Candidat local avec AVASO, liaisons d’intake et recette dynamique | Non approuvé ; adoption réservée à l’Apiculteur |
+| Plateforme active | 1.2.0-dev.2 | Candidat d’alignement OpenAI, sans appel API ni extension d’autorité | `REVIEW` ; adoption réservée à l’Apiculteur |
+
+La release privée `AXIOM Suite 1.3.0-dev.1` reste approuvée et figée dans le
+commit local `64902f7`. Le présent arbre de travail prépare le candidat distinct
+`1.3.0-dev.2` ; il ne modifie pas rétroactivement cette approbation.
 
 ## Où se trouve quoi
 
@@ -87,6 +92,7 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 |   |   |-- run_journal/                état durable, audit, interruption et reprise
 |   |   |-- mission_control/             application opérateur locale
 |   |   |-- avaso_billing/               modèle métier AVASO local et borné
+|   |   |-- openai_boundary/             contrat fournisseur, preuve et refus fail-closed
 |   |   |-- ruche/                     plan -> agents -> briefing
 |   |   |-- prompt_kernel/             compilation et risque déclaré
 |   |   |-- agent_core/                action -> vérification -> audit

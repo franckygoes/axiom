@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1",
+  "policy_id": "OPENAI_BOUNDARY_V0_1",
+  "component_version": "0.1.0",
+  "reviewed_on": "2026-11-25",
+  "provider": "OPENAI",
+  "surfaces": {
+    "RESPONSES_API": "CONTRACT_ONLY",
+    "AGENTS_API": "CONTRACT_ONLY",
+    "DECISIONS_API": "SHADOW_ONLY"
+  },
+  "allowed_models": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-terra",
+    "gpt-6-luna"
+  ],
+  "surface_models": {
+    "RESPONSES_API": ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"],
+    "AGENTS_API": ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"],
+    "DECISIONS_API": ["gpt-6-luna"]
+  },
+  "allowed_reasoning_efforts": ["none", "low", "medium", "high", "xhigh", "max"],
+  "network_authorized": false,
+  "provider_execution_authorized": false,
+  "tools_authorized": [],
+  "mcp_authorized": false,
+  "background_authorized": false,
+  "external_actions_authorized": false,
+  "final_authority": "NONE"
+}

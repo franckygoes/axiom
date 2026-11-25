@@ -13,12 +13,13 @@ FILES = (
     "CANDIDATE_VERSION",
     "build_candidate_manifest.py",
     "verify_candidate.py",
-    "verify_private_release.py",
-    "release/AXIOM_SUITE_ACCEPTANCE_v1.3.0-dev.1.json",
+    "release/AXIOM_SUITE_CANDIDATE_v1.3.0-dev.2.json",
     "governance/CHATGPT_EVOLUTION_GOVERNANCE.md",
     "governance/chatgpt_capability_registry.json",
+    "governance/openai_platform_capability_registry.json",
     "AXIOM_PLATFORM/MANIFEST_SHA256.txt",
-    "AXIOM_PLATFORM/docs/CANDIDATE_STATUS_V1_2.md",
+    "AXIOM_PLATFORM/docs/CANDIDATE_STATUS_OPENAI_ALIGNMENT_2026-11-25.md",
+    ".github/workflows/ci.yml",
 )
 
 

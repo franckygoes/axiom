@@ -1,6 +1,6 @@
 {
-  "platform_version": "1.2.0-dev.1",
-  "proof_suite_digest": "sha256:17aa2974f4b47e4d505162253c4a2d58cc6e7085a50c6c6a08efdd1fdeabfbfc",
+  "platform_version": "1.2.0-dev.2",
+  "proof_suite_digest": "sha256:29a628f3b4458b375ad6f013dd64790acd7ce79c4dc23cffdfb4fde57ef1471a",
   "proof_suite_id": "AXIOM_PERSISTENCE_RESILIENCE_PROOF_SUITE_V0_2",
   "proofs": [
     {

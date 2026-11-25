@@ -1,12 +1,12 @@
-# AXIOM — Gouvernance des évolutions ChatGPT
+# AXIOM — Gouvernance des évolutions ChatGPT et OpenAI Platform
 
-Date de référence : 14 novembre 2026
+Date de référence : 25 novembre 2026
 
-Statut : proposition de conception sur la base privée AXIOM Suite v1.2.0
+Statut : politique candidate pour AXIOM Suite 1.3.0-dev.2
 
 ## Objectif
 
-AXIOM doit pouvoir évoluer quand ChatGPT ajoute des modèles, des agents
+AXIOM doit pouvoir évoluer quand ChatGPT ou OpenAI Platform ajoutent des modèles, des agents
 persistants, des apps connectées, des outils, des interfaces ou de nouvelles
 formes d’action. Une nouveauté de ChatGPT devient une entrée d’évaluation pour
 AXIOM ; elle ne devient jamais automatiquement une nouvelle capacité de la
@@ -151,6 +151,27 @@ l’autonomie, les données, les actions, la persistance ou l’autorité.
    externe ne crée ni de nouveaux rôles enregistrés ni de nouvelles autorités
    dans la Ruche.
 
+## Mise à jour OpenAI Platform du 25 novembre 2026
+
+Le registre `openai_platform_capability_registry.json` sépare désormais les
+capacités développeur des fonctions ChatGPT. Il enregistre GPT-6.2, Responses
+API, Agents API, Agents SDK, Skills, MCP, Decisions API et les dépréciations
+imminentes. Cette observation ne vaut pas adoption.
+
+Le composant `AXIOM_PLATFORM/components/openai_boundary/` matérialise seulement
+la frontière locale : contrat exact, modèle et surface enregistrés, empreintes
+du prompt, du schéma et de la mission, preuve de sortie, usage et absence
+d'outil. Sa version 0.1 n'effectue aucun appel fournisseur et accepte uniquement
+des observations synthétiques. Elle ne peut produire ni `ALLOW`, ni action
+externe, ni approbation humaine.
+
+La Ruche, Run Journal et Governance Kernel restent les autorités AXIOM. Une
+session Agents API, une conversation Responses, une trace OpenAI ou une réponse
+Decisions constitue une source de candidat ; aucune ne remplace la décision
+AXIOM. Toute future activation réseau exige une version distincte, une clé de
+service bornée, une politique de rétention, des budgets, des tests d'injection,
+une validation de compte et une décision explicite de l'Apiculteur.
+
 ## Conditions d’intégration dans une future release
 
 - examiner les sources officielles et enregistrer les limites d’accès ;
@@ -170,4 +191,11 @@ l’autonomie, les données, les actions, la persistance ou l’autorité.
 - [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
 - [Connected apps in ChatGPT](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt)
 - [OpenAI product release notes](https://openai.com/products/release-notes/?category=chatgpt)
+- [OpenAI API changelog](https://developers.openai.com/api/docs/changelog)
+- [Agents: runtime choices](https://developers.openai.com/api/docs/guides/agents)
+- [Agents API](https://developers.openai.com/api/docs/guides/agents-api/overview)
+- [Agent Skills](https://developers.openai.com/api/docs/guides/tools-skills)
+- [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp)
+- [Decisions API](https://developers.openai.com/api/docs/guides/decisions)
+- [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)
 

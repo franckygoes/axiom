@@ -83,7 +83,7 @@ def main():
     for component in (
         "governance_kernel", "prompt_kernel", "agent_core", "elite_agent",
         "mission_registry", "prompty_planner", "run_journal", "mission_control",
-        "avaso_billing",
+        "avaso_billing", "openai_boundary",
     ):
         folder = ROOT / "components" / component
         result = run([sys.executable, "verify_release.py"], folder, capture=True)

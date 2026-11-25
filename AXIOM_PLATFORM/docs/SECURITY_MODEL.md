@@ -22,6 +22,9 @@ vérifiés. Une absence de preuve ne devient jamais une permission.
    la Ruche, puis soumission séparée avant la gouvernance finale.
 9. Une récupération brutale exige la clé, une confirmation explicite de fin du
    processus d'origine, le stade exact et la pointe authentifiée du journal.
+10. OpenAI Boundary ne possède aucune clé fournisseur, n'émet aucun appel
+    réseau et refuse les outils, MCP, actions externes et exécutions en arrière-plan.
+    Une observation fournisseur reste un candidat lié au contrat et à ses empreintes.
 
 ## Mission Control
 
@@ -68,6 +71,8 @@ un tiers doit toutefois disposer de la clé séparée pour ré-authentifier les 
 - résultat incertain présenté comme validé ;
 - tentative d'écoute réseau de Mission Control ;
 - tentative de publication ou d'action externe implicite.
+- substitution du contrat, du modèle déclaré, de la surface API ou de
+  l'artefact observé à la frontière d'un futur fournisseur OpenAI.
 
 ## Menaces hors périmètre
 
@@ -78,6 +83,8 @@ un tiers doit toutefois disposer de la clé séparée pour ré-authentifier les 
 - autorisation d'actions réelles de trading, collecte OSINT, remédiation cyber ou
   publication.
 - attestation indépendante d'un export sans accès séparé à la clé HMAC.
+- confidentialité, disponibilité et garanties d'un fournisseur externe tant
+  qu'aucun adaptateur réseau n'a été explicitement validé et adopté.
 
 ## Règles de changement
 

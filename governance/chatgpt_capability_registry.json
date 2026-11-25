@@ -1,7 +1,8 @@
 {
   "schema_version": "1.0.0",
   "axiom_baseline": "1.2.0",
-  "reviewed_on": "2026-11-14",
+  "reviewed_on": "2026-11-25",
+  "scope_note": "ChatGPT product capabilities only; OpenAI developer APIs are tracked in openai_platform_capability_registry.json.",
   "governance_rule": "ChatGPT availability does not grant AXIOM authority.",
   "records": [
     {

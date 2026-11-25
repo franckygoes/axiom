@@ -1,6 +1,6 @@
-# AXIOM Platform v1.2.0-dev.1
+# AXIOM Platform v1.2.0-dev.2
 
-Statut : **composant de la release privée locale AXIOM Suite 1.3.0-dev.1**, approuvée par l’Apiculteur
+Statut : **candidat local AXIOM Suite 1.3.0-dev.2**, en attente de revue de l’Apiculteur
 
 Publication publique : **non autorisée**
 
@@ -12,10 +12,11 @@ Réseau, achat, API et action externe : **aucun**
 ## Objet
 
 Cette plateforme est le point d’entrée d’ingénierie unique d’AXIOM. Le candidat
-v1.2 préserve les preuves de la release privée v1.1 et ajoute un intake naturel
-AVASO strictement local, un registre de missions v0.2 et une validation croisée
-des preuves FET, tarifs, missions et dossiers. Son adoption reste soumise à
-l’Apiculteur.
+v1.2 préserve les preuves de la release privée v1.3.0-dev.1, ajoute un intake
+naturel AVASO strictement local et prépare une frontière OpenAI sans réseau.
+Cette frontière ne possède aucune clé fournisseur et ne peut ni appeler un
+modèle, ni utiliser un outil, ni produire une autorisation finale. Son adoption
+reste soumise à l’Apiculteur.
 
 Le nouvel incrément exécute :
 
@@ -100,6 +101,7 @@ Le vérificateur contrôle les manifestes, tous les composants, les contrats de 
 - `components/mission_registry/` : six profils de mission fermés, dont le parcours historique et AVASO Billing.
 - `components/run_journal/` : persistance locale authentifiée, interruption et reprise.
 - `components/mission_control/` : interface locale de lancement, revue, approbation, exécution et audit.
+- `components/openai_boundary/` : contrats fermés et preuves synthétiques pour une future intégration OpenAI.
 - `examples/emblematic_missions/` : quatre dossiers v0.2 adossés à des fichiers, leur provenance et seize preuves gouvernées couvrant cyber, OSINT, marché historique et fraude synthétique.
 - `examples/persistence_recovery/` : dix preuves de reprise inter-processus, arrêt brutal, confirmation explicite, anti-rejeu et refus fail-closed.
 - `components/specialist_factory/` : mission vers spécialiste gouverné figé, puis exécution locale bornée par requête.
