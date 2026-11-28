@@ -1,7 +1,13 @@
 {
   "schema_version": "0.1",
-  "generated_date": "2026-11-07",
-  "platform": "AXIOM_PLATFORM_v1.1.0",
+  "generated_date": "2026-11-28",
+  "platform": "AXIOM_PLATFORM_v1.2.0-dev.3",
+  "hash_snapshot_date": "2026-11-07",
+  "notes": [
+    "Source tree hashes were recorded on 2026-11-07 and are not recomputed for 1.2.0-dev.3; hashed entries keep the version they had at that date.",
+    "Unhashed entries carry the current component VERSION and are checked by release_tests.",
+    "external://owner-local/ sources refer to owner-local trees outside the repository and cannot be verified from it."
+  ],
   "sources": [
     {
       "id": "HISTORICAL_RUNTIME_DOCUMENTS",
@@ -47,7 +53,7 @@
     },
     {
       "id": "PROMPTY_PLANNER",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "relationship": "MISSION_TO_VERIFIED_HIVE_PLAN"
     },
     {
@@ -57,23 +63,33 @@
     },
     {
       "id": "MISSION_REGISTRY",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "relationship": "CLOSED_EMBLEMATIC_MISSION_PROFILE_AUTHORITY_WITH_16_SCENARIO_PROOF_SUITE"
     },
     {
       "id": "RUN_JOURNAL",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "relationship": "AUTHENTICATED_LOCAL_PERSISTENCE_CROSS_PROCESS_RECOVERY_AND_ANTI_REPLAY"
     },
     {
       "id": "MISSION_CONTROL",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "relationship": "LOOPBACK_ONLY_OPERATOR_APPLICATION_WITH_EXACT_RECOVERY_AND_VERIFIED_PROOF_EXPORT"
     },
     {
       "id": "SPECIALIST_FACTORY",
       "version": "0.1.0",
       "relationship": "MISSION_TO_GOVERNED_NON_EXECUTABLE_SPECIALIST_PACKAGE"
+    },
+    {
+      "id": "OPENAI_BOUNDARY",
+      "version": "0.1.0",
+      "relationship": "CONTRACT_ONLY_PROVIDER_OBSERVATION_BOUNDARY_WITHOUT_NETWORK"
+    },
+    {
+      "id": "AVASO_BILLING",
+      "version": "0.1.0",
+      "relationship": "LOCAL_READ_ONLY_DOMAIN_MODEL_NON_PRODUCTION_NO_LIVE_BILLING"
     }
   ],
   "constraints": {

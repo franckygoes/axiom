@@ -1,5 +1,7 @@
 # AXIOM AVASO Billing 0.1.0
 
+Statut : `NON_PRODUCTION / NO_LIVE_BILLING`
+
 Premier modèle métier dédié de Mission Control. Il transforme une demande AVASO
 en langage naturel en Mission Contract et Case File bornés, puis fournit sa
 propre politique Prompty, sa propre Ruche et ses propres agents.

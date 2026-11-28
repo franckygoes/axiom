@@ -45,6 +45,10 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(hive["external_routes_allowed"])
         self.assertEqual(hive["mission_profiles"], ["AVASO_BILLING_V0_1"])
 
+    def test_non_production_status_is_declared(self):
+        readme = (verify_release.ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("Statut : `NON_PRODUCTION / NO_LIVE_BILLING`", readme)
+
 
 if __name__ == "__main__":
     unittest.main()

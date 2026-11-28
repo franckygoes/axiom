@@ -1,6 +1,13 @@
-# AXIOM Platform v1.2.0-dev.2
+# AXIOM Platform v1.2.0-dev.3
 
-Statut : **release privée locale AXIOM Suite 1.3.0-dev.2**, approuvée par l’Apiculteur
+Statut : **candidat privé local AXIOM Suite 1.3.0-dev.3**. Le statut qui fait
+foi est `release/AXIOM_SUITE_ACCEPTANCE_v1.3.0-dev.3.json` à la racine du
+dépôt s’il existe, sinon `REVIEW`. La release privée 1.3.0-dev.2 reste
+approuvée et figée au commit `ecf05fa`.
+
+AVASO Billing : **`NON_PRODUCTION / NO_LIVE_BILLING`**
+
+Table des versions : `lineage/VERSION_MAP.md`
 
 Publication publique : **non autorisée**
 

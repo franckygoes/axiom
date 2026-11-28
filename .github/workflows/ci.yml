@@ -44,7 +44,7 @@ jobs:
       - name: Verify approved private release 1.3.0-dev.1
         run: python verify_private_release.py
 
-  verify-current-private-release:
+  verify-private-dev2:
     name: Private dev.2 / Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
@@ -53,6 +53,8 @@ jobs:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ecf05fa16ef123f2a30c3ec6b57846b4acc02710
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
@@ -60,3 +62,22 @@ jobs:
         env:
           AXIOM_EXPECTED_PYTHON_MINOR: ${{ matrix.python-version }}
         run: python verify_private_release.py
+
+  verify-private-dev3:
+    name: Private dev.3 / Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify candidate 1.3.0-dev.3
+        env:
+          AXIOM_EXPECTED_PYTHON_MINOR: ${{ matrix.python-version }}
+        run: python verify_candidate_dev3.py

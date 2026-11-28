@@ -176,7 +176,7 @@ class PlannedGovernedHiveTests(unittest.TestCase):
         data["uncertainties"] = [{"id": "U-1", "question": "Autoriser l'exécution locale?", "blocking": True}]
         result = run_planned_governed_hive(data, case_file())
         self.assertEqual(result["status"], "SAFE_STOP")
-        self.assertEqual(result["platform_version"], "1.2.0-dev.2")
+        self.assertEqual(result["platform_version"], "1.2.0-dev.3")
         self.assertEqual(result["stopped_at"], "PROMPTY_PLANNER")
         self.assertIsNone(result["hive"])
         self.assertIsNone(result["governance"])

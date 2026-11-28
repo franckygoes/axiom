@@ -1,7 +1,7 @@
 # AXIOM — Architecture actuelle
 
-Date : 25 novembre 2026
-Plateforme : `AXIOM_PLATFORM_v1.2.0-dev.2`
+Date : 28 novembre 2026
+Plateforme : `AXIOM_PLATFORM_v1.2.0-dev.3`
 Périmètre : local, sans publication, réseau, achat ou licence décidée
 
 ## Le repère le plus simple
@@ -73,12 +73,18 @@ Le Hive technique transporte et vérifie ; il ne remplace pas les agents dans le
 | Prompty Planificateur | 0.2.0 | Mission structurée vers Hive Plan vérifié ; le registre central précède toute politique locale | Exécutable sur registre fermé |
 | Plateforme locale | 0.2.0 | Point d’entrée complet et compatibilité historique | Candidat local |
 | Specialist Factory | 0.1.0 | MissionContract vers candidat, validation, décision, paquet figé et exécution bornée | Exécutable, gouvernance par requête |
-| Plateforme active | 1.2.0-dev.2 | Alignement OpenAI borné, sans appel API ni extension d’autorité | Release privée approuvée ; fournisseur et réseau `BLOCK` |
+| Plateforme active | 1.2.0-dev.3 | Consolidation : versions, lineage, statut AVASO, matrice AUD | Candidat privé ; fournisseur et réseau `BLOCK` |
 
-La release privée `AXIOM Suite 1.3.0-dev.1` reste approuvée et figée dans le
-commit local `64902f7`. Le présent arbre de travail prépare le candidat distinct
-`1.3.0-dev.2`, approuvé le 25 novembre 2026 pour un usage privé local ; il ne
-modifie pas rétroactivement l'approbation précédente.
+Les releases privées `AXIOM Suite 1.3.0-dev.1` (commit local `64902f7`) et
+`1.3.0-dev.2` (commit local `ecf05fa`) restent approuvées et figées. Le présent
+arbre prépare le candidat distinct `1.3.0-dev.3`. Le statut qui fait foi est
+`release/AXIOM_SUITE_ACCEPTANCE_v1.3.0-dev.3.json` s'il existe, sinon `REVIEW`.
+Le candidat ne modifie pas rétroactivement les approbations précédentes.
+
+AVASO Billing est déclaré `NON_PRODUCTION / NO_LIVE_BILLING`. Les statuts des
+constats AUD-020, AUD-023 et AUD-025 sont tenus dans
+`docs/CLOSURE_MATRIX_AUD_2026-11-28.md` ; la table des versions dans
+`lineage/VERSION_MAP.md`.
 
 ## Où se trouve quoi
 
@@ -105,7 +111,8 @@ modifie pas rétroactivement l'approbation précédente.
 |   |-- lineage/                        filiation des sources
 |   `-- tests/                          recettes plateforme
 |-- AXIOM_PLATFORM_LOCAL_v0.1.0/       VERSION PRÉCÉDENTE FIGÉE
-|-- AXIOM_VALIDATION_RUNTIME_v1.0/     MIROIR HISTORIQUE, LECTURE SEULE
+|-- AXIOM_VALIDATION_RUNTIME_v1.0/     MIROIR HISTORIQUE, LECTURE SEULE, HORS GIT
+|                                       (copie versionnée : components/governance_kernel/)
 `-- AXIOM_VALIDATION_RUNTIME_v0.7.../   PROTOTYPE HISTORIQUE
 
 Documents/03_IA_ET_RECHERCHE/

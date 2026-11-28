@@ -70,7 +70,7 @@ class StructureTests(unittest.TestCase):
         self.assertFalse(decision["external_actions_authorized"])
 
     def test_versions_are_explicit(self):
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.2.0-dev.2")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "1.2.0-dev.3")
         self.assertEqual((ROOT / "components" / "governance_kernel" / "VERSION").read_text().strip(), "1.0.0")
         self.assertEqual((ROOT / "components" / "prompt_kernel" / "VERSION").read_text().strip(), "0.1.0")
         self.assertEqual((ROOT / "components" / "agent_core" / "VERSION").read_text().strip(), "0.1.0")
@@ -90,10 +90,29 @@ class StructureTests(unittest.TestCase):
 
     def test_lineage_is_structured_and_local_only(self):
         lineage = json.loads((ROOT / "lineage" / "SOURCE_LINEAGE.json").read_text(encoding="utf-8"))
-        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v1.1.0")
+        self.assertEqual(lineage["platform"], "AXIOM_PLATFORM_v1.2.0-dev.3")
         versions = {item["id"]: item.get("version") for item in lineage["sources"]}
-        self.assertEqual(versions["RUN_JOURNAL"], "0.3.0")
-        self.assertEqual(versions["MISSION_CONTROL"], "0.2.0")
+        self.assertEqual(versions["RUN_JOURNAL"], "0.4.0")
+        self.assertEqual(versions["MISSION_CONTROL"], "0.3.0")
+        self.assertEqual(versions["OPENAI_BOUNDARY"], "0.1.0")
+        self.assertEqual(versions["AVASO_BILLING"], "0.1.0")
+        unhashed = {
+            "PROMPTY_PLANNER", "AXIOM_ELITE_AGENT", "MISSION_REGISTRY", "RUN_JOURNAL",
+            "MISSION_CONTROL", "SPECIALIST_FACTORY", "OPENAI_BOUNDARY", "AVASO_BILLING",
+        }
+        for identifier in unhashed:
+            component = {
+                "PROMPTY_PLANNER": "prompty_planner", "AXIOM_ELITE_AGENT": "elite_agent",
+                "MISSION_REGISTRY": "mission_registry", "RUN_JOURNAL": "run_journal",
+                "MISSION_CONTROL": "mission_control", "SPECIALIST_FACTORY": "specialist_factory",
+                "OPENAI_BOUNDARY": "openai_boundary", "AVASO_BILLING": "avaso_billing",
+            }[identifier]
+            self.assertEqual(
+                versions[identifier],
+                (ROOT / "components" / component / "VERSION").read_text(encoding="utf-8").strip(),
+                identifier,
+            )
+        self.assertEqual(lineage["hash_snapshot_date"], "2026-11-07")
         self.assertFalse(lineage["constraints"]["publication"])
         self.assertFalse(lineage["constraints"]["network"])
         self.assertFalse(lineage["constraints"]["source_deletion"])
