@@ -1,0 +1,8 @@
+commit: ecf05fa16ef123f2a30c3ec6b57846b4acc02710
+workdir: ./
+python: Python 3.13.5
+command: python3.13 verify_private_release.py
+----
+AXIOM_PRIVATE_RELEASE_CHECK=PASS release=1.3.0-dev.2 status=APPROVED_PRIVATE scope=LOCAL_ONLY candidate_files=12 platform_files=356 tests_total=452 python=3.13 provider_execution=BLOCK network=BLOCK publication=BLOCK real_billing=BLOCK external_actions=BLOCK
+----
+exit_code: 0

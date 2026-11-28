@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "release": "AXIOM_SUITE_v1.3.0-dev.3",
+  "status": "APPROVED_PRIVATE",
+  "approved_on": "2026-11-28",
+  "approved_by": "APICULTEUR",
+  "approval_statement": "Approuvé pour: `AXIOM 1.3.0-dev.3`",
+  "attribution_assurance": "DIRECT_HUMAN_DECLARATION_NOT_CRYPTOGRAPHICALLY_SIGNED",
+  "supersedes": {
+    "artifact": "release/AXIOM_SUITE_CANDIDATE_v1.3.0-dev.3.json",
+    "sha256": "a89f78fe0699e45111d0b50a55f3ca8afcefcd198e58926c6f17d135b05134f3",
+    "previous_status": "REVIEW"
+  },
+  "base_private_release": {
+    "release": "AXIOM_SUITE_v1.3.0-dev.2",
+    "commit": "ecf05fa16ef123f2a30c3ec6b57846b4acc02710",
+    "status": "APPROVED_PRIVATE"
+  },
+  "versions": {
+    "suite": "1.3.0-dev.3",
+    "platform": "1.2.0-dev.3",
+    "openai_boundary": "0.1.0"
+  },
+  "authority": {
+    "strictly_local_contract_evaluation": "GO",
+    "private_release_adoption": "GO",
+    "openai_provider_execution": "BLOCK",
+    "network": "BLOCK",
+    "publication": "BLOCK",
+    "real_billing": "BLOCK",
+    "external_action": "BLOCK"
+  },
+  "constraints": {
+    "api_key_present": false,
+    "provider_sdk_dependency": false,
+    "provider_calls_performed": 0,
+    "synthetic_observations_only": true,
+    "mcp_authorized": false,
+    "tools_authorized": false,
+    "background_execution_authorized": false,
+    "human_approval_satisfied": true
+  },
+  "avaso_status": "NON_PRODUCTION / NO_LIVE_BILLING",
+  "audit_closure": {
+    "AUD-020": {
+      "status": "CLOSED_REPRODUCIBLE",
+      "evidence_files": {
+        "AXIOM_PLATFORM/components/governance_kernel/tests/test_chain_runtime.py": "26a3e518456bd30dc9b7552090a6067da91c123e731c63ada3fb285cf2283c30",
+        "AXIOM_PLATFORM/components/governance_kernel/axiom_runtime/chain_runtime.py": "f963cba239be11000d4b696b584d94cf705922c4107b7367df1366c478ca0405"
+      }
+    },
+    "AUD-023": {
+      "status": "PARTIALLY_CLOSED"
+    },
+    "AUD-025": {
+      "status": "OPEN"
+    }
+  },
+  "verification": {
+    "python_matrix": [
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.13",
+      "3.14"
+    ],
+    "expected_tests": 453,
+    "expected_platform_manifest_files": 359,
+    "expected_candidate_manifest_files": 12,
+    "candidate_manifest": "MANIFEST_CANDIDATE_v1.3.0-dev.3_SHA256.txt",
+    "platform_manifest": "AXIOM_PLATFORM/MANIFEST_SHA256.txt"
+  },
+  "freeze": {
+    "logical_manifest_freeze": true,
+    "candidate_commit": "f876cb088011c0a5d37fd3df74d1ab44d700d4aa",
+    "candidate_manifest": {
+      "path": "MANIFEST_CANDIDATE_v1.3.0-dev.3_SHA256.txt",
+      "sha256": "0de3a8e30dfbf240c7205163106b556caf54b12ad9a295688e5b14e0fd81066c"
+    },
+    "git_tag_created": false,
+    "publication_performed": false
+  },
+  "evidence": [
+    {
+      "path": "release/evidence/v1.3.0-dev.3/aud020_py3.10.log",
+      "sha256": "9d06676e9300c94e7515d23d34c2f36259a7ca15ffaf772c2eb9b6b8086534f3"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/aud020_py3.11.log",
+      "sha256": "95687c86ed2235f94be7d51994a5da3fba075af48d20a49a1da7870cd35eb23c"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/aud020_py3.12.log",
+      "sha256": "44d00f90bd20c3d3973eb8a8c9ede523939dc6c3f9ed2497b1d80c66c5c97fbd"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/aud020_py3.13.log",
+      "sha256": "f3d68c932be67724918a042d5bcbf01026b257d24713474988632116055ac621"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/aud020_py3.14.log",
+      "sha256": "07de3cdcbd04cbff6f41e199d4b1676e6e0f06cbd716efd6b02195aa0461b471"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/aud020_sha256.log",
+      "sha256": "8a263b06292f4684c928f6c48f8c603702cebe22cf1c5249f3b78f5b102dae9e"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_aud020_py3.10.log",
+      "sha256": "337be73fb60295169a583d429ec94388e6b9b1c4cbfdffb430bb86643bd8a601"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_aud020_py3.11.log",
+      "sha256": "e758b55053ac33c228934d61ca7f069d38c3961735dbac4a6990c0b1ec3eb2ea"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_aud020_py3.12.log",
+      "sha256": "44d00f90bd20c3d3973eb8a8c9ede523939dc6c3f9ed2497b1d80c66c5c97fbd"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_aud020_py3.13.log",
+      "sha256": "972455b2c89b07417a49bbe18a636b94cfee7cad07396597f74121a7a2bb623a"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_aud020_py3.14.log",
+      "sha256": "07de3cdcbd04cbff6f41e199d4b1676e6e0f06cbd716efd6b02195aa0461b471"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_aud020_sha256.log",
+      "sha256": "8a263b06292f4684c928f6c48f8c603702cebe22cf1c5249f3b78f5b102dae9e"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_matrix_py3.10.log",
+      "sha256": "172b40932db11e58ecb37803604042c513f0b86b290ed9affcceb358ecc92d4d"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_matrix_py3.11.log",
+      "sha256": "446e344811702d47fc5d484af00ed89ef7ca6293bf62e4e7e4c3607f8071d08c"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_matrix_py3.12.log",
+      "sha256": "93842e15b80b5cce668182fb796e0e23a935de6f5123340c882b0988e4698dcb"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_matrix_py3.13.log",
+      "sha256": "7bf5e52f481f8cdab01c758f20f2ac428172faab930e98e44cda565634e10001"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_matrix_py3.14.log",
+      "sha256": "5213ff78181eeb531c59c32b0634e85e448effeb18083c7a4b687af021a49e20"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/cleanroom_summary.log",
+      "sha256": "a81de87caeb3c96a98570c732b8fd1879fa70d573a824237cdfe1c3db3e14c2a"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/historical_dev1_py3.12.log",
+      "sha256": "3d949d6b35ce937253ca447fdcd5f6cf7b5b04aaa557cebd3e44e6e1e73a7ff2"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/historical_dev2_py3.10.log",
+      "sha256": "a73cf9577987d7424cb804bed2df12a2c04a291ac74a50b7efe6b745e999a415"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/historical_dev2_py3.11.log",
+      "sha256": "0a6228dab3a68d3aba8c677235cd8a9de56506de41bed842e6731c90fb75c62f"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/historical_dev2_py3.12.log",
+      "sha256": "6e74bd325be1e9f2d6c4573e4ea1f5fbedcc4691da5b94fdf219e65d38718070"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/historical_dev2_py3.13.log",
+      "sha256": "60170f653ab2f216f1ca84db73a0670b5a21e09089298431a06f0c984ac0bb12"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/historical_dev2_py3.14.log",
+      "sha256": "8a7a31d675717356e2df6e4c2284efbf0d63f55879bfad541c4aab2014bfb924"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/historical_v1.2.0_py3.12.log",
+      "sha256": "99309d285b7b69573fdb95c947b8c61abd2eb57b2619a375e9d627dda1f2c3b8"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/matrix_py3.10.log",
+      "sha256": "172b40932db11e58ecb37803604042c513f0b86b290ed9affcceb358ecc92d4d"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/matrix_py3.11.log",
+      "sha256": "446e344811702d47fc5d484af00ed89ef7ca6293bf62e4e7e4c3607f8071d08c"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/matrix_py3.12.log",
+      "sha256": "93842e15b80b5cce668182fb796e0e23a935de6f5123340c882b0988e4698dcb"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/matrix_py3.13.log",
+      "sha256": "7bf5e52f481f8cdab01c758f20f2ac428172faab930e98e44cda565634e10001"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/matrix_py3.14.log",
+      "sha256": "5213ff78181eeb531c59c32b0634e85e448effeb18083c7a4b687af021a49e20"
+    },
+    {
+      "path": "release/evidence/v1.3.0-dev.3/negative_tests.log",
+      "sha256": "818a04abeb51b5a36b9a6d3f90810eda81c7da5d90f7ef38cbf5bcfab31e415e"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+commit: f876cb088011c0a5d37fd3df74d1ab44d700d4aa
+python: Python 3.12.11
+----
+NEGATIVE_CASE=EXPECTED_FAILURE name=altered_candidate_manifest_file exit_code=1 message="Candidate dev.3 manifest mismatch: ./governance/CHATGPT_EVOLUTION_GOVERNANCE.md"
+NEGATIVE_CASE=EXPECTED_FAILURE name=altered_platform_file exit_code=1 message="Manifest mismatch: ./components/openai_boundary/README.md"
+NEGATIVE_CASE=EXPECTED_FAILURE name=wrong_python_minor exit_code=1 message="Python matrix job mismatch"
+NEGATIVE_CASE=EXPECTED_FAILURE name=private_verifier_without_acceptance exit_code=2 message="AXIOM_PRIVATE_RELEASE_CHECK=NOT_APPROVED release=1.3.0-dev.3 reason=ACCEPTANCE_MISSING"
+NEGATIVE_CASE=EXPECTED_FAILURE name=approval_without_backticks exit_code=1 message="Private release approval statement is not exact"
+NEGATIVE_CASE=EXPECTED_FAILURE name=approval_with_space_before_colon exit_code=1 message="Private release approval statement is not exact"
+NEGATIVE_CASE=EXPECTED_FAILURE name=wrong_candidate_sha256 exit_code=1 message="Candidate decision lineage is invalid"
+NEGATIVE_CASE=EXPECTED_FAILURE name=evidence_with_personal_path exit_code=1 message="Evidence contains an absolute or personal path"
+----
+worktree_clean_after: yes
+NEGATIVE_TESTS_UNEXPECTED=0

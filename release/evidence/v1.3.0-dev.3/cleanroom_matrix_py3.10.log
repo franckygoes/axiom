@@ -1,0 +1,8 @@
+commit: f876cb088011c0a5d37fd3df74d1ab44d700d4aa
+workdir: ./
+python: Python 3.10.16
+command: python3.10 verify_candidate_dev3.py
+----
+AXIOM_CANDIDATE_CHECK=PASS candidate_version=1.3.0-dev.3 candidate_files=12 platform_files=359 tests_total=453 python=3.10 status=VERIFIED_CANDIDATE decision=REVIEW provider_execution=BLOCK network=BLOCK external_actions=BLOCK
+----
+exit_code: 0

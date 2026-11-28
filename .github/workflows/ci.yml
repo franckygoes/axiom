@@ -81,3 +81,7 @@ jobs:
         env:
           AXIOM_EXPECTED_PYTHON_MINOR: ${{ matrix.python-version }}
         run: python verify_candidate_dev3.py
+      - name: Verify approved private release 1.3.0-dev.3
+        env:
+          AXIOM_EXPECTED_PYTHON_MINOR: ${{ matrix.python-version }}
+        run: python verify_private_release_dev3.py
