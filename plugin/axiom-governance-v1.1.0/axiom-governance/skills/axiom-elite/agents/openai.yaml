@@ -1,0 +1,6 @@
+interface:
+  display_name: "AXIOM ELITE"
+  short_description: "Façonne le contrat avant exécution"
+  default_prompt: "Utilise $axiom-elite pour façonner ce contrat PROMPTY en proposition de spécification d'exécution AXIOM, avec risques et audit."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "axiom-governance",
+  "version": "1.1.0",
+  "description": "Cinq workflows AXIOM pour formuler, façonner, valider, noter et gouverner, sans autorité autonome.",
+  "author": {
+    "name": "Franck Melka"
+  },
+  "repository": "https://github.com/franckygoes/axiom",
+  "keywords": [
+    "axiom",
+    "governance",
+    "agents",
+    "validation",
+    "audit"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AXIOM Governance",
+        "shortDescription": "Gouvernance multi-agents",
+        "longDescription": "PROMPTY formule un contrat; AXIOM ELITE façonne une spécification pour le moteur AXIOM. Les workflows de validation, scoring et décision sont indépendants. La production de candidats locaux est explicitement distincte du façonnage; aucune action externe ni approbation autonome.",
+        "developerName": "Franck Melka",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Structure cette mission et prépare un AXIOM Prompt Contract.",
+          "Produis un candidat AXIOM gouverné avec risques et trace d'audit.",
+          "Évalue ces rapports avec les politiques AXIOM fournies, sans déclencher d'action externe."
+        ]
+      }
+    }
+  }
+}

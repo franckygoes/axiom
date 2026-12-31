@@ -1,0 +1,6 @@
+interface:
+  display_name: "AXIOM Validation"
+  short_description: "Valide un candidat contre un profil explicite"
+  default_prompt: "Utilise $axiom-validation pour contrôler ce candidat contre le profil AXIOM fourni."
+policy:
+  allow_implicit_invocation: true

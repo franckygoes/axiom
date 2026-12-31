@@ -1,0 +1,6 @@
+interface:
+  display_name: "AXIOM Prompty"
+  short_description: "Structure les missions avant exécution"
+  default_prompt: "Utilise $axiom-prompty pour transformer cette demande en AXIOM Prompt Contract gouverné."
+policy:
+  allow_implicit_invocation: true
